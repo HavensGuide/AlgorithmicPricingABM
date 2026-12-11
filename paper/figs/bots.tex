@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.5cm}, brief, height=6.0cm]
+\nextgroupplot[width=0.54\linewidth, xmin=0, xmax=2, ymin=94, ymax=138, xlabel={Periods of play (millions)}, ylabel={Price, \$}, title={(a) One learning run, one price for all},
+ legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize}]
+\addplot[color=Loss, line width=1.4pt] coordinates {(0.025,108.6) (0.050,108.03) (0.075,107.62) (0.100,107.07) (0.125,106.74) (0.150,106.53) (0.175,106.38) (0.200,106.38) (0.225,106.36) (0.250,106.25) (0.275,106.29) (0.300,106.18) (0.325,106.35) (0.350,106.42) (0.375,106.17) (0.400,106.53) (0.425,106.15) (0.450,106.41) (0.475,106.24) (0.500,105.68) (0.525,105.88) (0.550,106.03) (0.575,104.87) (0.600,104.52) (0.625,104.67) (0.650,104.53) (0.675,104.39) (0.700,106.45) (0.725,109.56) (0.750,108.74) (0.775,106.82) (0.800,105.78) (0.825,107.54) (0.850,107.44) (0.875,105.24) (0.900,104.77) (0.925,104.58) (0.950,105.09) (0.975,105.06) (1.000,107.39) (1.025,109.33) (1.050,109.51) (1.075,109.56) (1.100,109.59) (1.125,109.59) (1.150,109.76) (1.175,109.82) (1.200,109.86) (1.225,110.07) (1.250,110.08) (1.275,110.1) (1.300,110.13) (1.325,110.12) (1.350,106.56) (1.375,110.32) (1.400,110.38) (1.425,110.4) (1.450,110.4) (1.475,110.39) (1.500,110.39) (1.525,110.38) (1.550,110.44) (1.575,110.45) (1.600,110.41) (1.625,110.47) (1.650,110.48) (1.675,110.46) (1.700,110.5) (1.725,110.48) (1.750,110.47) (1.775,110.43) (1.800,110.49) (1.825,110.48) (1.850,110.49) (1.875,110.52) (1.900,110.48) (1.925,110.52) (1.950,110.52) (1.975,110.52) (2.000,110.52)};
+\addplot[Ink, dashed, line width=1pt, domain=0:2] {100.00};
+\addplot[Ink, dotted, line width=1.2pt, domain=0:2] {117.75};
+\legend{Price the algorithms charge, Competitive price, Collusive price}
+\nextgroupplot[width=0.47\linewidth, xmin=0.5, xmax=4.5, ymin=94, ymax=138, xtick={1,2,3,4}, xticklabels={{One price\\for all},{Low-value\\third},{Middle\\third},{High-value\\third}},
+ xticklabel style={align=center, font=\scriptsize}, title={(b) Where 12 runs settle}, xmajorgrids=false,
+ legend style={at={(0.5,0.98)}, anchor=north, font=\scriptsize}, legend columns=3]
+\addplot[only marks, mark=*, color=Loss, mark size=2.6pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=1.4pt}] coordinates {(1,112.6) -= (0,4.80) += (0,2.40) (2,99.3) -= (0,0.90) += (0,1.80) (3,109.5) -= (0,1.80) += (0,3.10) (4,123.7) -= (0,5.50) += (0,4.60)};
+\addplot[only marks, mark=o, color=Ink, mark size=2.6pt, line width=1pt] coordinates {(1,100.0) (2,95.25) (3,100.75) (4,103.75)};
+\addplot[only marks, mark=x, color=Ink, mark size=3.2pt, line width=1.2pt] coordinates {(1,117.75) (2,102.25) (3,114.5) (4,129.5)};
+\legend{Learned price, Competitive, Collusive}
+\end{groupplot}\end{tikzpicture}

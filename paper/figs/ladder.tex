@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[brief, width=0.76\linewidth, height=6.2cm, xmin=-20, xmax=100, ymin=0.4, ymax=4.6,
+ ytick={1,2,3,4}, yticklabels={Everything, Platform data, Own purchase history, Address only}, xlabel={Change in shopper welfare, \$ per household per year (vs.\ a ban)},
+ legend pos=south east, ymajorgrids=false]
+\addplot[only marks, mark=*, color=Gain, mark size=2.4pt, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.4pt}] coordinates {(4.0,4.15) -= (4.6,0) += (30.700000000000003,0) (11.5,3.15) -= (11.4,0) += (79.6,0) (11.9,2.15) -= (12.3,0) += (79.3,0) (5.6,1.15) -= (9.6,0) += (44.3,0)};
+\addplot[only marks, mark=square*, color=Loss, mark size=2.2pt, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.4pt}] coordinates {(1.9,3.85) -= (3.5999999999999996,0) += (28.1,0) (7.5,2.85) -= (7.7,0) += (68.1,0) (9.4,1.85) -= (9.700000000000001,0) += (69.8,0) (3.8,0.85) -= (5.5,0) += (39.0,0)};
+\draw[Ink, line width=0.8pt] (axis cs:0,0.4) -- (axis cs:0,4.6);
+\legend{East Harlem, Hunts Point}
+\end{axis}\end{tikzpicture}

@@ -1,0 +1,195 @@
+# Personalized pricing simulation
+
+An agent-based model of personalized ("surveillance") pricing in grocery retail, built
+on two real New York neighborhoods: East Harlem (29 full-service stores) and Hunts
+Point (12). It asks the question behind the 2026 state bills: when stores set each
+shopper's price from personal data, who pays more, who pays less, and what do bans,
+discounts-only rules and labels change?
+
+Open `personalized-pricing-simulation.html` in any browser; it runs offline. The
+earlier two-store lab model is `personalized-pricing-lab-v1.html`.
+
+## Model v2 (main)
+
+`model/model2.py`, data from `data/prep.py`.
+
+- **Households** are drawn from each census tract's income distribution (ACS B19001)
+  and car ownership (ACS B08201) and placed in their tract. **Stores** are full-service
+  groceries of at least 7,500 sq ft in the NYS Retail Food Stores list (pharmacies,
+  warehouses and bakeries removed).
+- Each household considers its 8 nearest stores or shops elsewhere. A weekly trip's
+  appeal: basket value + pull of store size + a lasting hidden taste for each store
+  − travel cost (walking costs more than driving) − price × price sensitivity, which
+  can fall with income; plus logit noise.
+- **What stores know is a ladder**, not a dial: address only; their own 26-week purchase
+  history; a platform's history across every store; or everything. Histories are
+  simulated under the ban and stores update beliefs by Bayes' rule (importance weights
+  on a Sobol set of draws from the tract prior), so what data reveals emerges from
+  shopping behaviour. Anonymous shoppers (no card, app or tracking) pay the posted price.
+- **Policies**: ban (one posted price per store), allowed (personal prices for identified
+  shoppers), discounts only (personal prices may not exceed the posted price).
+  Prices are a Nash equilibrium (damped Jacobi iteration with Newton steps).
+
+A fourth rule, the **anonymity floor**, keeps the discounts-only rule but caps
+discounts at a share of each store's expected sales (default 50%, which makes the
+posted price no higher than the median price paid). Stores discount the
+households whose best price is furthest below the posted price first.
+With 10% anonymous shoppers it roughly halves their losses under the plain
+discounts rule (East Harlem, own data: -$121 to -$66 a year); a 10-25% cap
+nearly removes them while tracked shoppers keep most of their gains.
+
+### Fitted, not set by hand
+
+`model/calibrate2.py` fits 8 parameters by approximate Bayesian computation (two rounds)
+to five targets, and keeps the 32 best-fitting parameter sets. Every result is reported
+as a median with a 10-90% band across them.
+
+| Target | Value | Source |
+|---|---|---|
+| Basket price | $100 at $75 cost | 25% gross margin |
+| Share of baskets at these stores | 68% | ERS: supermarkets take 65-71% of at-home food spending |
+| Primary-store distance / nearest | 1.7 | FoodAPS: SNAP households, 3.36 vs 1.96 miles |
+| Income gap in that share | +5.4 points | ERS: 65.4% (<$12k) vs 70.8% ($100k+) |
+| Car gap, low-income households | −11 points | ERS FoodAPS: 74% vs 85% visit a large grocer weekly |
+
+### Findings (East Harlem, 10% anonymous; $ per household per year vs a ban)
+
+- Address-only pricing changes little. With purchase histories, the median shopper
+  gains about $12 (likely $0 to $91) and stores lose about $6: stores poach each
+  other's regulars with discounts. Hidden store loyalty drives the size (rank
+  correlation about 0.9).
+- With full data, prices track ability to pay: the poorest fifth gains about $83 and
+  the richest fifth loses about $49.
+- **Discounts only has a side effect**: stores raise the posted price to loosen the cap,
+  so anonymous shoppers pay $49-167 more a year.
+- **The decisive unknown is how price sensitivity varies with income.** The targets above
+  identify it only weakly (fitted near zero). With a strong income effect (gamma = 0.5,
+  refitted), platform data flips: shoppers lose about $108 and stores gain about $140.
+- Demand estimated from personalized sales data appears to rise with price, because
+  the households charged most are those nearest the store and keenest to buy.
+- **Learning bots** (`model/bots.py`, Q-learning after Calvano et al. 2020) in the
+  two-store lab market settle 87% of the way from the competitive to the fully collusive
+  price without communicating; with prices by shopper third, the high-value third pays
+  about $124 against a competitive $104.
+
+### Robustness (`model/robust2.py`)
+
+Partial rank correlations of each result with each parameter across the fitted sets;
+structural checks (4 or 12 stores considered, 4 or 52 weeks of history, gamma = 0.5) and
+numerical checks (256 posterior draws, 2,000 households, other seeds: results move
+about $3-5; platform results about 15% with more draws, since platform beliefs rest on
+few effective draws).
+
+### Run it
+
+```
+pip install -r requirements.txt
+cd data && python prep.py && python shapes.py && cd ../model        # raw files listed in prep.py go in data/raw/
+python calibrate2.py 1 && python calibrate2.py 2   # writes posterior.json
+for s in east_harlem hunts_point; do python run2.py $s 0 16; python run2.py $s 16 32; done
+ANON=0.0,0.2,0.6 TAG=x python run2.py east_harlem 0 32   # repeat per site: extra anonymous shares
+POLS=floor ANON=0.1,0.4 TAG=fl python run2.py east_harlem 0 32   # repeat per site: anonymity floor
+python sweep_floor.py                            # floor tightness sweep -> sweep_floor.json
+python run2.py merge                             # data2.json
+python whatif.py                                 # income-effect slider (refits)
+python robust2.py prcc && python robust2.py checks 0 4 && python robust2.py checks 4 10 && python robust2.py merge
+python bots.py 12                                # bots.json
+python make_page_data.py && cd .. && python build_page.py
+```
+
+---
+
+## Paper
+
+`paper/` holds the policy brief and model documentation, *A Ban Is Not Enough*
+(LaTeX source and compiled PDF). Every dollar figure in it is a simulation result
+from the files in `model/`; observed evidence is cited as such. To rebuild the
+figures and PDF after rerunning the model:
+
+```
+cd paper
+python gen_figs.py           # reads ../page/data.json and ../model/*.json
+xelatex main.tex && xelatex main.tex
+```
+
+Raw public inputs (ACS tables, census tract shapes, New York State retail food
+store list) are in `data/raw/`; `data/prep.py` and `data/shapes.py` rebuild the
+processed site and map files from them.
+
+# Lab model v1 (two stores, stylized)
+
+An agent-based model of personalized ("surveillance") pricing in grocery retail. It
+asks the question behind the 2026 state bills: when stores set each shopper's price
+from personal data, who pays more, who pays less, and does competition change the
+answer?
+
+Open `personalized-pricing-simulation.html` in any browser. It runs offline with all
+results built in.
+
+## What it finds
+
+Money is dollars per year for a household spending about $100 a week on groceries,
+compared with a ban on personalized pricing. Data quality is 100% unless noted.
+
+| Market | Data shows | Shoppers | Store profits |
+|---|---|---|---|
+| One store | what shoppers will pay | −$42 | +$110 |
+| One store | that and store loyalty | −$73 | +$191 |
+| Two stores | what shoppers will pay | −$31 | +$60 |
+| Two stores | that and store loyalty | +$105 | −$82 |
+| Four stores | that and store loyalty | +$49 | −$61 |
+
+- Without competition, data moves money from shoppers to the store. The average price
+  barely changes; who pays it does. The poorest fifth gains and the richest fifth loses.
+- With competition, the answer depends on what the data reveals. If stores can see who
+  is loyal to a rival, they poach those shoppers with discounts and competition
+  intensifies shopper by shopper (Thisse and Vives, 1988). If they only see who will
+  pay more, they all charge those shoppers more.
+- A disclosure label helps only shoppers who act on it, and blocking tracking costs
+  them the targeted discounts when competition makes data work for shoppers.
+- A store estimating demand from its own personalized sales finds it barely falling,
+  or even rising, with price (about +7 against a true −4.7): personalization corrupts
+  the elasticities analysts and regulators measure.
+
+## How it works
+
+`model/model.py`
+
+- 4,000 households choose one store or shop elsewhere (logit choice). Value of buying
+  at store j: basket value (correlated with income) + loyalty to j − price.
+- Stores that buy data see a noisy signal of each shopper's traits. Data quality q is
+  the share of the variation the signal explains (an R-squared).
+- Stores with data set a personal price per shopper that maximizes expected profit
+  given rivals' prices (Newton steps, one store at a time); stores without data, or
+  under a ban, set one price against the shopper distribution. Prices are a Nash
+  equilibrium.
+- Posterior beliefs use one shared scrambled Sobol set of 128 draws, so a store with
+  no data prices everyone alike and q → 0 reproduces the ban exactly.
+
+`model/calibrate.py` sets taste noise and mean basket value so that with two stores
+and a ban the basket sells for $100 at a 25% gross margin and 80% of shoppers buy from
+the two stores. Check: at moderate data quality the price spread for the same basket
+(5th to 95th percentile) is 10 to 25%, in line with the gaps of up to 23% Consumer
+Reports and Groundwork Collaborative found on Instacart (December 2025).
+
+## Run it
+
+```
+pip install -r requirements.txt
+cd model
+python calibrate.py                      # writes params.json
+for s in 1 2 3 4; do for a in equal leader; do for r in both value; do
+  python run.py $s $a $r; done; done; done
+python run.py merge                      # writes data.json
+cd .. && python build_page.py            # writes personalized-pricing-simulation.html
+```
+
+The page source is `page/index.html`; it reads `data.json` when served, or the data
+inlined by `build_page.py`.
+
+## Limits
+
+A stylized model for comparing policies, not a forecast. It leaves out fixed costs,
+store entry and exit, coupons and loyalty programs, dynamic learning, and collusion
+between pricing algorithms (planned next). Differences under about $15 a year are
+numerical noise.

@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# model run chunks
+model/parts/
+model/run.log
+__pycache__/
+model/res2_*.json
+model/abc_round*.json
+model/robust2_checks_*.json
+model/sens_*.json

@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[brief, width=0.86\linewidth, height=6.2cm, xmin=5, xmax=105, ymin=-160, ymax=50, xtick={10,25,50,75,100},
+ xticklabels={10\%,25\%,50\%,75\%,{100\% (discounts only)}}, xlabel={Share of a store's sales that may be sold below the posted price},
+ ylabel={\$ per household per year}, legend style={at={(0.02,0.02)}, anchor=south west, font=\scriptsize}, legend columns=2]
+\addplot[Loss, mark=*] coordinates {(10,-9.2) (25,-30.9) (50,-76.7) (75,-136.3) (100,-146.6)};
+\addplot[Loss, dashed, mark=square*] coordinates {(10,-7.2) (25,-25.7) (50,-67.5) (75,-123.2) (100,-132.0)};
+\addplot[Gain, mark=*] coordinates {(10,12.1) (25,18.5) (50,26.1) (75,32.3) (100,33.1)};
+\addplot[Gain, dashed, mark=square*] coordinates {(10,9.1) (25,15.3) (50,21.6) (75,27.3) (100,28.1)};
+\draw[Ink, line width=0.8pt] (axis cs:5,0) -- (axis cs:105,0);
+\draw[Slate, dashed, line width=0.8pt] (axis cs:50,-160) -- (axis cs:50,50) node[pos=0.96, anchor=west, font=\scriptsize, text=Slate] {floor at the median};
+\legend{{Anonymous, East Harlem}, {Anonymous, Hunts Point}, {Tracked, East Harlem}, {Tracked, Hunts Point}}
+\end{axis}\end{tikzpicture}

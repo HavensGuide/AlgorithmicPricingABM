@@ -1,0 +1,114 @@
+{
+ "params": [
+  "alpha0",
+  "gamma",
+  "v_sd",
+  "tau_car",
+  "walk_ratio",
+  "delta",
+  "xi_sd",
+  "v0"
+ ],
+ "prcc": {
+  "east_harlem|own data, shoppers": {
+   "alpha0": -0.36,
+   "gamma": -0.72,
+   "v_sd": -0.07,
+   "tau_car": -0.03,
+   "walk_ratio": 0.13,
+   "delta": 0.22,
+   "xi_sd": 0.96,
+   "v0": 0.42
+  },
+  "east_harlem|platform data, shoppers": {
+   "alpha0": -0.21,
+   "gamma": -0.67,
+   "v_sd": -0.01,
+   "tau_car": 0.15,
+   "walk_ratio": 0.31,
+   "delta": 0.19,
+   "xi_sd": 0.92,
+   "v0": 0.31
+  },
+  "east_harlem|platform data, stores": {
+   "alpha0": 0.13,
+   "gamma": 0.84,
+   "v_sd": 0.17,
+   "tau_car": 0.1,
+   "walk_ratio": -0.2,
+   "delta": -0.25,
+   "xi_sd": -0.93,
+   "v0": -0.57
+  },
+  "east_harlem|full data, poorest minus richest": {
+   "alpha0": -0.55,
+   "gamma": 0.94,
+   "v_sd": -0.16,
+   "tau_car": -0.06,
+   "walk_ratio": 0.08,
+   "delta": 0.2,
+   "xi_sd": 0.57,
+   "v0": 0.48
+  },
+  "east_harlem|discounts only, anonymous shoppers": {
+   "alpha0": 0.34,
+   "gamma": 0.02,
+   "v_sd": -0.01,
+   "tau_car": -0.15,
+   "walk_ratio": -0.33,
+   "delta": -0.07,
+   "xi_sd": -0.84,
+   "v0": -0.46
+  },
+  "hunts_point|own data, shoppers": {
+   "alpha0": -0.18,
+   "gamma": -0.45,
+   "v_sd": 0.28,
+   "tau_car": 0.11,
+   "walk_ratio": 0.19,
+   "delta": -0.2,
+   "xi_sd": 0.86,
+   "v0": 0.45
+  },
+  "hunts_point|platform data, shoppers": {
+   "alpha0": -0.2,
+   "gamma": -0.6,
+   "v_sd": 0.26,
+   "tau_car": 0.21,
+   "walk_ratio": 0.19,
+   "delta": -0.11,
+   "xi_sd": 0.88,
+   "v0": 0.33
+  },
+  "hunts_point|platform data, stores": {
+   "alpha0": -0.06,
+   "gamma": 0.7,
+   "v_sd": -0.07,
+   "tau_car": -0.13,
+   "walk_ratio": -0.19,
+   "delta": -0.05,
+   "xi_sd": -0.86,
+   "v0": -0.46
+  },
+  "hunts_point|full data, poorest minus richest": {
+   "alpha0": -0.56,
+   "gamma": 0.95,
+   "v_sd": -0.17,
+   "tau_car": -0.09,
+   "walk_ratio": 0.04,
+   "delta": -0.14,
+   "xi_sd": 0.48,
+   "v0": 0.52
+  },
+  "hunts_point|discounts only, anonymous shoppers": {
+   "alpha0": 0.31,
+   "gamma": 0.16,
+   "v_sd": -0.27,
+   "tau_car": -0.2,
+   "walk_ratio": -0.18,
+   "delta": 0.24,
+   "xi_sd": -0.62,
+   "v0": -0.52
+  }
+ }
+}

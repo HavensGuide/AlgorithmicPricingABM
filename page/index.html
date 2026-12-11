@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalized pricing simulation</title>
+<meta name="claude:search" content="An interactive simulation of personalized, data-driven grocery pricing in two New York neighborhoods, East Harlem and Hunts Point, built on real stores and census tracts. Choose the policy (banned, allowed, discounts only, or discounts with an anonymity floor) and move sliders for what stores know about shoppers, how many stay anonymous and how much price sensitivity falls with income, and see gains and losses by tract, income and car ownership with uncertainty bands, plus robustness checks and learning pricing bots. Styled like a supermarket shelf tag with a yellow control band.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a newspaper graphics desk explaining a live policy fight, plain and exact
+   IDEA a supermarket shelf tag: yellow field, heavy condensed price figures
+   PICTURE the neighborhood itself: every census tract shaded by what personalized prices do to its households
+   COLOUR white ground, ink, shelf-tag yellow band; blue for shoppers who gain, red for shoppers who lose
+   TYPE Barlow Condensed for figures and titles + Inter for text
+   LAYOUT yellow control band, headline and figures; map two-thirds with income bars beside; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--sub:light-dark(#4d535c,#aab1bb);--rule:light-dark(#dfe2e6,#2c3138);--panel:light-dark(#f5f6f7,#1a1d21);--tag:#ffd83d;--tagink:#15171a;--gain:light-dark(#1f5fbf,#7fa9ff);--loss:light-dark(#d7263d,#ff7a8a);--mute:light-dark(#b9bec5,#4a5059);--land:light-dark(#eef0f2,#2a2f36);--water:light-dark(#d6e4ef,#141c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:28px;margin:0 0 6px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--sub)}
+a{color:var(--gain)}
+.g{color:var(--gain)}.r{color:var(--loss)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ctl{background:var(--tag);color:var(--tagink);padding-block:16px}
+.ctl .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;align-items:start}
+.ctl .lab{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--tagink);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{flex:1 1 auto;min-height:44px;padding:6px 8px;border:0;border-left:2px solid var(--tagink);background:#fff;color:var(--tagink);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--tagink);color:#fff}
+.seg button:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+.off{opacity:.45;pointer-events:none}
+@media(min-width:900px){#boxL{grid-column:span 2}}
+.ctl label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.rng{display:flex;align-items:center;gap:10px;min-height:44px}
+.rng output{font:700 20px "Barlow Condensed",sans-serif;min-width:5.6em;text-align:right;white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--tagink);height:28px;cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+.ticks{display:flex;justify-content:space-between;font-size:12px;margin:-4px 0 0;padding-right:6.2em}
+.ctl .hint{font-size:13px;margin-top:2px}
+#boxL .rng output{display:none}
+#boxL .ticks{padding-right:0}
+#boxL .ticks span{font-size:13px}
+</style>
+<section class="band ctl" aria-label="Scenario">
+ <div class="wrap">
+  <div><span class="lab" id="lS">Neighborhood</span><div class="seg" id="cS" role="group" aria-labelledby="lS"></div></div>
+  <div><span class="lab" id="lP">Personalized pricing is</span><div class="seg" id="cP" role="group" aria-labelledby="lP"></div></div>
+  <div id="boxL"><label for="cL">What stores know about each household</label><div class="rng"><input type="range" id="cL" min="0" max="3" step="1"><output id="oL"></output></div><div class="ticks"><span>Address</span><span>Own history</span><span>Platform</span><span>Everything</span></div></div>
+  <div id="boxA"><label for="cA">Shoppers who stay anonymous</label><div class="rng"><input type="range" id="cA" min="0" max="4" step="1"><output id="oA"></output></div></div>
+  <div id="boxG"><label for="cG">How much price sensitivity falls with income</label><div class="rng"><input type="range" id="cG" min="0" max="3" step="1"><output id="oG"></output></div><div class="hint" id="hG"></div></div>
+ </div>
+</section>
+
+<style>
+.head h1{font-size:clamp(30px,3.6vw,44px);margin:0 0 10px;text-wrap:balance;max-width:24em}
+.head p{margin:0;max-width:70ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5em,1fr));gap:12px 24px;margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}
+.figs .num{font-size:clamp(28px,3.2vw,38px);white-space:nowrap}
+.figs .l{font-size:13px;color:var(--sub)}
+.figs .bd{font-size:13px;color:var(--sub);white-space:nowrap}
+</style>
+<section class="band head" style="padding-bottom:8px">
+ <div class="wrap">
+  <h1 id="hl">Loading the simulation…</h1>
+  <p id="why" class="sub"></p>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--sub);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.key{font-size:13px;color:var(--sub)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:-1px}
+.rows .row{display:grid;grid-template-columns:6.4em minmax(0,1fr) 4.4em;gap:8px;align-items:center;font-size:14px;margin:11px 0}
+.trk{position:relative;height:22px;background:var(--panel)}
+.trk::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--ink)}
+.bar{position:absolute;top:5px;bottom:5px;transition:all .6s}
+.wh{position:absolute;top:10px;height:2px;background:var(--ink);opacity:.55;transition:all .6s}
+.v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+</style>
+<section class="band" style="padding-top:18px">
+ <div class="wrap main">
+  <div>
+   <h2 id="mapH">The neighborhood</h2>
+   <div class="key">Census tracts in the study area are shaded by their households’ average change per year; pale tracts are outside it, blue-grey is water. Squares are the full-service grocery stores.<i style="background:var(--gain)"></i>gain<i style="background:var(--loss)"></i>lose</div>
+   <div class="fig" id="mapBox" style="min-height:460px"><svg id="map" role="img" aria-label="Map of tracts and stores"></svg></div>
+  </div>
+  <div>
+   <h2>By income and car</h2>
+   <p class="sub" id="incS" style="margin:0;font-size:14px"></p>
+   <div class="rows" id="inc"></div>
+   <p class="sub" id="incN" style="font-size:14px;margin:0"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tbl{border-collapse:collapse;width:100%;font-size:14px}
+.tbl th{font-weight:600;text-align:right;padding:6px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td:first-child{white-space:normal}
+.tbl button{width:100%;min-height:38px;border:0;font:600 14px Inter,sans-serif;text-align:right;padding:4px 6px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.tbl button[aria-current=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.tbl .bd{font-weight:400;color:var(--sub);font-size:12.5px;display:block}
+.scroll{overflow-x:auto}
+</style>
+<section class="band" style="border-top:1px solid var(--rule)">
+ <div class="wrap two">
+  <div>
+   <h2>Every dot is a shopper</h2>
+   <div class="key">Price paid against household income, in one run of the best-fitting model. The dashed line is the average price under a ban.<i style="background:var(--gain)"></i>better off<i style="background:var(--loss)"></i>worse off</div>
+   <div class="fig" style="min-height:360px"><svg id="dots" role="img" aria-label="Dot chart of shoppers' prices by income"></svg></div>
+  </div>
+  <div>
+   <h2>What each kind of data does</h2>
+   <p class="sub" style="margin:0 0 8px;font-size:14px">Shoppers' average change per year, median and 10 to 90% range. Click a cell to load it.</p>
+   <div class="scroll"><table class="tbl" id="mx"></table></div>
+   <p class="sub" id="elT" style="font-size:14px"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.heat td{text-align:center;font-size:13px;min-width:3.4em}
+.heat th{font-size:12.5px;text-align:center}
+</style>
+<section class="band" style="border-top:2px solid var(--ink)">
+ <div class="wrap">
+  <h2>How much to trust it</h2>
+  <p class="sub" style="max-width:72ch;margin:0 0 16px">The model is fitted to five real-world targets, which leaves a range of parameter values that fit about equally well. Every result above is shown across 32 of them. Below: which uncertain assumptions drive each result, and what happens when the model's structure changes.</p>
+  <div class="two">
+   <div>
+    <h3 style="margin:0 0 6px">What drives each result</h3>
+    <p class="sub" style="margin:0 0 8px;font-size:14px">Partial rank correlation across the 32 fitted versions: near ±1 means that assumption decides the result.</p>
+    <div class="scroll"><table class="tbl heat" id="prcc"></table></div>
+   </div>
+   <div>
+    <h3 style="margin:0 0 6px">Structural and numerical checks</h3>
+    <p class="sub" style="margin:0 0 8px;font-size:14px">Best-fitting version, $ per household per year, with 10% of shoppers anonymous.</p>
+    <div class="scroll"><table class="tbl" id="chk"></table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.bot{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;margin:18px 0;font-size:14px}
+.bt{position:relative;height:30px;border-bottom:1px solid var(--rule)}
+.mk{position:absolute;top:0;bottom:0;width:3px;transform:translateX(-1px)}
+.mk span{position:absolute;top:-18px;font-size:12px;white-space:nowrap;transform:translateX(-50%);color:var(--sub)}
+.brng{position:absolute;top:11px;height:8px;background:var(--loss);opacity:.35;border-radius:4px}
+.cal td:nth-child(4){white-space:normal;text-align:left;font-size:13px;color:var(--sub)}
+</style>
+<section class="band" style="border-top:1px solid var(--rule)">
+ <div class="wrap two">
+  <div>
+   <h2>Pricing bots learn to go easy on each other</h2>
+   <p class="sub" style="margin:0;font-size:15px">Two stores' pricing algorithms learn by trial and error, seeing only past prices and their own profits. In a two-store lab version of the model, they settle well above the competitive price without communicating, and personalizing by shopper type lets them charge high-value shoppers the most.</p>
+   <div id="bots"></div>
+   <p class="key" style="margin:0"><b style="color:var(--ink)">|</b> competitive price · <b style="color:var(--loss)">|</b> what the bots learned, with the 10 to 90% range of 12 runs · <b style="color:var(--ink)">|</b> price if the stores colluded perfectly</p>
+  </div>
+  <div>
+   <h2>What the model is fitted to</h2>
+   <div class="scroll"><table class="tbl cal" id="cal"></table></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 36px;font-size:15px}
+.meth ul{padding-left:18px;margin:6px 0}
+.meth li{margin:4px 0}
+</style>
+<section class="band" style="border-top:2px solid var(--ink)">
+ <div class="wrap">
+  <h2>How the model works</h2>
+  <div class="meth">
+   <ul>
+    <li>Households are drawn from each census tract's income distribution and car ownership (ACS 2019 to 2023) and placed in their tract. Stores are the full-service groceries of at least 7,500 square feet in the New York State retail food store list, without pharmacies, warehouses and bakeries.</li>
+    <li>Each household considers its eight nearest stores or shops elsewhere. A trip's appeal depends on basket value, store size, travel cost (walking costs more than driving), price, and a lasting taste for particular stores that no one sees directly. Price sensitivity can fall with income.</li>
+    <li>Stores learn about households the way real ones would: the address, their own 26 weeks of purchase history, a platform's history across every store, or everything. They update beliefs by Bayes' rule. Anonymous shoppers, with no card, app or tracking, pay the posted price.</li>
+   </ul>
+   <ul>
+    <li>Prices are an equilibrium: each store sets a posted price and, where allowed, a personal price per identified household to maximize expected profit given rivals. Under discounts only, personal prices may not exceed the posted price. The anonymity floor adds that the posted price may not exceed the median price the store's shoppers pay, so at least half its sales are at the posted price.</li>
+    <li>Parameters are fitted by approximate Bayesian computation to the targets in the table above. National statistics stand in for these neighborhoods, so tolerances are wide. Money is per household per year, for one $100 weekly basket.</li>
+    <li>Limits: one basket per week, no store entry or exit, fixed costs or coupons. Platform beliefs rest on few effective draws (results move about 15% with more). Sources: <a href="https://data.ny.gov/Economic-Development/Retail-Food-Stores/9a8c-vfzj">NYS Retail Food Stores</a>, ACS tables B19001 and B08201, <a href="https://www.ers.usda.gov/data-products/charts-of-note/83094">ERS store formats by income</a>, <a href="https://www.ers.usda.gov/data-products/charts-of-note/78100">ERS FoodAPS distances</a>, <a href="https://www.ers.usda.gov/data-products/charts-of-note/85480">ERS FoodAPS access</a>, <a href="https://www.aeaweb.org/articles?id=10.1257/aer.20190623">Calvano et al. (2020)</a>.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const st = {site: "east_harlem", pol: "allow", li: 1, ai: 1, gi: 0};
+const LEVK = ["neighborhood", "own", "platform", "full"], ANV = [0, 0.1, 0.2, 0.4, 0.6], GV = [null, 0.15, 0.3, 0.5];
+const GN = ["As fitted", "Moderate", "Strong", "Very strong"];
+const POL = [["ban", "Banned"], ["allow", "Allowed"], ["discount", "Discounts only"], ["floor", "Discounts + floor"]];
+const LEV = [["neighborhood", "Address only"], ["own", "Own purchase history"], ["platform", "Platform data"], ["full", "Everything"]];
+const QN = ["Poorest fifth", "Second", "Middle", "Fourth", "Richest fifth"];
+const PL = {alpha0: "Price sensitivity", gamma: "Income effect on it", v_sd: "Spread of basket value", tau_car: "Travel cost by car", walk_ratio: "Walking vs driving", delta: "Pull of big stores", xi_sd: "Hidden store loyalty", v0: "Basket value"};
+let D = null;
+const usd = (x, d = 0) => "$" + Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const sgn = x => (x > 0.5 ? "+" : x < -0.5 ? "−" : "") + usd(x);
+const cls = x => x > 0.5 ? "g" : x < -0.5 ? "r" : "";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const bd = b => b && b[0] !== b[2] ? `${sgn(b[0])} to ${sgn(b[2])}` : "";
+const tri = v => v === null || v === undefined ? null : [v, v, v];
+const single = r => ({...r, dcs: tri(r.dcs), dprofit: tri(r.dprofit), price: tri(r.price), buy: tri(r.buy), spread: tri(r.spread), car: tri(r.car), nocar: tri(r.nocar), anon: tri(r.anon), el_true: tri(r.el_true), el_naive: tri(r.el_naive), q: r.q.map(tri), single: true});
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const R = (site, pol, lev, an) => {
+  if (pol === "floor") an = an <= 0.2 ? 0.1 : 0.4;     // the floor was simulated at 10% and 40% anonymous
+  const k = pol === "ban" ? `${site}|ban|None|0.1` : `${site}|${pol}|${lev}|${an.toFixed(1)}`;
+  return st.gi ? single(D.whatif[String(GV[st.gi])].runs[k]) : D.model.runs[k];
+};
+const SH = () => D.model.runs[`${st.site}|ban|None|0.1`].shoppers;
+const cur = () => R(st.site, st.pol, LEVK[st.li], ANV[st.ai]);
+const ban = () => R(st.site, "ban");
+
+function seg(el, opts, curv, on) {
+  el.innerHTML = opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${String(k) === String(curv)}">${esc(t)}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => on(b.dataset.k));
+}
+function controls() {
+  const ns = D.model.meta.n_stores, lab = D.model.meta.sites;
+  seg($("#cS"), Object.keys(lab).map(k => [k, `${lab[k]} · ${ns[k]} stores`]), st.site, k => { st.site = k; render(); });
+  seg($("#cP"), POL, st.pol, k => { st.pol = k; render(); });
+  $("#cL").value = st.li; $("#oL").textContent = LEV[st.li][1];
+  document.querySelectorAll("#boxL .ticks span").forEach((e, i) => e.style.fontWeight = i === st.li ? 700 : 400);
+  $("#cA").value = st.ai; $("#oA").textContent = Math.round(ANV[st.ai] * 100) + "%";
+  $("#cG").value = st.gi; $("#oG").textContent = GN[st.gi];
+  $("#hG").textContent = st.gi ? `A household on $20k is ${(4 ** GV[st.gi]).toFixed(2)}× as price-sensitive as one on $80k. Best-fitting version, refitted; no ranges.`
+    : `Fitted to data: it barely varies (γ ≈ ${D.gamma_fit.toFixed(2)}), but the data pin it down weakly.`;
+  $("#boxL").classList.toggle("off", st.pol === "ban"); $("#boxA").classList.toggle("off", st.pol === "ban");
+}
+
+function headline(r) {
+  const nm = D.model.meta.sites[st.site];
+  if (st.pol === "ban") return [`With personalized prices banned, ${nm}'s stores each post one price, averaging ${usd(r.price[1], 2)} a basket`,
+    "This is the baseline every other scenario is measured against. Choose \"Allowed\" or \"Discounts only\" to see what shopper data changes."];
+  const m = r.dcs[1], lo = r.dcs[0], hi = r.dcs[2];
+  const lev = LEVK[st.li], rg = (a, b) => r.single ? "" : `, likely ${a} to ${b}`;
+  const what = {neighborhood: "stores pricing by address", own: "stores pricing from their own purchase histories", platform: "stores pricing from platform data on every trip", full: "stores knowing everything about each household"}[lev];
+  const h = lo > -1 && m > 0.5 ? `In ${nm}, with ${what}, shoppers gain ${usd(m)} a year on average${rg(usd(Math.max(lo, 0)), usd(hi))}`
+    : hi < 1 && m < -0.5 ? `In ${nm}, with ${what}, shoppers lose ${usd(m)} a year on average${rg(usd(Math.min(hi, 0)), usd(lo))}`
+    : `In ${nm}, with ${what}, the average shopper's change is small: ${sgn(m)} a year${rg(sgn(lo), sgn(hi))}`;
+  const w = {
+    neighborhood: "An address tells a store how far each household is from its rivals and the area's income mix, so prices vary block by block. That reveals little about any one shopper.",
+    own: "Each store learns from how often a household shops there. A store a household rarely visits concludes it is loyal elsewhere and offers it a discount to win it over, so stores end up competing for each other's regulars.",
+    platform: "A platform sees every trip, so each store knows where a household usually shops and how attached it is. That sharpens both the poaching and the extraction from shoppers who will pay more.",
+    full: "Stores know each household's income, car and how much it values the basket. Prices then track ability to pay: lower-income households pay less and higher-income households more."}[lev];
+  const d = st.pol === "discount" ? " Under discounts only, personal prices cannot exceed the posted price, so stores raise the posted price, which anonymous shoppers pay."
+    : st.pol === "floor" ? ` Under the anonymity floor, the posted price may not exceed the median price paid, so at least half of each store's sales are at the posted price and it rises about half as much.${ANV[st.ai] === 0.1 || ANV[st.ai] === 0.4 ? "" : " (The floor was simulated with 10% and 40% of shoppers anonymous; showing the nearest.)"}` : "";
+  const g = st.gi ? ` This view assumes price sensitivity falls ${["", "moderately", "strongly", "very strongly"][st.gi]} with income.` : "";
+  return [h, w + d + g];
+}
+
+function render() {
+  if (!D) return;
+  controls();
+  const r = cur(), b = ban(), [h, w] = headline(r), isBan = st.pol === "ban";
+  $("#hl").textContent = h; $("#why").textContent = w;
+  const F = isBan ? [[usd(b.price[1], 2), "Average basket price", ""], [Math.round(b.buy[1] * 100) + "%", "Baskets bought at these stores", ""]] : [
+    [sgn(r.dcs[1]), "Shoppers, per household a year", bd(r.dcs), cls(r.dcs[1])],
+    [sgn(r.dprofit[1]), "Store profits, per household a year", bd(r.dprofit), ""],
+    [sgn(r.q[0][1]), "Poorest fifth", bd(r.q[0]), cls(r.q[0][1])],
+    [sgn(r.q[4][1]), "Richest fifth", bd(r.q[4]), cls(r.q[4][1])],
+    [sgn(r.anon[1]), "Anonymous shoppers", bd(r.anon), cls(r.anon[1])],
+    [Math.round(r.spread[1] * 100) + "%", "Price gap for the same basket at the biggest store, 5th to 95th percentile", ""]];
+  $("#figs").innerHTML = F.map(([n, l, x, c]) => `<div><div class="num ${c || ""}">${esc(n)}</div><div class="l">${esc(l)}</div>${x ? `<div class="bd">likely ${esc(x)}</div>` : ""}</div>`).join("");
+  income(r); drawMap(); drawDots(); matrix(); robust();
+}
+
+function income(r) {
+  $("#incS").textContent = "Change per household per year against a ban. " + (r.single ? "Best-fitting version of the model with the income effect you chose." : "The bar is the median across 32 fitted versions of the model, the line its 10 to 90% range.");
+  const isBan = st.pol === "ban", rows = r.q.map((v, i) => [QN[i], v]).concat([["No car", r.nocar], ["Has a car", r.car]]);
+  let m = 10; for (const [, v] of rows) if (v) m = Math.max(m, Math.abs(v[0]), Math.abs(v[2]));
+  const pct = x => 50 + Math.max(-50, Math.min(50, x / m * 50));
+  $("#inc").innerHTML = rows.map(([n, v], i) => {
+    const med = isBan ? 0 : v[1], a = pct(Math.min(0, med)), b2 = pct(Math.max(0, med));
+    return `${i === 5 ? '<div style="border-top:1px solid var(--rule);margin-top:6px"></div>' : ""}<div class="row"><span>${n}</span><div class="trk"><div class="bar" style="left:${a}%;width:${b2 - a}%;background:${med >= 0 ? "var(--gain)" : "var(--loss)"}"></div>${isBan || r.single ? "" : `<div class="wh" style="left:${pct(v[0])}%;width:${pct(v[2]) - pct(v[0])}%"></div>`}</div><span class="v ${isBan ? "" : cls(med)}">${isBan ? "$0" : sgn(med)}</span></div>`;
+  }).join("");
+  $("#incN").textContent = isBan ? "" : r.q[0][1] - r.q[4][1] > 15 ? "Lower-income households come out ahead of higher-income ones in this scenario." : r.q[4][1] - r.q[0][1] > 15 ? "Higher-income households come out ahead of lower-income ones in this scenario." : "Gains and losses are spread fairly evenly across incomes.";
+}
+
+const probe = document.createElement("span"); probe.style.display = "none"; document.body.appendChild(probe);
+function rgb(css) {             // resolve a CSS colour (vars, light-dark) to [r, g, b]
+  probe.style.color = css; const c = getComputedStyle(probe).color, n = (c.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+  return c.startsWith("color(") ? n.slice(0, 3).map(v => v * 255) : n.slice(0, 3);
+}
+const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v * t + b[i] * (1 - t))).join(",")})`;
+function drawMap() {
+  const sv = $("#map"), W = sv.clientWidth, H = sv.clientHeight; if (!W || !H || !D) return;
+  const b = ban(), sh = SH(), r = cur(), tr = (st.pol === "ban" ? b : r).detail.tract, S = D.shapes[st.site];
+  const [x0, y0, x1, y1] = S.box, k = Math.min(W / (x1 - x0), H / (y1 - y0));
+  const ox = (W - (x1 - x0) * k) / 2, oy = (H - (y1 - y0) * k) / 2;
+  const X = x => (ox + (x - x0) * k).toFixed(1), Y = y => (oy + (y1 - y) * k).toFixed(1);
+  const C = {gain: rgb("var(--gain)"), loss: rgb("var(--loss)"), land: rgb("var(--land)"), mute: rgb("var(--mute)"), water: rgb("var(--water)"), bg: rgb("var(--bg)"), ink: rgb("var(--ink)")};
+  const css = c => `rgb(${c.map(Math.round).join(",")})`;
+  let m = 5; tr.forEach(v => { if (v !== null) m = Math.max(m, Math.abs(v)); });
+  const col = v => v === null || Math.abs(v) < 0.5 || st.pol === "ban" ? mix(C.mute, C.land, .55) : mix(v > 0 ? C.gain : C.loss, C.land, .25 + .75 * Math.min(1, Math.abs(v) / m));
+  const path = t => t.rings.map(g => "M" + g.map(p => X(p[0]) + "," + Y(p[1])).join("L") + "Z").join("");
+  const ctx = S.tracts.filter(t => t.i < 0), study = S.tracts.filter(t => t.i >= 0);
+  sv.innerHTML = `<rect x="0" y="0" width="${W}" height="${H}" fill="${css(C.water)}" rx="6"/>` +
+    ctx.map(t => `<path d="${path(t)}" fill="${css(C.land)}" stroke="${css(C.bg)}" stroke-width=".6"/>`).join("") +
+    study.map(t => `<path d="${path(t)}" fill="${col(tr[t.i])}" stroke="${css(C.bg)}" stroke-width="1.2"><title>${esc(sh.tracts[t.i].hh.toLocaleString())} households: ${tr[t.i] === null ? "no data" : sgn(tr[t.i]) + " a year"}</title></path>`).join("") +
+    sh.stores.map(s => { const z = 6 + Math.sqrt(s.sqft / 20000) * 4; return `<rect x="${X(s.x) - z / 2}" y="${Y(s.y) - z / 2}" width="${z}" height="${z}" fill="${css(C.ink)}" stroke="${css(C.bg)}" stroke-width="1.5"><title>${esc(s.name)}, ${esc(s.sqft.toLocaleString())} sq ft</title></rect>`; }).join("") +
+    `<line x1="${W - 16 - k}" x2="${W - 16}" y1="${H - 14}" y2="${H - 14}" stroke="${css(C.ink)}" stroke-width="2"/><text x="${W - 16 - k / 2}" y="${H - 20}" text-anchor="middle">1 km</text>`;
+  $("#mapH").textContent = D.model.meta.sites[st.site];
+}
+
+function drawDots() {
+  const sv = $("#dots"), W = sv.clientWidth, H = sv.clientHeight; if (!W || !H || !D) return;
+  const b = ban(), sh = SH(), r = st.pol === "ban" ? b : cur(), paid = r.detail.paid, dc = r.detail.dcs;
+  const ml = W < 520 ? 44 : 54, mr = 12, mt = 14, mb = 40;
+  let lo = 1e9, hi = 0; paid.concat(b.detail.paid).forEach(p => { lo = Math.min(lo, p); hi = Math.max(hi, p); });
+  lo = Math.floor(lo - 2); hi = Math.ceil(hi + 2);
+  const lx = v => Math.log(Math.max(v, 5)), xa = lx(5), xb = lx(400);
+  const X = v => ml + (lx(v) - xa) / (xb - xa) * (W - ml - mr), Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
+  const step = hi - lo > 40 ? 10 : 5, yt = []; for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) yt.push(t);
+  const xt = W < 520 ? [10, 50, 200] : [10, 25, 50, 100, 200];
+  sv.innerHTML = yt.map(t => `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${ml - 8}" y="${Y(t) + 4}" text-anchor="end">$${t}</text>`).join("") +
+    xt.map(t => `<text x="${X(t)}" y="${H - mb + 18}" text-anchor="middle">$${t}k</text>`).join("") +
+    `<text x="${W - mr}" y="${H - 6}" text-anchor="end">Household income →</text>` +
+    `<line x1="${ml}" x2="${W - mr}" y1="${Y(b.price[1])}" y2="${Y(b.price[1])}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>` +
+    paid.map((pp, i) => `<circle cx="${X(sh.income[i])}" cy="${Y(pp)}" r="${W < 520 ? 3 : 4}" fill="${st.pol === "ban" || Math.abs(dc[i]) < 0.5 ? "var(--mute)" : dc[i] > 0 ? "var(--gain)" : "var(--loss)"}" fill-opacity=".8"/>`).join("");
+}
+const ro = new ResizeObserver(() => { drawMap(); drawDots(); }); ro.observe($("#map")); ro.observe($("#dots"));
+
+function matrix() {
+  $("#mx").innerHTML = `<thead><tr><th>Stores know</th><th>Allowed</th><th>Discounts only</th><th>Discounts + floor</th></tr></thead><tbody>` + LEV.map(([l, t]) => `<tr><td>${t}</td>${["allow", "discount", "floor"].map(p => {
+    const v = R(st.site, p, l, ANV[st.ai]).dcs, on = st.pol === p && LEVK[st.li] === l;
+    const bgc = mix(rgb(v[1] >= 0 ? "var(--gain)" : "var(--loss)"), rgb("var(--bg)"), Math.min(1, Math.abs(v[1]) / 20) * .45);
+    return `<td style="padding:0"><button type="button" data-p="${p}" data-l="${l}" aria-current="${on}" style="background:${bgc}">${sgn(v[1])}<span class="bd">${bd(v)}</span></button></td>`;
+  }).join("")}</tr>`).join("") + "</tbody>";
+  $("#mx").querySelectorAll("button").forEach(b => b.onclick = () => { st.pol = b.dataset.p; st.li = LEVK.indexOf(b.dataset.l); render(); });
+  const r = cur(), nv = st.pol === "ban" ? null : r.el_naive;
+  $("#elT").textContent = nv ? `At the biggest store, a 1% price rise really costs it about ${Math.abs(r.el_true[1]).toFixed(1)}% of a household's purchases. Estimated from its personalized sales, demand appears to rise with price (about +${nv[1].toFixed(0)}), because the households it charges most are those nearest it and keenest to buy. Personalized sales data badly mislead anyone measuring demand from them.`
+    : "With one posted price per store, there is no price variation across shoppers to estimate demand from.";
+}
+
+function robust() {
+  const P = D.robust.prcc, keys = D.robust.keys, params = P.params;
+  $("#prcc").innerHTML = `<thead><tr><th style="text-align:left">Result</th>${params.map(p => `<th>${esc(PL[p] || p)}</th>`).join("")}</tr></thead><tbody>` +
+    keys.map(k => { const v = P.prcc[`${st.site}|${k}`]; return `<tr><td style="text-align:left;white-space:normal">${esc(cap(k))}</td>${params.map(p => `<td style="background:${mix(rgb(v[p] >= 0 ? "var(--gain)" : "var(--loss)"), rgb("var(--bg)"), Math.abs(v[p]) * .6)}">${v[p].toFixed(2).replace("-", "−")}</td>`).join("")}</tr>`; }).join("") + "</tbody>";
+  const C = D.robust.checks;
+  $("#chk").innerHTML = `<thead><tr><th>Change</th>${keys.map(k => `<th>${esc(cap(k))}</th>`).join("")}</tr></thead><tbody>` +
+    C.order.map(n => `<tr${n === "baseline" ? ' style="font-weight:600"' : ""}><td>${esc(n === "baseline" ? "Best-fitting version" : cap(n))}</td>${keys.map(k => { const v = C.res[n][st.site][k]; return `<td class="${cls(v)}">${sgn(v)}</td>`; }).join("")}</tr>`).join("") + "</tbody>";
+}
+
+function bots() {
+  const B = D.bots, G = [["uniform", "One price for all"], ["low-value third", "Low-value third"], ["middle third", "Middle third"], ["high-value third", "High-value third"]];
+  let lo = 1e9, hi = 0; G.forEach(([k]) => { lo = Math.min(lo, B[k].nash_price, B[k].price[0]); hi = Math.max(hi, B[k].joint_price, B[k].price[2]); });
+  lo -= 3; hi += 3; const P = v => (v - lo) / (hi - lo) * 100;
+  $("#bots").innerHTML = G.map(([k, n]) => { const b = B[k]; return `<div class="bot"><span>${n}<br><span class="sub" style="font-size:12.5px">${Math.round(b.collusion[1] * 100)}% of the way to collusion</span></span><div class="bt"><div class="brng" style="left:${P(b.price[0])}%;width:${P(b.price[2]) - P(b.price[0])}%"></div><div class="mk" style="left:${P(b.nash_price)}%;background:var(--ink)"><span>$${b.nash_price.toFixed(0)}</span></div><div class="mk" style="left:${P(b.price[1])}%;background:var(--loss)"><span style="color:var(--loss);font-weight:600">$${b.price[1].toFixed(0)}</span></div><div class="mk" style="left:${P(b.joint_price)}%;background:var(--ink)"><span>$${b.joint_price.toFixed(0)}</span></div></div></div>`; }).join("");
+  const c = D.calib, rows = [["price", "Basket price, $", "A $100 basket at $75 cost: a 25% gross margin, near supermarket norms", 1],
+    ["inside", "Share of baskets at these stores, %", "ERS: supermarkets take 65 to 71% of at-home food spending at every income", 100],
+    ["bypass", "Primary-store distance ÷ nearest", "FoodAPS: SNAP households live 1.96 miles from the nearest supermarket but travel 3.36 to their main store", 1],
+    ["inc_gap", "Income gap in that share, points", "ERS: 65.4% under $12k, 70.8% at $100k and up", 100],
+    ["car_gap", "No car vs car, low income, points", "ERS FoodAPS: 74% vs 85% visit a large grocer in a typical week", 100]];
+  const f = (v, s) => s === 100 ? (v * 100).toFixed(0) : v.toFixed(v > 10 ? 0 : 1);
+  $("#cal").innerHTML = `<thead><tr><th>Statistic</th><th>Target</th><th>Model</th><th>Source</th></tr></thead><tbody>` +
+    rows.map(([k, n, s, sc]) => `<tr><td>${n}</td><td>${f(c.target[k], sc)}</td><td>${f(c.moments[k][1], sc)}<span class="bd">${f(c.moments[k][0], sc)} to ${f(c.moments[k][2], sc)}</span></td><td>${s}</td></tr>`).join("") + "</tbody>";
+}
+
+["input", "change"].forEach(ev => {
+  $("#cL").addEventListener(ev, e => { st.li = +e.target.value; render(); });
+  $("#cA").addEventListener(ev, e => { st.ai = +e.target.value; render(); });
+  $("#cG").addEventListener(ev, e => { st.gi = +e.target.value; render(); });
+});
+const load = window.__DATA__ ? Promise.resolve(window.__DATA__) : fetch("data.json").then(r => r.json());
+load.then(d => { D = d; bots(); render(); }).catch(e => { $("#hl").textContent = "The simulation data did not load."; console.error(e); });
+}
+</script>
+</body>
+</html>

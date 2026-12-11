@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalized pricing simulation</title>
+<meta name="claude:search" content="An interactive simulation of personalized, data-driven grocery pricing. Choose the number of stores, how good the shopper data is, what it reveals, who holds it and whether the practice is banned or labeled, and see each shopper's price, gains and losses by income, store profits and price sensitivity. Styled like a supermarket shelf tag: yellow control band, a dot chart of shoppers and diverging bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a newspaper graphics desk explaining a live policy fight, plain and exact
+   IDEA a supermarket shelf tag: yellow field, heavy condensed price figures
+   PICTURE every simulated shopper as a dot: what they value against what they pay, against the one-price line
+   COLOUR white ground, ink, shelf-tag yellow band; blue for shoppers who gain, red for shoppers who lose
+   TYPE Barlow Condensed for figures and titles + Inter for text
+   LAYOUT yellow control band, then headline and figures; dot chart two-thirds, income bars one-third; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--sub:light-dark(#4d535c,#aab1bb);--rule:light-dark(#dfe2e6,#2c3138);--panel:light-dark(#f5f6f7,#1a1d21);--tag:#ffd83d;--tagink:#15171a;--gain:light-dark(#1f5fbf,#7fa9ff);--loss:light-dark(#d7263d,#ff7a8a);--mute:light-dark(#b9bec5,#4a5059)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:28px;margin:0 0 6px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--sub)}
+a{color:var(--gain)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ctl{background:var(--tag);color:var(--tagink);padding-block:16px}
+.ctl .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px 18px;align-items:start}
+.ctl label,.ctl .lab{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--tagink);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{flex:1 1 auto;min-height:44px;padding:6px 8px;border:0;border-left:2px solid var(--tagink);background:#fff;color:var(--tagink);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--tagink);color:#fff}
+.seg button:focus-visible,input[type=range]:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+.seg button:disabled{opacity:.4;cursor:default}
+.rng{display:flex;align-items:center;gap:10px;min-height:44px}
+.rng output{font:700 22px "Barlow Condensed",sans-serif;min-width:3.2em;text-align:right;white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--tagink);height:28px}
+.ctl .hint{font-size:13px;margin-top:4px;opacity:.85}
+.off{opacity:.45;pointer-events:none}
+</style>
+<section class="band ctl" aria-label="Scenario">
+ <div class="wrap">
+  <div><span class="lab" id="lJ">Competing stores</span><div class="seg" id="cJ" role="group" aria-labelledby="lJ"></div></div>
+  <div><span class="lab" id="lP">Personalized pricing is</span><div class="seg" id="cP" role="group" aria-labelledby="lP"></div></div>
+  <div id="boxQ"><label for="cQ">How well data predicts shoppers</label><div class="rng"><input type="range" id="cQ" min="0" max="4" step="1"><output id="oQ"></output></div></div>
+  <div id="boxR"><span class="lab" id="lR">The data shows</span><div class="seg" id="cR" role="group" aria-labelledby="lR"></div></div>
+  <div id="boxA"><span class="lab" id="lA">Who buys the data</span><div class="seg" id="cA" role="group" aria-labelledby="lA"></div></div>
+  <div id="boxO"><label for="cO">Block tracking after the label</label><div class="rng"><input type="range" id="cO" min="1" max="3" step="1"><output id="oO"></output></div></div>
+ </div>
+</section>
+
+<style>
+.head h1{font-size:clamp(30px,3.6vw,44px);margin:0 0 10px;text-wrap:balance;max-width:22em}
+.head p{margin:0;max-width:68ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px 24px;margin-top:22px;border-top:2px solid var(--ink);padding-top:14px}
+.figs .num{font-size:clamp(30px,3.4vw,40px);white-space:nowrap}
+.figs .l{font-size:13px;color:var(--sub)}
+.g{color:var(--gain)}.r{color:var(--loss)}
+</style>
+<section class="band head" style="padding-bottom:8px">
+ <div class="wrap">
+  <h1 id="hl">Loading the simulation…</h1>
+  <p id="why" class="sub"></p>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--sub);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.dot{transition:transform .7s cubic-bezier(.3,.7,.2,1),fill .4s}
+.cap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cap .seg{border-color:var(--ink);background:var(--bg)}
+.cap .seg button{min-height:36px;font-size:13px;background:var(--bg);color:var(--ink);border-color:var(--ink)}
+.cap .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.key{font-size:13px;color:var(--sub)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:-1px}
+.rows .row{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px;margin:12px 0}
+.rows .trk{position:relative;height:22px;background:var(--panel)}
+.rows .trk::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--ink)}
+.rows .bar{position:absolute;top:0;bottom:0;transition:all .6s}
+.rows .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+</style>
+<section class="band" style="padding-top:18px">
+ <div class="wrap main">
+  <div>
+   <div class="cap"><h2>Every dot is a shopper</h2>
+    <div class="seg" id="cX" role="group" aria-label="Across the bottom"></div></div>
+   <div class="key">Price each shopper pays at their usual store, against what one price for everyone would be.<i style="background:var(--gain)"></i>better off<i style="background:var(--loss)"></i>worse off<i style="background:var(--mute)"></i>no change</div>
+   <div class="fig" id="dots"><svg id="sv" role="img" aria-label="Dot chart of shoppers' prices"></svg></div>
+  </div>
+  <div>
+   <h2 id="incH">By income</h2>
+   <p class="sub" style="margin:0;font-size:14px">Average change for a household spending $100 a week, per year, against a ban.</p>
+   <div class="rows" id="inc"></div>
+   <p class="sub" id="incN" style="font-size:14px"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.tbl{border-collapse:collapse;width:100%;font-size:14px}
+.tbl th{font-weight:600;text-align:right;padding:6px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:0;border-bottom:1px solid var(--rule)}
+.tbl td button{width:100%;min-height:40px;border:0;font:600 14px Inter,sans-serif;text-align:right;padding:6px 8px;cursor:pointer;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td button[aria-current=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.tbl td:first-child{padding:6px}
+.big2{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0}
+.big2 .num{font-size:44px}
+.panel{background:var(--panel);padding:18px 20px}
+</style>
+<section class="band" style="border-top:1px solid var(--rule)">
+ <div class="wrap grid3">
+  <div>
+   <h2>Why the answer flips</h2>
+   <p class="sub" style="margin:0 0 10px;font-size:14px">Shoppers' average gain or loss per year at the data quality you chose. Click a cell to load it.</p>
+   <div class="scroll" style="overflow-x:auto"><table class="tbl" id="mx"></table></div>
+  </div>
+  <div class="panel">
+   <h2>What the sales data says about demand</h2>
+   <div class="big2" id="el"></div>
+   <p id="elT" style="margin:0;font-size:15px"></p>
+  </div>
+  <div class="panel" id="side">
+  </div>
+ </div>
+</section>
+
+<style>
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 36px;font-size:15px}
+.meth ul{padding-left:18px;margin:6px 0}
+.meth li{margin:4px 0}
+</style>
+<section class="band" style="border-top:2px solid var(--ink)">
+ <div class="wrap">
+  <h2>How the model works</h2>
+  <div class="meth">
+   <div>
+    <ul>
+     <li>4,000 simulated households each buy one weekly basket from one store, or shop elsewhere. What a household will pay depends on how much it values the basket (higher for higher incomes) and how loyal it is to each store, plus random taste.</li>
+     <li>Stores that buy shopper data get a noisy read of those traits. Data quality is the share of the differences between shoppers the data explains: 20% is a weak signal, 100% means stores know exactly.</li>
+     <li>Each store with data sets a personal price for every shopper to maximize expected profit given rivals' prices. Stores without data, or under a ban, set one price. Prices are a Nash equilibrium, solved shopper by shopper.</li>
+     <li>The label option assumes some shoppers block tracking after seeing "this price was set by an algorithm using your personal data"; stores then know nothing about them.</li>
+    </ul>
+   </div>
+   <div>
+    <ul>
+     <li>Calibrated so that with two stores and no personalization a basket sells for $100 at a 25% gross margin, near supermarket norms, and 80% of shoppers buy from the two stores. At moderate data quality the model's price spread for the same basket (5th to 95th percentile) lands in the 10 to 25% range, the same as the gaps of up to 23% that <a href="https://www.consumerreports.org/money/questionable-business-practices/instacart-ai-pricing-experiment-inflating-grocery-bills-a1142182490/">Consumer Reports and Groundwork found on Instacart</a>.</li>
+     <li>Money is dollars per year for a household spending $100 a week. Shoppers' gains are consumer surplus; "everyone" adds store profits.</li>
+     <li>It is a stylized model for comparing policies, not a forecast. It leaves out fixed costs, store entry and exit, coupons and loyalty programs, and collusion between pricing algorithms. Small differences, under about $15 a year, are numerical noise.</li>
+     <li>The competition result follows <a href="https://doi.org/10.1257/aer.88.3.524">Thisse and Vives (1988)</a> and later work on targeted pricing. Policy background: <a href="https://datamatters.sidley.com/2026/10/27/from-disclosures-to-prohibitions-the-new-legal-landscape-on-the-use-of-consumer-data-for-personalized-pricing/">state laws on personalized pricing</a>.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const st = {J: 2, pol: "allow", qi: 2, rv: "value", acc: "equal", oi: 1, x: "value"};
+const Q = [0.2, 0.4, 0.6, 0.8, 1.0], OO = [0, 0.2, 0.4, 0.6];
+const POL = [["ban", "Banned"], ["allow", "Allowed"], ["label", "Labeled"]];
+const RV = [["value", "What they'll pay"], ["both", "Also store loyalty"]];
+const AC = [["equal", "Every store"], ["leader", "One store only"]];
+const XS = [["value", "Value of the basket"], ["loyalty", "Loyalty to their favourite store"]];
+const QN = ["Poorest fifth", "Second", "Middle", "Fourth", "Richest fifth"];
+let D = null, scale = {};
+const usd = (x, d = 0) => "$" + Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const sgn = x => (x > 0.5 ? "+" : x < -0.5 ? "−" : "") + usd(x);
+const cls = x => x > 0.5 ? "g" : x < -0.5 ? "r" : "";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+function seg(el, opts, cur, on, dis) {
+  el.innerHTML = opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k == cur}" ${dis && dis(k) ? "disabled" : ""}>${esc(t)}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => on(b.dataset.k));
+}
+const S = () => D.stores[String(st.J)];
+const keyOf = (q, acc, rv, oo) => `${q.toFixed(1)}|${acc}|${rv}|${oo.toFixed(1)}`;
+function runFor(J, pol, qi, rv, acc, oi) {
+  const s = D.stores[String(J)];
+  if (pol === "ban") return s.ban;
+  return s.runs[keyOf(Q[qi], J === 1 ? "equal" : acc, rv, pol === "label" ? OO[oi] : 0)];
+}
+const cur = () => runFor(st.J, st.pol, st.qi, st.rv, st.acc, st.oi);
+
+function prep() {
+  for (const J of Object.keys(D.stores)) {
+    const s = D.stores[J];
+    let lo = s.ban.price, hi = s.ban.price, inc = 1;
+    for (const r of Object.values(s.runs)) {
+      for (const p of r.sample_paid) { if (p < lo) lo = p; if (p > hi) hi = p; }
+      for (const v of r.q_dcs) inc = Math.max(inc, Math.abs(v));
+    }
+    scale[J] = {lo, hi, inc};
+  }
+}
+
+function controls() {
+  seg($("#cJ"), [1, 2, 3, 4].map(n => [n, String(n)]), st.J, k => { st.J = +k; render(); });
+  seg($("#cP"), POL, st.pol, k => { st.pol = k; render(); });
+  seg($("#cR"), RV, st.rv, k => { st.rv = k; render(); });
+  seg($("#cA"), AC, st.acc, k => { st.acc = k; render(); }, () => st.J === 1);
+  seg($("#cX"), XS, st.x, k => { st.x = k; drawDots(); });
+  $("#cQ").value = st.qi; $("#oQ").textContent = Math.round(Q[st.qi] * 100) + "%";
+  $("#cO").value = st.oi; $("#oO").textContent = Math.round(OO[st.oi] * 100) + "%";
+  const ban = st.pol === "ban";
+  ["#boxQ", "#boxR", "#boxA"].forEach(id => $(id).classList.toggle("off", ban));
+  $("#boxA").classList.toggle("off", ban || st.J === 1);
+  $("#boxO").classList.toggle("off", st.pol !== "label");
+}
+
+function headline(r, b) {
+  const J = st.J, stores = J === 1 ? "one store" : `${J} competing stores`;
+  if (st.pol === "ban") return [`With personalized prices banned, ${J === 1 ? "the only store charges" : "each store charges"} everyone ${usd(b.price, 2)} for the basket`,
+    J === 1 ? "With no rival, the one price is high and about half of shoppers go elsewhere. Turn personalization on to see what data changes." : "Every shopper pays the same. Turn personalization on to see what data changes."];
+  const dc = r.dcs, dp = r.dprofit;
+  const h = `With ${stores} pricing from shopper data, shoppers ${dc >= 0.5 ? "gain" : dc <= -0.5 ? "lose" : "break even,"} ${Math.abs(dc) >= 0.5 ? usd(dc) + " a year" : ""} and store profits ${dp >= 0 ? "rise" : "fall"} ${usd(dp)}`;
+  let w;
+  if (J === 1) w = "With no rival to undercut it, the store uses data to charge each shopper close to what they will pay: discounts for shoppers who value the basket least, higher prices for those who value it most. The average price barely moves; who pays it does.";
+  else if (st.rv === "both") w = "Each store can see who is loyal to its rival and targets them with discounts, so stores end up competing shopper by shopper. That competition hands most of the gain from data to shoppers.";
+  else w = "Every store sees the same thing: which shoppers will pay more. None has a reason to undercut the others on them, so data mostly raises prices for high-value shoppers and trims them for the rest.";
+  if (J > 1 && st.acc === "leader") w += " Only one store has the data here, so it also takes market share from rivals.";
+  if (st.pol === "label") w += ` ${Math.round(OO[st.oi] * 100)}% of shoppers block tracking and get the one-price deal.`;
+  return [h, w];
+}
+
+function render() {
+  if (!D) return;
+  controls();
+  const r = cur(), b = S().ban, [h, w] = headline(r, b);
+  $("#hl").textContent = h; $("#why").textContent = w;
+  const ban = st.pol === "ban";
+  const figs = [
+    [ban ? usd(b.price, 2) : sgn(r.dcs), ban ? "Basket price at every store" : "Shoppers, per household a year", ban ? "" : cls(r.dcs)],
+    [ban ? Math.round(b.buy * 100) + "%" : sgn(r.dprofit), ban ? "Shoppers buying from these stores" : "Store profits, per household a year", ""],
+    [ban ? "0%" : Math.round(r.spread * 100) + "%", "Price gap for the same basket, 5th to 95th percentile", ""],
+    [ban ? "—" : Math.round(r.winners * 100) + "% / " + Math.round(r.losers * 100) + "%", "Shoppers better off / worse off", ""],
+    [usd(ban ? b.price : r.price, 2), "Average price paid" + (ban ? "" : ` (ban: ${usd(b.price, 2)})`), ""],
+  ];
+  $("#figs").innerHTML = figs.map(([n, l, c]) => `<div><div class="num ${c}">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  income(r); drawDots(); matrix(); elastic(r); side(r);
+}
+
+function income(r) {
+  const m = scale[st.J].inc, ban = st.pol === "ban";
+  $("#inc").innerHTML = r.q_dcs.map((v, i) => {
+    const w = ban ? 0 : Math.min(50, Math.abs(v) / m * 50);
+    const style = v >= 0 ? `left:50%;width:${w}%;background:var(--gain)` : `left:${50 - w}%;width:${w}%;background:var(--loss)`;
+    return `<div class="row"><span>${QN[i]}</span><div class="trk"><div class="bar" style="${style}"></div></div><span class="v ${ban ? "" : cls(v)}">${ban ? "$0" : sgn(v)}</span></div>`;
+  }).join("");
+  $("#incN").textContent = ban ? "" : (r.q_dcs[0] > r.q_dcs[4] + 10 ? "Lower-income households do better than higher-income ones: data lets stores offer them lower prices." : "Gains are spread fairly evenly across incomes.");
+}
+
+const sv = $("#sv");
+let built = 0;
+function drawDots() {
+  if (!D) return;
+  seg($("#cX"), XS, st.x, k => { st.x = k; drawDots(); });
+  const W = sv.clientWidth, H = sv.clientHeight; if (!W || !H) return;
+  const s = S(), r = cur(), sc = scale[st.J], sh = s.shoppers;
+  const ml = W < 520 ? 44 : 56, mr = 14, mt = 14, mb = 44;
+  const xs = st.x === "value" ? sh.value : sh.loyalty;
+  const xlo = Math.min(...xs), xhi = Math.max(...xs);
+  const pad = (sc.hi - sc.lo) * 0.06 + 1, ylo = sc.lo - pad, yhi = sc.hi + pad;
+  const X = v => ml + (v - xlo) / (xhi - xlo) * (W - ml - mr), Y = v => mt + (yhi - v) / (yhi - ylo) * (H - mt - mb);
+  if (built !== st.J + "|" + W + "|" + H + "|" + st.x) {
+    const step = (yhi - ylo) > 60 ? 20 : 10, ticks = [];
+    for (let t = Math.ceil(ylo / step) * step; t <= yhi; t += step) ticks.push(t);
+    const xstep = (xhi - xlo) > 80 ? 20 : 10, xt = [];
+    for (let t = Math.ceil(xlo / xstep) * xstep; t <= xhi; t += xstep) xt.push(t);
+    const xtv = W < 520 ? xt.filter((_, i) => i % 2 === 0) : xt;
+    sv.innerHTML =
+      ticks.map(t => `<line x1="${ml}" x2="${W - mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${ml - 8}" y="${Y(t) + 4}" text-anchor="end">$${t}</text>`).join("") +
+      xtv.map(t => `<text x="${X(t)}" y="${H - mb + 18}" text-anchor="middle">${st.x === "value" ? "$" + t : (t > 0 ? "+$" + t : t < 0 ? "−$" + (-t) : "$0")}</text>`).join("") +
+      `<text x="${W - mr}" y="${H - 6}" text-anchor="end">${st.x === "value" ? "What the basket is worth to the shopper →" : "How much more they like their favourite store →"}</text>` +
+      `<line id="banL" x1="${ml}" x2="${W - mr}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/><text id="banT" x="${W - mr}" text-anchor="end" style="fill:var(--ink)"></text>` +
+      `<g id="dg">${xs.map((v, i) => `<circle class="dot" r="${W < 520 ? 3.2 : 4.2}" cx="0" cy="0"/>`).join("")}</g>`;
+    built = st.J + "|" + W + "|" + H + "|" + st.x;
+  }
+  const yb = Y(s.ban.price);
+  const bl = sv.querySelector("#banL"); bl.setAttribute("y1", yb); bl.setAttribute("y2", yb);
+  const bt = sv.querySelector("#banT"); bt.setAttribute("y", yb - 8); bt.textContent = "One price for everyone, " + usd(s.ban.price, 2);
+  const ban = st.pol === "ban";
+  sv.querySelectorAll(".dot").forEach((c, i) => {
+    const p = ban ? s.ban.price : r.sample_paid[i], d = ban ? 0 : r.sample_dcs[i];
+    c.style.transform = `translate(${X(xs[i])}px,${Y(p)}px)`;
+    c.style.fill = d > 0.5 ? "var(--gain)" : d < -0.5 ? "var(--loss)" : "var(--mute)";
+    c.style.fillOpacity = .8;
+  });
+}
+const ro = new ResizeObserver(() => drawDots()); ro.observe(sv);
+
+function matrix() {
+  const cols = [["value", "equal", "Pay only, all stores"], ["both", "equal", "Pay + loyalty, all stores"], ["value", "leader", "Pay only, one store"], ["both", "leader", "Pay + loyalty, one store"]];
+  const pol = st.pol === "ban" ? "allow" : st.pol;
+  let mx = 1; const cell = {};
+  for (const J of [1, 2, 3, 4]) for (const [rv, acc] of cols) { const v = runFor(J, pol, st.qi, rv, acc, st.oi).dcs; cell[J + rv + acc] = v; mx = Math.max(mx, Math.abs(v)); }
+  const bg = v => `color-mix(in srgb, ${v >= 0 ? "var(--gain)" : "var(--loss)"} ${Math.round(Math.min(1, Math.abs(v) / mx) * 55)}%, var(--bg))`;
+  $("#mx").innerHTML = `<thead><tr><th>Stores</th>${cols.map(c => `<th>${c[2]}</th>`).join("")}</tr></thead><tbody>` +
+    [1, 2, 3, 4].map(J => `<tr><td>${J}</td>${cols.map(([rv, acc]) => {
+      const v = cell[J + rv + acc], on = st.pol !== "ban" && st.J === J && st.rv === rv && (J === 1 || st.acc === acc);
+      return `<td><button type="button" data-j="${J}" data-rv="${rv}" data-acc="${acc}" aria-current="${on}" style="background:${bg(v)}">${sgn(v)}</button></td>`;
+    }).join("")}</tr>`).join("") + "</tbody>";
+  $("#mx").querySelectorAll("button").forEach(b => b.onclick = () => {
+    st.J = +b.dataset.j; st.rv = b.dataset.rv; st.acc = b.dataset.acc; if (st.pol === "ban") st.pol = "allow"; render();
+  });
+}
+
+function elastic(r) {
+  const nv = st.pol === "ban" ? null : r.el_naive;
+  $("#el").innerHTML = `<div><div class="num">${r.el_true.toFixed(1).replace("-", "−")}</div><div class="sub" style="font-size:13px">True price sensitivity, first store</div></div>` +
+    `<div><div class="num ${nv !== null && nv > 0 ? "r" : ""}">${nv === null ? "—" : (nv > 0 ? "+" : "") + nv.toFixed(1).replace("-", "−")}</div><div class="sub" style="font-size:13px">Estimated from its personalized sales</div></div>`;
+  $("#elT").textContent = nv === null
+    ? "With one price for everyone, a 1% price rise costs the store about " + Math.abs(r.el_true).toFixed(1) + "% of its sales. There is no price variation across shoppers to estimate demand from."
+    : `A 1% price rise really costs the store about ${Math.abs(r.el_true).toFixed(1)}% of its sales. But in its own sales data, the shoppers charged the most are the ones keenest to buy, so demand appears to ${nv > 0 ? "rise" : "barely fall"} with price. Anyone measuring demand from personalized sales, including a regulator, would badly understate how price-sensitive shoppers are.`;
+}
+
+function side(r) {
+  const el = $("#side");
+  if (st.pol === "label") {
+    el.innerHTML = `<h2>What the label does</h2><div class="big2"><div><div class="num ${cls(r.dcs_blockers)}">${sgn(r.dcs_blockers)}</div><div class="sub" style="font-size:13px">Shoppers who block tracking</div></div><div><div class="num ${cls(r.dcs_others)}">${sgn(r.dcs_others)}</div><div class="sub" style="font-size:13px">Everyone else</div></div></div><p style="margin:0;font-size:15px">Blocking tracking gives a shopper the one-price deal. That protects them when data raises prices, and costs them the targeted discounts when competition makes data work for shoppers. A label only helps the people who act on it.</p>`;
+  } else if (st.pol === "allow" && st.J > 1 && st.acc === "leader") {
+    el.innerHTML = `<h2>One store holds the data</h2><div class="big2"><div><div class="num">${Math.round(r.share0 * 100)}%</div><div class="sub" style="font-size:13px">Its market share (fair share ${Math.round(100 / st.J)}%)</div></div><div><div class="num">${usd(r.profit0)}</div><div class="sub" style="font-size:13px">Its profit per household a year, rivals ${usd(r.profit_rival)}</div></div></div><p style="margin:0;font-size:15px">Exclusive data is an edge over rivals: the store can poach their shoppers one by one while they can only answer with one price.</p>`;
+  } else {
+    const all = st.pol === "ban" ? 0 : r.dtotal;
+    el.innerHTML = `<h2>Shoppers and stores together</h2><div class="big2"><div><div class="num ${cls(all)}">${sgn(all)}</div><div class="sub" style="font-size:13px">Shoppers plus store profits, per household a year</div></div></div><p style="margin:0;font-size:15px">${st.pol === "ban" ? "This is the baseline every other scenario is measured against." : "Personalization can let more people buy, which adds value overall, but who keeps that value depends on competition. Choose \"Labeled\" to test disclosure, or \"One store only\" to see a data advantage."}</p>`;
+  }
+}
+
+["input", "change"].forEach(ev => {
+  $("#cQ").addEventListener(ev, e => { st.qi = +e.target.value; render(); });
+  $("#cO").addEventListener(ev, e => { st.oi = +e.target.value; render(); });
+});
+const load = window.__DATA__ ? Promise.resolve(window.__DATA__) : fetch("data.json").then(r => r.json());
+load.then(d => { D = d; prep(); render(); }).catch(() => { $("#hl").textContent = "The simulation data did not load."; });
+}
+</script>
+</body>
+</html>

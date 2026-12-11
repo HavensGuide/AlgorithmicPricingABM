@@ -1,0 +1,210 @@
+{
+"east_harlem|own": [
+{
+"share": 0.1,
+"anon": -9.2,
+"ident": 12.1,
+"shoppers": 10.3,
+"stores": -6.5,
+"posted": 0.23,
+"q1": 16.3,
+"q5": 4.6
+},
+{
+"share": 0.25,
+"anon": -30.9,
+"ident": 18.5,
+"shoppers": 14.4,
+"stores": -9.2,
+"posted": 0.72,
+"q1": 25.9,
+"q5": 3.8
+},
+{
+"share": 0.5,
+"anon": -76.7,
+"ident": 26.1,
+"shoppers": 17.6,
+"stores": -12.2,
+"posted": 1.71,
+"q1": 33.1,
+"q5": 4.8
+},
+{
+"share": 0.75,
+"anon": -136.3,
+"ident": 32.3,
+"shoppers": 18.3,
+"stores": -12.7,
+"posted": 3.03,
+"q1": 38.9,
+"q5": 3.2
+},
+{
+"share": 1.0,
+"anon": -146.6,
+"ident": 33.1,
+"shoppers": 18.2,
+"stores": -12.6,
+"posted": 3.25,
+"q1": 39.2,
+"q5": 2.4
+}
+],
+"east_harlem|full": [
+{
+"share": 0.1,
+"anon": -20.9,
+"ident": 4.1,
+"shoppers": 2.0,
+"stores": 1.8,
+"posted": 0.5,
+"q1": 49.8,
+"q5": -21.4
+},
+{
+"share": 0.25,
+"anon": -51.4,
+"ident": 8.5,
+"shoppers": 3.6,
+"stores": 1.3,
+"posted": 1.22,
+"q1": 71.4,
+"q5": -46.5
+},
+{
+"share": 0.5,
+"anon": -108.4,
+"ident": 16.6,
+"shoppers": 6.3,
+"stores": -1.6,
+"posted": 2.52,
+"q1": 85.5,
+"q5": -62.1
+},
+{
+"share": 0.75,
+"anon": -183.7,
+"ident": 24.4,
+"shoppers": 7.1,
+"stores": -2.5,
+"posted": 4.15,
+"q1": 94.5,
+"q5": -68.6
+},
+{
+"share": 1.0,
+"anon": -205.3,
+"ident": 26.2,
+"shoppers": 7.0,
+"stores": -2.3,
+"posted": 4.57,
+"q1": 94.1,
+"q5": -69.9
+}
+],
+"hunts_point|own": [
+{
+"share": 0.1,
+"anon": -7.2,
+"ident": 9.1,
+"shoppers": 7.7,
+"stores": -4.5,
+"posted": 0.17,
+"q1": 11.6,
+"q5": 5.4
+},
+{
+"share": 0.25,
+"anon": -25.7,
+"ident": 15.3,
+"shoppers": 11.9,
+"stores": -6.9,
+"posted": 0.66,
+"q1": 17.2,
+"q5": 9.6
+},
+{
+"share": 0.5,
+"anon": -67.5,
+"ident": 21.6,
+"shoppers": 14.2,
+"stores": -8.5,
+"posted": 1.79,
+"q1": 21.9,
+"q5": 10.3
+},
+{
+"share": 0.75,
+"anon": -123.2,
+"ident": 27.3,
+"shoppers": 14.8,
+"stores": -9.2,
+"posted": 3.34,
+"q1": 23.9,
+"q5": 9.1
+},
+{
+"share": 1.0,
+"anon": -132.0,
+"ident": 28.1,
+"shoppers": 14.8,
+"stores": -9.1,
+"posted": 3.67,
+"q1": 24.3,
+"q5": 9.2
+}
+],
+"hunts_point|full": [
+{
+"share": 0.1,
+"anon": -18.3,
+"ident": 2.7,
+"shoppers": 1.0,
+"stores": 2.7,
+"posted": 0.49,
+"q1": 42.4,
+"q5": -18.3
+},
+{
+"share": 0.25,
+"anon": -44.5,
+"ident": 6.5,
+"shoppers": 2.2,
+"stores": 2.7,
+"posted": 1.2,
+"q1": 57.5,
+"q5": -36.6
+},
+{
+"share": 0.5,
+"anon": -94.9,
+"ident": 13.7,
+"shoppers": 4.7,
+"stores": 0.7,
+"posted": 2.57,
+"q1": 65.8,
+"q5": -41.4
+},
+{
+"share": 0.75,
+"anon": -165.0,
+"ident": 21.3,
+"shoppers": 5.8,
+"stores": -0.3,
+"posted": 4.52,
+"q1": 66.7,
+"q5": -42.6
+},
+{
+"share": 1.0,
+"anon": -180.4,
+"ident": 22.7,
+"shoppers": 5.9,
+"stores": -0.3,
+"posted": 5.13,
+"q1": 67.0,
+"q5": -42.6
+}
+]
+}

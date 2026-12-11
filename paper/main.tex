@@ -1,0 +1,509 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\setmainfont{Inter}[Scale=0.94]
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, tabularx, array, multirow}
+\usepackage{enumitem}
+\usepackage{xcolor, colortbl}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots, fillbetween}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage{xurl}
+\usepackage[colorlinks=true, linkcolor=Ink, citecolor=Gain, urlcolor=Gain]{hyperref}
+
+\definecolor{Ink}{RGB}{21, 23, 26}
+\definecolor{Gain}{RGB}{31, 95, 191}
+\definecolor{Loss}{RGB}{215, 38, 61}
+\definecolor{Tag}{RGB}{255, 216, 61}
+\definecolor{Slate}{RGB}{77, 83, 92}
+\definecolor{Rule}{RGB}{200, 204, 210}
+
+\captionsetup{font=small, labelfont=bf}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=0.25em, topsep=0.3em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}p{1.55cm}}
+
+\pgfplotsset{
+  brief/.style={
+    axis lines=left, tick style={draw=none},
+    grid=major, major grid style={draw=Rule!70},
+    tick label style={font=\footnotesize}, label style={font=\footnotesize}, title style={font=\small\bfseries},
+    legend style={font=\footnotesize, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+    every axis plot/.append style={line width=1.2pt},
+  },
+  theory/.style={
+    axis lines=left, xmin=0, ymin=0, ticks=none, width=0.47\linewidth, height=5.6cm,
+    xlabel={Baskets sold}, ylabel={Price}, label style={font=\footnotesize}, title style={font=\small\bfseries},
+    every axis plot/.append style={line width=1.3pt},
+  },
+}
+
+\begin{document}
+
+% ------------------------------------------------------------------ TITLE
+{\color{Loss}\textbf{\small PROGRESSIVE POLICY RESEARCH \& TECHNICAL DOCUMENTATION}}
+\vspace{0.3em}
+
+{\fontsize{30}{34}\selectfont\bfseries\color{Ink} A Ban Is Not Enough}
+\vspace{0.5em}
+
+{\large\color{Slate} Surveillance Pricing Is a Data and Competition Problem: A Simulation of Grocery Markets in East Harlem and Hunts Point}
+\vspace{0.6em}
+
+{\normalsize\textbf{Kai Cobbs}\\[0.2em] {\small Code, data and interactive simulation: \url{https://github.com/HavensGuide/AlgorithmicPricingABM}}}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{0.8em}
+
+% ------------------------------------------------------------------ EXECUTIVE ARGUMENT
+\section*{Executive Argument}
+
+Stores can now set a price for each shopper from what they know about them: what you buy, where you live, how often you come back. States have begun to ban prices set from personal data or to require a label, cities have banned rent-setting algorithms, and the Federal Trade Commission has proposed disclosure-based enforcement. Industry's main argument against bans is that they would take away discounts and loyalty rewards. The main argument for them is that a store that knows what you will pay will charge you exactly that.
+
+This paper tests both arguments with an agent-based simulation of two New York grocery markets, East Harlem (29 full-service stores) and Hunts Point (12), built from census data and fitted to national statistics on how households shop. Simulated households choose stores; simulated stores learn from purchase histories, set prices and compete. \textbf{Every dollar figure below is a model result, not a measurement of real prices.}
+
+\textbf{In the simulation, personalized pricing is an amplifier.} It magnifies the competition or market power already present and shifts the advantage to whoever holds the data. Where stores compete for each other's regulars, purchase data makes them compete harder: the typical simulated household gains \$8 to \$12 a year, lower-income households most. But if lower-income households are much more price-sensitive than the model's fitted value, the same data costs households \$69 to \$108 a year and raises store profits by \$85 to \$140 in the best-fitting version of the model.
+
+Three simulated findings matter for any law:
+\begin{enumerate}[leftmargin=1.4em, itemsep=0.1em]
+  \item \textbf{Who holds the data matters more than whether prices are personal.} Data spanning every trip and every store has the largest effects.
+  \item \textbf{Carve-outs for discounts can backfire.} If personal prices may only fall below a posted price, simulated stores raise the posted price, and households that stay anonymous pay \$118 to \$167 more a year. Requiring that at least half of each store's sales be at the posted price cuts that harm about in half; tighter limits nearly remove it.
+  \item \textbf{Bans do not reach pricing algorithms that use no personal data.} In a simulated two-store market, learning algorithms that never communicate earned 87\% of the extra profit a cartel would make.
+\end{enumerate}
+
+A ban on surveillance pricing is worth having, but it is not enough on its own.
+
+% ------------------------------------------------------------------ 1
+\section{Why Algorithmic Pricing Is a Pressing Policy Question}
+
+Charging different people different prices is old. Airlines, colleges and coupon books have done it for decades. What is new is the precision. A grocery app that sees every item you buy, when, where and at what price, can estimate how much you value a basket and how attached you are to a particular store, and it can set a price for you alone.
+
+There is observed evidence that this is happening in groceries. A Consumer Reports and Groundwork Collaborative study tracked more than 400 shoppers on Instacart in four cities and found that nearly three-quarters of the items tested were shown to different shoppers at different prices, with the highest price up to 23\% above the lowest. It estimated that such variation could cost a household of four about \$1,200 a year \cite{cr}. That figure measures how much prices varied across shoppers, not anyone's net loss, but it shows that individualized grocery prices exist at scale.
+
+Regulators at every level have responded. Cities moved first, against software that coordinates prices: San Francisco passed the country's first ban on algorithmic rent-setting software in 2024 \cite{sf}; Philadelphia, Berkeley and Minneapolis followed \cite{route}; and tenants, and at least one city, have since sued under such ordinances \cite{morgan}. States have turned to personal data. Since November 2025 New York has required businesses to disclose when an algorithm set a price using a shopper's personal data \cite{nydisclose}. In 2026 Maryland and New Jersey enacted laws restricting personal-data pricing for groceries, and Connecticut one covering retailers generally; Maryland's restricts only prices set \emph{higher} with personal data \cite{stateline, fpf}. New York's legislature has passed a broader ban, the One Fair Price Act \cite{loeb}. Lawmakers introduced more than 70 surveillance-pricing bills in 2026 \cite{bgov}, and the enacted laws differ in how far they exempt discounts and loyalty programs \cite{stateline}. Colorado's governor vetoed a ban as too broad, warning that it could discourage some consumer discount programs \cite{polis}. Federally, the Federal Trade Commission has proposed an enforcement policy requiring clear disclosure of personalized prices, while acknowledging that it lacks authority to ban them in all circumstances \cite{ftc}.
+
+Most of this debate has been carried on in principles: fairness and privacy on one side, discounts and efficiency on the other. Both rest on claims about economics that can be examined. This paper examines them in a simulation, with lessons for any jurisdiction weighing a ban, a label, a carve-out or limits on data. A simulation cannot show what real stores do; it can show which outcomes follow from explicit assumptions fitted to observed data, and which unmeasured quantities decide the answer.
+
+% ------------------------------------------------------------------ 2
+\section{Two Stories About One Price}
+
+Start with a single store and a single kind of basket. Figure~\ref{fig:one} shows the textbook case. With one price for everyone (panel a), the store picks the price at which selling one more basket would bring in less than it costs. Shoppers who value the basket above that price buy it and keep the difference (consumer surplus). Shoppers who value it above its cost but below the price do not buy at all, a loss to everyone (deadweight loss). With perfect personalization (panel b), the store charges each shopper exactly what they will pay. More people buy, so the deadweight loss disappears, but every dollar of consumer surplus becomes profit.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.4cm}, theory, xmax=10.5, ymax=10.5]
+\nextgroupplot[title={(a) One price for everyone}]
+\addplot[fill=Gain!25, draw=none] coordinates {(0,10) (4,6) (0,6)} -- cycle;
+\addplot[fill=Tag!80, draw=none] coordinates {(0,6) (4,6) (4,2) (0,2)} -- cycle;
+\addplot[fill=Loss!30, draw=none] coordinates {(4,6) (8,2) (4,2)} -- cycle;
+\addplot[Ink, domain=0:10] {10-x};
+\addplot[Slate, dashed, domain=0:10] {2};
+\node[font=\scriptsize] at (axis cs:1.3,7) {Shoppers keep};
+\node[font=\scriptsize] at (axis cs:2,4) {Store's profit};
+\node[font=\scriptsize, align=center] at (axis cs:5.1,3.0) {Lost\\sales};
+\node[font=\scriptsize, anchor=west] at (axis cs:8.5,2.5) {Cost};
+\node[font=\scriptsize, anchor=west] at (axis cs:7.6,1) {Demand};
+\nextgroupplot[title={(b) A personal price for each shopper}]
+\addplot[fill=Tag!80, draw=none] coordinates {(0,10) (8,2) (0,2)} -- cycle;
+\addplot[Ink, domain=0:10] {10-x};
+\addplot[Slate, dashed, domain=0:10] {2};
+\node[font=\scriptsize, align=center] at (axis cs:2.6,4.6) {Store's profit:\\all the surplus};
+\node[font=\scriptsize, anchor=west] at (axis cs:8.5,2.5) {Cost};
+\end{groupplot}
+\end{tikzpicture}
+\caption{\textbf{Theory, not simulation output.} With a single seller, perfect personalization lets more people buy but turns shoppers' surplus into profit. (a) One price: shoppers keep the blue triangle, the store earns the yellow rectangle, and the red triangle is sales lost to the markup. (b) A price for each shopper equal to what they will pay: every sale above cost happens, and all the surplus goes to the store. Straight-line demand and constant cost; illustrative, not drawn to the simulation's scale.}
+\label{fig:one}
+\end{figure}
+
+Real personalization is partial: stores sort shoppers into groups they can tell apart. With two groups, one price must split the difference between them. Separate prices let the store charge more to shoppers who value the basket more and \emph{less} to those who value it less. In a textbook example with demand $P=6-Q$ for one group, $P=10-Q$ for the other and a cost of 2, a single price of 5 becomes personal prices of 4 and 6, and some shoppers who were priced out now buy. This is the industry's argument, and the economics behind it is sound: when the shoppers who value groceries least are also the ones with the lowest incomes, personalization can be progressive.
+
+The rule behind these examples is one equation. For each shopper $i$, a store maximizing profit sets a markup that is inversely proportional to how sensitive that shopper is to price:
+\begin{equation}
+  \frac{p_i - c}{p_i} = \frac{1}{|\varepsilon_i|},
+  \label{eq:lerner}
+\end{equation}
+where $p_i$ is the shopper's price, $c$ the store's cost and $|\varepsilon_i|$ the shopper's own price elasticity. Under a single price, the store applies one average elasticity to everyone. Under personalization, each shopper's elasticity counts. Who gains therefore depends entirely on \emph{who is price-sensitive}. If lower-income households are much more sensitive to price than higher-income ones, they get lower personal prices. If store data instead identifies households with few alternatives (no car, a single store within walking distance), those households become the targets. That is why the answer cannot be settled in the abstract.
+
+% ------------------------------------------------------------------ 3
+\section{Competition Changes the Answer}
+
+Figure~\ref{fig:one} and the two-group example have one store. Real neighborhoods have several, and that changes the logic. Figure~\ref{fig:three} shows two stores at either end of a street, with shoppers spread between them. With one price each, both stores charge every shopper the same amount. With personalization, each store can see which shoppers are loyal to its rival and offer them a discount to switch. The rival must answer shopper by shopper. Competition that used to happen once, over a single posted price, now happens for every household. Shoppers in the middle, who could easily go either way, pay close to cost; even the most loyal shoppers pay no more than before.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[brief, width=0.82\linewidth, height=5.4cm, xmin=0, xmax=1, ymin=0, ymax=5, xtick={0,0.5,1}, xticklabels={Next to store A, Halfway, Next to store B}, ytick=\empty, ylabel={Price paid above cost}, legend pos=south east]
+\addplot[Loss, domain=0:1] {4};
+\addplot[Gain, domain=0:1, samples=101] {4*abs(1-2*x)};
+\addplot[fill=Gain!15, draw=none] coordinates {(0,4) (0.5,0) (1,4)} -- cycle;
+\legend{One price per store, Personal prices when stores see loyalty}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Theory, not simulation output} (after Thisse and Vives \cite{thisse}). With two competing stores that can see each shopper's loyalty, no shopper pays more than under one price per store, and the shaded area is what shoppers gain. Shoppers live along a street between store A and store B and pay a travel cost $t$ per unit of distance; stores have cost $c$. With one price each, both charge $c+t$ (red). With personal prices, each store bids for its rival's regulars, so a shopper's markup falls to $t$ times how much closer they live to one store than the other (blue): zero halfway, $t$ next to a store.}
+\label{fig:three}
+\end{figure}
+
+This result, due to Thisse and Vives \cite{thisse}, is the strongest economic case that personalization can help consumers, and later work showed when it holds: stores must disagree about who their best customers are \cite{corts, fudenberg}. If the data instead tells every store the same thing (this household will pay a lot, wherever it shops), none of them has a reason to undercut the others, and personalized prices rise for exactly those shoppers. Whether data helps or harms shoppers therefore depends on \emph{what it reveals} and \emph{how many stores compete}. Those are empirical questions about real neighborhoods, which is what the simulation is for.
+
+% ------------------------------------------------------------------ 4
+\section{What the Simulation Finds}
+
+The model (Section~\ref{sec:model}) places about 1,000 simulated households in the census tracts of each neighborhood, with incomes and car ownership drawn from the American Community Survey. Each household chooses among its eight nearest full-service grocery stores, or shops elsewhere, every week. Stores know a household's address and, depending on the policy, its own purchase history at that store, its history across every store (the view a delivery platform has) or everything about it. The model is fitted to five national statistics on how households shop, and every result below is reported across the 32 parameter settings that fit them best: the median, with the 10th to 90th percentile in brackets. \textbf{Everything in this section is simulated.} The dollar amounts are what the model's households gain or lose relative to a ban, under the stated assumptions; they are not observed prices or observed losses.
+
+\subsection{Purchase histories make stores compete harder, and shoppers gain a little}
+
+Figure~\ref{fig:ladder} shows what each kind of data does when personalized prices are allowed. Address-only pricing, which amounts to block-by-block zip-code pricing, changes little. Purchase histories change more. A store learns from how often a household shops there; a store the household rarely visits concludes it is loyal elsewhere and offers a discount to win it. In East Harlem the typical shopper gains \$12 a year [about \$0 to \$91] with stores' own histories and \$12 [about \$0 to \$91] with platform data; in Hunts Point, \$8 [about \$0 to \$76] and \$9 [about \$0 to \$79]. Store profits fall by \$4 to \$6 per household. Shoppers gain in 84 to 88\% of the fitted versions.
+
+\begin{figure}[H]
+\centering
+\input{figs/ladder.tex}
+\caption{\textbf{Simulated.} More detailed data makes nearby stores compete harder for each other's regulars, so the typical household gains, but modestly. Each point is the median change in a household's welfare (\$ per year, relative to a ban on personalized prices) across the 32 parameter sets that fit the calibration targets; bars span the 10th to 90th percentiles, which are wide mainly because hidden store loyalty is poorly pinned down. Personalized prices allowed; 10\% of households anonymous. For scale, \$12 a year is about 0.2\% of the modeled grocery spending.}
+\label{fig:ladder}
+\end{figure}
+
+Two things keep these numbers small. First, these are dense urban markets: a household within walking distance of several stores has real alternatives, so no store can extract much. Second, \$12 a year is about 0.2\% of a household's spending on the basket the model tracks. The wide upper ranges come almost entirely from one uncertain quantity, how strongly households stick to particular stores for reasons the data cannot see (Section~\ref{sec:robust}). Where that loyalty is strong, poaching is fierce and shoppers gain more.
+
+The gains are not uniform. In the best-fitting version, households in census tracts surrounded by several stores gain, while some tracts with one dominant nearby store lose (the interactive simulation maps this tract by tract).
+
+
+\subsection{Lower-income households gain most, as the industry says}
+
+Split by income, with stores' own histories, the poorest fifth of households gains \$27 a year in East Harlem and \$18 in Hunts Point, against roughly nothing for the richest fifth. When stores know everything, including income, the redistribution grows: the poorest fifth gains \$83 and \$57, and the richest fifth loses \$49 and \$36. In every fitted version, the poorest fifth does better than the richest.
+
+
+This is the finding that cuts most clearly against the case for a ban, and it deserves to be stated plainly. In the simulated markets, as fitted, personalized grocery prices are mildly progressive.
+
+\subsection{The number nobody has measured decides the sign}
+
+The progressive pattern rests on one parameter, $\gamma$, which governs how fast price sensitivity falls as income rises. The national statistics used to fit the model barely distinguish it from zero: supermarkets' share of food spending differs little between income groups \cite{ersformats}. If lower-income households are in fact much more price-sensitive than that, stores with good data can charge better-off households much more without losing them. Figure~\ref{fig:flip} refits the best-fitting version of the model with the income effect fixed at stronger values. With platform data, the shopper gain shrinks at $\gamma=0.15$, turns into a loss of \$24 (East Harlem) and \$13 (Hunts Point) at $\gamma=0.3$, and reaches a loss of \$108 and \$69 at $\gamma=0.5$, when a household on \$20,000 is twice as price-sensitive as one on \$80,000. Store profits move the other way, rising by \$140 and \$85.
+
+\begin{figure}[H]
+\centering
+\input{figs/flip.tex}
+\caption{\textbf{Simulated.} Whether platform data helps or hurts households depends on one parameter that public data barely pin down. The vertical axis is the change in household welfare (\$ per household per year, relative to a ban) with platform data and personalized prices allowed. Each point refits the best-fitting parameter set to the calibration targets with $\gamma$ held fixed; the dashed line is the fitted value ($\gamma\approx0.05$). At $\gamma=0.5$ a household on \$20,000 is twice as price-sensitive as one on \$80,000, and store profits rise by about as much as households lose.}
+\label{fig:flip}
+\end{figure}
+
+The same unknown sat at the center of this author's earlier simulation of public grocery stores \cite{cobbs}, where it governed whether deep public discounts push private prices up. It cannot be identified from public data. Section~\ref{sec:proposal} proposes how to measure it.
+
+\subsection{A carve-out for discounts can backfire on shoppers who stay anonymous}
+
+Not every shopper can be identified. Some pay cash, skip the app or block tracking. The model sets aside a share of households, 10\% by default, as anonymous: they pay the store's posted price. Many bans, enacted and proposed, exempt discounts or loyalty programs in some form \cite{stateline, loeb}. A stylized version of such a carve-out allows personal prices only as discounts below the posted price. In the model, stores loosen the cap by raising the posted price, by 2.7 to 4.3\% across the scenarios studied. The identified majority barely notices, because their personal prices are set separately. The anonymous minority pays the higher shelf price: \$121 a year more in East Harlem and \$118 in Hunts Point with stores' own histories, and \$167 and \$151 with full data. This happens in every fitted version. In the simulation, a rule meant to protect discounts ends up taxing the people who opt out of being tracked.
+
+\subsection{An anonymity floor helps, and how tight it is decides how much}
+
+One fix is to require that the posted price be one most shoppers actually pay: the posted price may not exceed the median price a store's shoppers pay. Equivalently, at least half of each store's sales must be at the posted price, so discounts can reach at most half. In the model, each store then discounts the households whose best price is furthest below its posted price, up to that limit, and sets its posted price knowing the rest will pay it.
+
+The floor works, but only partly. With stores' own histories, anonymous shoppers' losses fall from \$121 to \$66 a year in East Harlem and from \$118 to \$57 in Hunts Point; with full data, from \$167 to \$94 and from \$151 to \$81. The floor reduces the harm in every fitted version, by a median of 45 to 49\%, but anonymous shoppers still lose in every version. When 40\% of shoppers are anonymous, the floor barely binds, because that many sales are already at the posted price.
+
+Figure~\ref{fig:sweep} shows, for the best-fitting version, that the limit is a dial between a pure discounts rule and a ban. Allowing discounts on at most 25\% of sales holds anonymous shoppers' losses to about \$26 to \$31 a year; at 10\%, to \$7 to \$9, while tracked shoppers still gain \$9 to \$12. A tight floor keeps most of what discounts offer while removing most of the penalty for declining to be tracked.
+
+\begin{figure}[H]
+\centering
+\input{figs/sweep.tex}
+\caption{\textbf{Simulated.} The tighter the limit on discounted sales, the less households that decline tracking pay, while tracked households keep most of their gains. Change per household per year relative to a ban, for anonymous households (red) and tracked households (blue), under a rule that allows personal prices only as discounts from the posted price and caps the share of each store's sales that may be discounted. Best-fitting parameter set, stores' own purchase histories, 10\% of households anonymous. 100\% is a pure discounts-only rule; 50\% is the median floor.}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{What the policy options do}
+
+Table~\ref{tab:policy} compares the options. ``Disclosure'' is modeled as a labeling law like New York's. How many shoppers a label leads to block tracking has not been measured; the model assumes 40\%, and stores personalize for the rest.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{Y R R R R >{\raggedleft\arraybackslash}p{2.7cm}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{East Harlem}} & \multicolumn{2}{c}{\textbf{Hunts Point}} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Policy and data} & Shoppers & Stores & Shoppers & Stores & \textbf{Anonymous, EH / HP}\\
+\midrule
+Ban (baseline) & \$0 & \$0 & \$0 & \$0 & \$0 / \$0 \\
+Disclosure only, own histories (40\% block tracking) & +\$7 & $-$\$3 & +\$4 & $-$\$2 & $-$\$5 / +\$1 \\
+Allowed, stores' own histories & +\$12 & $-$\$6 & +\$8 & $-$\$4 & +\$2 / +\$2 \\
+Allowed, platform data & +\$12 & $-$\$4 & +\$9 & $-$\$4 & +\$2 / +\$2 \\
+Allowed, stores know everything & +\$6 & +\$1 & +\$4 & +\$2 & +\$2 / +\$2 \\
+Discounts only, own histories & +\$10 & $-$\$6 & +\$6 & $-$\$3 & \textcolor{Loss}{$-$\$121 / $-$\$118} \\
+Discounts only, stores know everything & +\$4 & +\$1 & +\$3 & +\$2 & \textcolor{Loss}{$-$\$167 / $-$\$151} \\
+Discounts with a median floor, own histories & +\$10 & $-$\$6 & +\$5 & $-$\$2 & $-$\$66 / $-$\$57 \\
+Discounts with a median floor, everything & +\$4 & +\$1 & +\$2 & +\$3 & $-$\$94 / $-$\$81 \\
+\midrule
+Allowed, platform data, strong income effect ($\gamma = 0.5$) & \textcolor{Loss}{$-$\$108} & +\$140 & \textcolor{Loss}{$-$\$69} & +\$85 & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Change per household per year against a ban. Medians across 32 fitted versions with 10\% of shoppers anonymous, except the disclosure row (40\%) and the last row (best-fitting version, refitted at $\gamma=0.5$). ``Stores'' is the change in store profit per household.}
+\label{tab:policy}
+\end{table}
+
+% ------------------------------------------------------------------ 5
+\section{What a Ban Does Not Reach}
+
+\subsection{Pricing algorithms that learn to go easy on each other}
+
+Bans on surveillance pricing target prices set from personal data. They generally leave alone pricing algorithms that use none; New York's ban, for example, would still permit such dynamic pricing \cite{wsgr}. That leaves open a problem economists have demonstrated in simulations: pricing algorithms that learn by trial and error can find their way to high prices without ever communicating \cite{calvano}. Whether this happens in real markets is still being studied; the evidence here, like theirs, is simulated. To test it here, the model's two-store version gives each store a learning algorithm (Q-learning) that sees only last period's two prices and its own profit, and knows nothing about demand or its rival.
+
+Across 12 independent runs, the algorithms settled at a median price of \$112.60 [\$107.80 to \$115.00], against a competitive price of \$100 and a fully collusive price of \$117.75: 87\% of the way from competition to collusion, measured in profit (Figure~\ref{fig:bots}). When the same algorithms set separate prices for each third of shoppers by basket value, they did about as well for themselves (89\%) and charged the high-value third \$123.70 against a competitive \$103.75. No run settled at the competitive price. A ban on personal-data pricing would leave the uniform-price version of this problem untouched. It is an antitrust problem, not a privacy one.
+
+\begin{figure}[H]
+\centering
+\input{figs/bots.tex}
+\caption{\textbf{Simulated, not observed.} Pricing algorithms that learn only from their own profits settle well above the competitive price without communicating. Two stores in the lab version of the model each run Q-learning \cite{calvano}, seeing only last period's two prices. (a) Average price in one learning run, one price for all shoppers, in blocks of 25,000 periods; the dashed line is the competitive (Nash) price and the dotted line the price that maximizes joint profit. (b) Prices the algorithms settle on across 12 independent runs (dot: median; bar: 10th to 90th percentile), with one price for all and with separate prices for the low-, middle- and high-value thirds of shoppers; open circles mark the competitive price and crosses the collusive price for each. All 12 runs converged for one price and for the high-value third, 11 of 12 for the other two. A ban on personal-data pricing would leave the one-price case untouched.}
+\label{fig:bots}
+\end{figure}
+
+\subsection{Personalized prices hide demand from everyone, regulators included}
+
+In the simulation, a store that personalizes prices generates sales data that mislead anyone who reads them naively. Take the biggest East Harlem store in the best-fitting version, with platform data. The households it charges most are those living nearest and keenest to shop there, so across 300 sampled households higher prices go with \emph{more} buying: the apparent price elasticity is about +12.5, as if demand sloped upward. The true demand curve, traced by moving all the store's prices together, slopes down: a 1\% price rise costs the store about 3.5\% of its sales. In every fitted version, demand estimated from personalized sales slopes the wrong way. Firms can get around this with randomized price experiments on their own customers. Instacart says on its own website that it runs such tests and that shoppers are not aware they are in one \cite{cr}, and Dubé and Misra's study of personalized pricing was built on one \cite{dube}. A regulator with only transaction data cannot run them. Enforcement needs access to the experiments and the algorithms, not just the receipts.
+
+
+\subsection{The economy-wide view: household-specific inflation and invisible markups}
+
+Two simulated results reach beyond a single neighborhood. First, personalized prices make inflation household-specific. With full data, the price the poorest fifth of simulated East Harlem households pays falls by 2.9\%, while the richest fifth pays 1.1\% more; an index of average prices would show almost nothing. Second, posted prices and paid prices can move in opposite directions. Under the discounts-only rule with stores' own histories, simulated shelf prices rise by 2.7 to 3.6\% while the average price actually paid falls by about 0.3 to 0.4\%. Statistical agencies have built price indexes around prices on offer to everyone. The UK's statistics office, for example, records the shelf price and does not use loyalty-card prices, because it counts only discounts available to all; it has begun collecting loyalty prices separately and planned to add retailers' transaction data \cite{ons}. If personal prices spread, indexes built on posted prices could drift away from what households pay, in either direction, and by different amounts for different households. The same gap matters for the debate over rising markups \cite{deloecker}: realized markups can change while list prices stand still.
+
+
+% ------------------------------------------------------------------ 6
+\section{Agent-Based Model Architecture and Mathematical Formulation}
+\label{sec:model}
+
+The model is written in Python and runs on a laptop; the code, input data and saved outputs for every scenario are in the repository linked on the first page. This section documents it in enough detail to replicate.
+
+\subsection{Spatial environment and agent population}
+
+Each study area is defined around a public grocery site announced by New York City: La Marqueta in East Harlem and The Peninsula in Hunts Point \cite{nycgro}. Households are drawn from the census tracts within 1.6 km of each site, in proportion to the number of households in each tract (American Community Survey 2019--2023, table B19001) \cite{acs}. Each household's income is drawn from its tract's distribution across 16 income brackets, uniformly within a bracket, and whether it owns a car from the tract's share of households with no vehicle (table B08201). Households are placed at their tract's internal point with about 150 m of random spread. Stores are every full-service grocery of at least 7,500 square feet within 2.2 km of the site in the New York State Retail Food Stores list \cite{nysstores}, excluding pharmacies, online warehouses and bakeries: 29 stores in East Harlem and 12 in Hunts Point. Each household considers its eight nearest stores and an outside option (other formats, online, or farther stores).
+
+\subsection{Household demand}
+
+Each week, household $i$ chooses store $j$ or the outside option ($j=0$, with utility normalized to zero). The utility of a trip to store $j$ is
+\begin{equation}
+  U_{ij} = v_i + \xi_{ij} + \delta \ln\!\left(\frac{A_j}{20{,}000}\right) - \tau_i\, d_{ij} - \alpha_i\, p_{ij} + \varepsilon_{ij},
+  \label{eq:utility}
+\end{equation}
+where $v_i \sim N(v_0, \sigma_v^2)$ is how much the household values the basket, $\xi_{ij} \sim N(0, \sigma_\xi^2)$ its lasting taste for store $j$ (assortment, staff, habit), $A_j$ the store's floor area, $d_{ij}$ the distance in kilometers, $p_{ij}$ the price the store offers this household and $\varepsilon_{ij}$ an independent type-I extreme value shock each week. Price and travel sensitivity depend on the household:
+\begin{equation}
+  \alpha_i = \alpha_0 \left(\frac{y_i}{\$40{,}000}\right)^{-\gamma}, \qquad
+  \tau_i = \begin{cases} \tau_{\text{car}} & \text{with a car},\\ \omega\, \tau_{\text{car}} & \text{without}, \end{cases}
+  \label{eq:sens}
+\end{equation}
+with income $y_i$ floored at \$5,000 and $\omega > 1$ the extra burden of walking or transit. The probability of choosing store $j$ is the logit share
+\begin{equation}
+  P_{ij} = \frac{\exp(V_{ij})}{1 + \sum_{k} \exp(V_{ik})}, \qquad V_{ij} = U_{ij} - \varepsilon_{ij}.
+\end{equation}
+
+\subsection{What stores know, and how they learn it}
+
+Stores never see $v_i$, $\xi_{ij}$, income or car ownership directly. What they know is a ladder of four levels, each a policy choice:
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Address only.} The household's tract, and so the tract's income and car-ownership distributions, and its exact distance to each store.
+  \item \textbf{Own purchase history.} The address plus how many of the household's last $T=26$ weekly trips were to this store.
+  \item \textbf{Platform data.} The address plus the household's full trip history across every store, the view of a delivery platform.
+  \item \textbf{Everything.} Income, car ownership and all tastes, exactly.
+\end{enumerate}
+Histories are simulated under the ban, so what data reveals emerges from shopping behaviour rather than being assumed. Stores form beliefs by Bayes' rule, using importance weights on a shared set of $R=128$ scrambled Sobol draws $r$ from the tract-level prior. For a store seeing only its own visit count $n_{ij}$,
+\begin{equation}
+  w_{ir}^{(j)} \propto \left(P_{ij}^{(r)}\right)^{n_{ij}} \left(1 - P_{ij}^{(r)}\right)^{T - n_{ij}},
+\end{equation}
+and for a platform seeing all counts,
+\begin{equation}
+  w_{ir} \propto \left(P_{i0}^{(r)}\right)^{n_{i0}} \prod_{k} \left(P_{ik}^{(r)}\right)^{n_{ik}},
+\end{equation}
+where $P^{(r)}$ are choice probabilities under draw $r$ at ban prices.
+
+\subsection{Pricing and equilibrium}
+
+A share $a$ of households is anonymous and pays the store's posted price $\bar p_j$. For each identified household, a store chooses a personal price to maximize expected profit $\mathbb{E}_w\!\left[(p_{ij}-c)\,P_{ij}\right]$ given its beliefs and rivals' prices, which gives the first-order condition
+\begin{equation}
+  p_{ij} = c + \frac{\mathbb{E}_w\!\left[P_{ij}\right]}{\mathbb{E}_w\!\left[\alpha_i P_{ij}(1-P_{ij})\right]},
+  \label{eq:foc}
+\end{equation}
+the logit form of the per-shopper markup rule~(\ref{eq:lerner}). The posted price solves the same condition summed over anonymous households (whose aggregate demand the store knows). Under a ban, every household pays $\bar p_j$. Under discounts only, $p_{ij} \le \bar p_j$, and households at the cap enter the posted price's condition. Under the anonymity floor, a store may also sell below $\bar p_j$ to households accounting for at most half of its expected sales; it discounts those whose best price is furthest below $\bar p_j$, and the rest pay $\bar p_j$. Floor results are stable to within \$0.10 after 300 iterations, where those runs are stopped. Cost is $c = \$75$ per weekly basket. The Nash equilibrium is found by damped iteration with Newton steps on each condition; all 2,624 scenario solutions without the floor converged.
+
+\subsection{Welfare accounting}
+
+A household's weekly consumer surplus in dollars is the logit inclusive value divided by its price sensitivity,
+\begin{equation}
+  CS_i = \frac{1}{\alpha_i} \ln\!\Big(1 + \sum_k \exp(V_{ik})\Big),
+\end{equation}
+and results report $52\,(CS_i - CS_i^{\text{ban}})$ per year. Store profit is $\sum_j (p_{ij}-c)P_{ij}$ per household, also annualized. Each household buys one basket a week of about \$100; actual grocery spending is larger, so dollar figures should be read as per \$100 of weekly spending.
+
+\subsection{Learning pricing algorithms}
+
+The algorithm test uses the two-store lab version of the model (an earlier, stylized version with one weekly basket and calibrated taste parameters). Each store runs Q-learning over a grid of 15 prices spanning the competitive and collusive prices, with state given by last period's two prices, learning rate 0.15, discount factor 0.95 and exploration probability $e^{-4\times 10^{-6} t}$, following \cite{calvano}. A run ends when both stores' greedy strategies are unchanged for 100,000 periods (median about 1.8 million periods). The collusion index is $\Delta = (\pi - \pi^{N})/(\pi^{M}-\pi^{N})$, where $\pi^N$ and $\pi^M$ are profits at the competitive and joint-profit prices.
+
+% ------------------------------------------------------------------ 7
+\section{Calibration and Validation}
+
+The model has eight parameters. Rather than set them by hand, they are fitted by approximate Bayesian computation \cite{abc}: 2,048 draws from wide priors, a second round perturbing the best 64, and the 32 closest fits kept. Fit is measured against five statistics (Table~\ref{tab:calib}). Because national statistics stand in for two New York neighborhoods, tolerances are wide.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{p{4.4cm} r r Y}
+\toprule
+\textbf{Statistic} & \textbf{Target} & \textbf{Model} & \textbf{Source}\\
+\midrule
+Basket price, \$ & 100 & 101 [97--105] & A \$100 basket at \$75 cost: a 25\% gross margin, near supermarket norms \\
+Share of baskets at full-service stores & 68\% & 70\% [59--78] & Supermarkets take 65 to 71\% of at-home food spending across income groups, 2008--12 \cite{ersformats} \\
+Distance to primary store $\div$ nearest & 1.7 & 2.0 [1.6--2.3] & SNAP households live 1.96 miles from the nearest supermarket but travel 3.36 to their main store \cite{ersdist} \\
+Income gap in that share, points & +5.4 & +9 [3--14] & 65.4\% under \$12k vs.\ 70.8\% at \$100k and up \cite{ersformats} \\
+No car vs.\ car, low income, points & $-11$ & $-7$ [$-18$ to $-1$] & 74\% of low-income households with no car living over 0.5 mi from a supermarket visit a large grocer in a typical week, vs.\ 85\% of others (2012) \cite{ersaccess} \\
+\bottomrule
+\end{tabularx}
+\caption{Calibration targets (observed, from the sources shown) and simulated fit: medians and 10 to 90\% ranges across the 32 accepted parameter sets. The access target combines distance and car ownership; the model's counterpart compares low-income households without and with a car.}
+\label{tab:calib}
+\end{table}
+
+The fitted parameters are tight where the targets bite and loose where they do not. Price sensitivity $\alpha_0$ is pinned between 0.039 and 0.070. The income effect $\gamma$ is fitted near zero [0.009 to 0.072], but only weakly, which is why Figure~\ref{fig:flip} varies it directly. Hidden store loyalty $\sigma_\xi$ [0.27 to 2.03], the walking burden $\omega$ [2.9 to 7.2] and the pull of larger stores $\delta$ [0.28 to 1.09] remain uncertain and drive the width of the reported ranges.
+
+Two checks compare simulated results with observed evidence the model was not fitted to. With purchase-history or platform data, the simulated gap between the 5th and 95th percentile prices for the same basket at a single store is 4 to 17\%; Consumer Reports observed gaps of up to 23\% on single items on Instacart \cite{cr}. In the lab version with a single store and full data, personalization raises simulated profit by about 19\% over the best single price, while 64\% of shoppers pay less even though shoppers lose overall. Dubé and Misra's field experiment with a large digital firm found the same pattern: a 19\% profit gain over the optimized uniform price, a 23\% fall in total consumer surplus, and more than 60\% of consumers paying less \cite{dube}. The agreement is encouraging but is a check on plausibility, not a test of the model's predictions for New York groceries.
+
+% ------------------------------------------------------------------ 8
+\section{Robustness and Sensitivity}
+\label{sec:robust}
+
+Table~\ref{tab:shares} reports how often each headline finding holds across the 32 fitted versions, the format used in \cite{cobbs}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{Y r r}
+\toprule
+\textbf{Finding} & \textbf{East Harlem} & \textbf{Hunts Point}\\
+\midrule
+Address-only pricing moves the average shopper by less than \$5 a year & 53\% & 63\% \\
+Stores' own purchase histories leave the average shopper better off & 88\% & 88\% \\
+Platform data leaves the average shopper better off & 88\% & 84\% \\
+Own purchase histories lower store profits & 75\% & 72\% \\
+With full data, the poorest fifth gains more than the richest & 100\% & 100\% \\
+Discounts only makes anonymous shoppers worse off & 100\% & 100\% \\
+Discounts only narrows the gap between the poorest and richest fifth & 100\% & 100\% \\
+A median floor reduces anonymous shoppers' losses from discounts only & 100\% & 100\% \\
+Anonymous shoppers still lose under a median floor & 100\% & 100\% \\
+Demand estimated from personalized sales slopes upward & 100\% & 100\% \\
+\bottomrule
+\end{tabularx}
+\caption{Share of the 32 fitted versions in which each finding holds (10\% of shoppers anonymous).}
+\label{tab:shares}
+\end{table}
+
+Partial rank correlations across the fitted versions identify what drives each result. Whether purchase histories help shoppers, and by how much, depends mostly on hidden store loyalty $\sigma_\xi$ (correlation 0.86 to 0.96): the stronger it is, the more there is for stores to learn and fight over. The income gap under full data depends on $\gamma$ (0.94 to 0.95). The cost of discounts-only to anonymous shoppers grows with hidden loyalty as well ($-0.62$ to $-0.84$).
+
+Table~\ref{tab:checks} changes the model's structure and numerics for the best-fitting version. The direction of every result survives every structural change except one: a strong income effect, which reverses the platform result, as shown in Figure~\ref{fig:flip}. Numerical choices (random seeds, twice as many households, twice as many belief draws) move household results by a few dollars and anonymous-shopper results by up to \$15. Platform results move by 16 to 31\% with twice as many belief draws, because a platform's sharp beliefs rest on few effective draws.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{Y r r r r}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Shoppers, own histories}} & \multicolumn{2}{c}{\textbf{Anonymous, discounts only}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Change to the model} & EH & HP & EH & HP \\
+\midrule
+Best-fitting version & +\$19 & +\$16 & $-$\$147 & $-$\$132 \\
+Households consider 4 nearest stores & +\$33 & +\$27 & $-$\$196 & $-$\$167 \\
+Households consider 12 nearest stores & +\$12 & +\$10 & $-$\$137 & $-$\$138 \\
+4 weeks of purchase history & +\$12 & +\$9 & $-$\$117 & $-$\$99 \\
+52 weeks of purchase history & +\$20 & +\$17 & $-$\$157 & $-$\$137 \\
+Strong income effect ($\gamma = 0.5$, refitted) & +\$1 & +\$8 & $-$\$302 & $-$\$181 \\
+256 belief draws & +\$18 & +\$14 & $-$\$152 & $-$\$139 \\
+2,000 households & +\$21 & +\$18 & $-$\$144 & $-$\$130 \\
+Other random seeds (8 / 9) & +\$23 / +\$16 & +\$18 / +\$13 & $-$\$161 / $-$\$143 & $-$\$147 / $-$\$131 \\
+\bottomrule
+\end{tabularx}
+\caption{Structural and numerical checks on the best-fitting version, \$ per household per year, 10\% of shoppers anonymous.}
+\label{tab:checks}
+\end{table}
+
+% ------------------------------------------------------------------ 9
+\section{Key Findings and Limitations}
+
+All six findings are simulation results.
+
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{In dense urban grocery markets, personalization's effect on the average shopper is small and usually positive.} Purchase histories make nearby stores compete for each other's regulars; the typical shopper gains about \$8 to \$12 a year.
+  \item \textbf{It is mildly progressive as fitted.} The poorest fifth gains most, and with full data the richest fifth loses.
+  \item \textbf{One unmeasured number can reverse it.} If price sensitivity falls steeply with income, platform data costs shoppers \$69 to \$108 a year and raises store profits by a similar amount.
+  \item \textbf{A discounts-only carve-out raises posted prices,} costing anonymous shoppers \$118 to \$167 a year, in every fitted version. A median floor cuts that by about half; tighter limits on discounted sales nearly remove it.
+  \item \textbf{Personal prices corrupt demand data} and push posted-price indexes away from what households pay.
+  \item \textbf{Learning algorithms reach near-collusive profits} with or without personal data.
+\end{enumerate}
+
+\textbf{Limitations.} These are simulation results under explicit assumptions, not forecasts or measurements; no real store's prices were observed for this study. Households buy one standardized basket a week; real personalization works item by item, through coupons and loyalty points. There is no store entry or exit, so thin-margin stores that lose profit stay open. National statistics stand in for two New York neighborhoods. Anonymous shoppers are drawn at random; if in practice they are disproportionately older or lower-income, the carve-out's harm would fall on them. The share of shoppers a label leads to block tracking (40\% in the disclosure scenario) is assumed, not measured. The floor's store behaviour (discount the households furthest below the posted price) is a close but not exact optimum. Platform beliefs are approximated with a limited number of draws. The algorithm test uses a two-store lab market. And the welfare measure counts money only: it gives no weight to privacy, dignity or the sense of being watched, so if anything it understates the case against surveillance pricing.
+
+% ------------------------------------------------------------------ 10
+\section{A Progressive Policy Framework: Ban It, Then Go Further}
+
+The simulation supports banning surveillance pricing. As fitted, the household gains a ban gives up are small, \$8 to \$12 a year, about a tenth of one week's \$100 basket, while the losses it insures against are large: a steep income effect, a dominant platform holding everyone's history, or algorithms that learn to coordinate. When the upside is a few dollars and the downside is a hundred, caution is the reasonable choice. But the evidence also shows that a ban alone will not deliver one fair price.
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Protect people who decline tracking.} Where discounts or rewards programs remain legal, require that most sales be at the posted price. In the simulation, a median floor halves the penalty anonymous shoppers pay under a pure discounts carve-out; limiting discounts to a quarter or less of a store's sales nearly removes it while keeping most of the discounts.
+  \item \textbf{Aim data limits at intermediaries.} The largest effects come from data that spans every trip and every store. Limits on collecting and sharing personal data for pricing should bind delivery platforms and data brokers, not only stores.
+  \item \textbf{Give enforcers access to experiments and algorithms.} Because personalized sales data can misrepresent demand, attorneys general and the FTC should be able to require pricing logs, the records of randomized price tests and the inputs to pricing algorithms.
+  \item \textbf{Treat algorithmic coordination as an antitrust problem.} Bans on personal-data pricing do not reach algorithms that use no personal data. The city ordinances against rent-setting software show one model; competition law should cover shared pricing software and algorithms that learn to avoid price competition in other markets too.
+  \item \textbf{Measure what households pay.} Commission transaction-price audits in low-income neighborhoods, using shopper profiles that differ in data and device, and publish household-level price indexes alongside posted-price ones.
+  \item \textbf{Deliver targeted relief directly.} The progressive potential of personalized prices (lower prices for those with less) is better delivered by public, accountable means, such as means-tested discounts at public grocery stores \cite{cobbs}, than by private algorithms whose targeting can reverse.
+\end{itemize}
+
+\subsection*{The strongest objections}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{p{3.3cm} Y Y}
+\toprule
+\textbf{Objection} & \textbf{The critics' case} & \textbf{Reply, and its limits}\\
+\midrule
+A ban takes discounts away & Bans would impair discounts and loyalty rewards that shoppers rely on \cite{ccia}. & Partly right in the simulation: as fitted, most households pay less and the poorest fifth gains most. But the gains are small, and they reverse if price sensitivity falls steeply with income. Targeted relief can be delivered directly. \\
+It is efficient & Personal prices let more people buy, so total surplus rises. & True in the simulation, and tiny: households and stores together gain \$0 to \$7 a year per household. Efficiency is not the issue; who keeps the gain is. \\
+Competition will discipline it & Stores fighting over each other's customers push prices down. & Often true in the simulated dense markets (households gain in 84 to 88\% of versions), but not where one store dominates, where one platform holds the data, or where algorithms learn to coordinate. \\
+Disclosure is enough & Labeling laws like New York's tell shoppers when a price is personal; let them choose. & The label helps only those who act on it, and under a discounts-only rule opting out is penalized unless a floor protects it. \\
+Any discrimination is unfair & Charging people differently for the same groceries is wrong in itself. & A legitimate view the welfare numbers do not capture. The model counts money, not dignity or privacy, so it understates this cost. \\
+It is only a model & Simulations can be tuned to say anything. & Fair: the results are not observations. They are shown across 32 versions fitted to published statistics, with the code public. Directions are robust; magnitudes are uncertain, and the key unknown is named and measurable. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------------ 11
+\section{Proposal: Measure How Price Sensitivity Varies With Income}
+\label{sec:proposal}
+
+Both this study and its predecessor on public grocery stores \cite{cobbs} hinge on one quantity public data cannot supply: how much more price-sensitive lower-income households are than higher-income ones. Cities that run or plan public grocery stores, New York among them, are well placed to measure it. Their stores could vary posted discounts on a rotating set of items across weeks, a standard retail practice, and record purchases by neighborhood and, with consent, by income band. A few months of data would identify $\gamma$ directly. The same estimate would tell a city how deep its public discounts should be and tell enforcers how much harm surveillance pricing can do. It is the cheapest way to replace the model's widest uncertainty with a measurement.
+
+% ------------------------------------------------------------------ REFERENCES
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{0.2em}
+\bibitem{sf} Bay City News. ``San Francisco Becomes First in Nation to Ban Use of AI Algorithmic Tools to Set Rent Prices.'' \emph{Local News Matters}, September 4, 2024. \url{https://localnewsmatters.org/2024/09/04/san-francisco-becomes-first-in-nation-to-ban-use-of-ai-algorithmic-tools-to-set-rent-prices/}
+\bibitem{route} Stateline via Route Fifty. ``Cities Lead Bans on Algorithmic Rent Hikes as States Lag Behind.'' March 31, 2025. \url{https://www.route-fifty.com/management/2025/03/cities-lead-bans-algorithmic-rent-hikes-states-lag-behind/404160}
+\bibitem{morgan} Morgan Lewis. ``Algorithmic Rent-Pricing Litigation Expands Under New State and Local Laws.'' August 21, 2026. \url{https://www.morganlewis.com/pubs/2026/08/algorithmic-rent-pricing-litigation-expands-under-new-state-and-local-laws}
+\bibitem{nydisclose} Office of the Governor of New York. ``Governor Hochul Announces Nation-Leading Surveillance Pricing Law Now in Effect.'' November 24, 2025. \url{https://www.governor.ny.gov/news/protecting-new-yorkers-secret-online-price-hikes-governor-hochul-announces-nation-leading}
+\bibitem{stateline} Stateline. ``States Begin Banning `Surveillance Pricing' That Uses Personal Data to Charge More.'' August 4, 2026. \url{https://stateline.org/2026/08/04/states-begin-banning-surveillance-pricing-that-uses-personal-data-to-charge-more/}
+\bibitem{fpf} Future of Privacy Forum. ``Clean-Up on Aisle Three: New Jersey Becomes Third State to Regulate Data-Driven Pricing This Year.'' 2026. \url{https://fpf.org/blog/clean-up-on-aisle-three-new-jersey-becomes-third-state-to-regulate-data-driven-pricing-this-year/}
+\bibitem{loeb} Loeb \& Loeb. ``One Fair Price Act: New York's Developing Approach to Surveillance Pricing.'' June 2026. \url{https://www.loeb.com/en/insights/passle/2026/06/one-fair-price-act-new-yorks-developing-approach-to-surveillance-pricing}. The bill (S.8623B/A.9349B) passed both chambers in June 2026 and awaited the governor's action as of December 2026.
+\bibitem{wsgr} Wilson Sonsini. ``New York Legislature Passes Ban on Personalized Pricing.'' June 10, 2026. \url{https://www.wsgr.com/en/insights/new-york-legislature-passes-ban-on-personalized-pricing.html}
+\bibitem{bgov} Bloomberg Government. ``State Data-Driven Pricing Bans Spark Industry Pushback.'' April 21, 2026. \url{https://news.bgov.com/litigation/state-data-driven-pricing-bans-spark-industry-pushback}
+\bibitem{polis} Bloomberg Government. ``Polis Vetoes Colorado Limits on AI-Fueled Wage, Price Decisions.'' June 2026 (veto of HB 26-1210, June 2, 2026). \url{https://news.bgov.com/litigation/polis-vetoes-colorado-limits-on-ai-fueled-wage-price-decisions}
+\bibitem{ftc} Federal Trade Commission. ``FTC Seeks Comment on Enforcement Policy Statement Regarding Personalized Pricing.'' Press release, August 19, 2026. \url{https://www.ftc.gov/news-events/news/press-releases/2026/08/ftc-seeks-comment-enforcement-policy-statement-regarding-personalized-pricing}
+\bibitem{ccia} Business and trade associations' coalition letter to Governor Hochul on the One Fair Price Act. August 7, 2026. \url{https://ccianet.org/wp-content/uploads/securepdfs/2026/08/One-Fair-Price-Act-Trades-Coalition-Letter.pdf}
+\bibitem{nycgro} New York City Office of the Mayor. ``Mayor Mamdani Announces La Marqueta as First Site Identified for City's Public Grocery Stores,'' April 14, 2026, and ``Mayor Mamdani Announces the Peninsula in the Bronx as the Second Site for City's Public Grocery Stores,'' May 18, 2026. \url{https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-announces-the-peninsula-in-the-bronx-as-the-second.html}
+\bibitem{cr} Consumer Reports and Groundwork Collaborative. ``New Report Exposes Instacart's Hidden Price Games.'' Press release, December 2025. \url{https://www.consumerreports.org/media-room/press-releases/2025/12/new-report-exposes-instacarts-hidden-price-games/}
+\bibitem{thisse} Thisse, J.-F., and X. Vives. ``On the Strategic Choice of Spatial Price Policy.'' \emph{American Economic Review} 78(1): 122--137, 1988.
+\bibitem{corts} Corts, K. ``Third-Degree Price Discrimination in Oligopoly: All-Out Competition and Strategic Commitment.'' \emph{RAND Journal of Economics} 29(2): 306--323, 1998. \href{https://doi.org/10.2307/2555890}{doi:10.2307/2555890}
+\bibitem{fudenberg} Fudenberg, D., and J. Tirole. ``Customer Poaching and Brand Switching.'' \emph{RAND Journal of Economics} 31(4): 634--657, 2000. \href{https://doi.org/10.2307/2696352}{doi:10.2307/2696352}
+\bibitem{calvano} Calvano, E., G. Calzolari, V. Denicolò, and S. Pastorello. ``Artificial Intelligence, Algorithmic Pricing, and Collusion.'' \emph{American Economic Review} 110(10): 3267--3297, 2020. \href{https://doi.org/10.1257/aer.20190623}{doi:10.1257/aer.20190623}
+\bibitem{dube} Dubé, J.-P., and S. Misra. ``Personalized Pricing and Consumer Welfare.'' \emph{Journal of Political Economy} 131(1): 131--189, 2023. \href{https://doi.org/10.1086/720793}{doi:10.1086/720793}
+\bibitem{deloecker} De Loecker, J., J. Eeckhout, and G. Unger. ``The Rise of Market Power and the Macroeconomic Implications.'' \emph{Quarterly Journal of Economics} 135(2): 561--644, 2020. \href{https://doi.org/10.1093/qje/qjz041}{doi:10.1093/qje/qjz041}
+\bibitem{ons} Office for National Statistics (UK). ``Methodology on Prices Collection for Grocery Items,'' FOI-2023-1237, August 11, 2023. \url{https://cy.ons.gov.uk/aboutus/transparencyandgovernance/freedomofinformationfoi/methodologyonpricescollectionforgroceryitems}
+\bibitem{abc} Beaumont, M., W. Zhang, and D. Balding. ``Approximate Bayesian Computation in Population Genetics.'' \emph{Genetics} 162(4): 2025--2035, 2002. \href{https://doi.org/10.1093/genetics/162.4.2025}{doi:10.1093/genetics/162.4.2025}
+\bibitem{ersformats} USDA Economic Research Service. ``Share of Monthly Food Expenditures by Store Format and Income.'' Charts of Note, April 10, 2017. \url{https://www.ers.usda.gov/data-products/charts-of-note/83094}
+\bibitem{ersdist} USDA Economic Research Service. ``U.S. Food Shoppers Do Not Usually Shop at the Closest Grocery Store.'' Charts of Note, March 31, 2015. \url{https://www.ers.usda.gov/data-products/charts-of-note/78100}
+\bibitem{ersaccess} USDA Economic Research Service. Charts of Note on access-burdened households and large grocery store visits, October 19, 2017. \url{https://ers.usda.gov/data-products/charts-of-note/85480}
+\bibitem{nysstores} New York State Department of Agriculture and Markets. Retail Food Stores. \url{https://data.ny.gov/Economic-Development/Retail-Food-Stores/9a8c-vfzj}
+\bibitem{acs} U.S. Census Bureau. American Community Survey 2019--2023 5-year estimates, tables B19001 and B08201; 2023 cartographic boundary files.
+\bibitem{cobbs} Cobbs, K. ``The Public Grocery Store Is Not Enough: Policy Brief and Agent-Based Model Documentation.'' December 2026. \url{https://github.com/HavensGuide/PublicGroceryABM}
+\end{thebibliography}
+
+\end{document}

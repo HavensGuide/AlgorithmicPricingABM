@@ -1,0 +1,2907 @@
+{
+"ladder": {
+"east_harlem|neighborhood": [
+-0.6,
+4.0,
+34.7
+],
+"east_harlem|own": [
+0.1,
+11.5,
+91.1
+],
+"east_harlem|platform": [
+-0.4,
+11.9,
+91.2
+],
+"east_harlem|full": [
+-4.0,
+5.6,
+49.9
+],
+"hunts_point|neighborhood": [
+-1.7,
+1.9,
+30.0
+],
+"hunts_point|own": [
+-0.2,
+7.5,
+75.6
+],
+"hunts_point|platform": [
+-0.3,
+9.4,
+79.2
+],
+"hunts_point|full": [
+-1.7,
+3.8,
+42.8
+]
+},
+"ladder_profit": {
+"east_harlem|neighborhood": [
+-26.6,
+-4.1,
+-0.2
+],
+"east_harlem|own": [
+-85.4,
+-6.3,
+2.3
+],
+"east_harlem|platform": [
+-91.4,
+-4.2,
+7.8
+],
+"east_harlem|full": [
+-51.9,
+0.9,
+12.2
+],
+"hunts_point|neighborhood": [
+-26.0,
+-3.2,
+1.1
+],
+"hunts_point|own": [
+-65.8,
+-3.8,
+2.7
+],
+"hunts_point|platform": [
+-72.8,
+-3.9,
+6.4
+],
+"hunts_point|full": [
+-42.9,
+2.2,
+8.8
+]
+},
+"quint": {
+"east_harlem|own": [
+[
+10.4,
+26.6,
+120.4
+],
+[
+3.9,
+13.1,
+98.9
+],
+[
+1.3,
+10.9,
+71.4
+],
+[
+-5.1,
+8.4,
+90.9
+],
+[
+-14.2,
+-0.3,
+54.5
+]
+],
+"east_harlem|platform": [
+[
+13.8,
+29.7,
+126.7
+],
+[
+4.8,
+13.4,
+96.0
+],
+[
+-1.8,
+10.8,
+68.9
+],
+[
+-10.3,
+8.5,
+84.9
+],
+[
+-18.2,
+0.1,
+56.1
+]
+],
+"east_harlem|full": [
+[
+45.3,
+82.9,
+145.5
+],
+[
+16.4,
+42.4,
+76.0
+],
+[
+-7.4,
+2.7,
+52.2
+],
+[
+-55.3,
+-13.6,
+34.2
+],
+[
+-125.0,
+-48.9,
+-16.3
+]
+],
+"hunts_point|own": [
+[
+6.8,
+18.3,
+80.9
+],
+[
+0.7,
+7.5,
+98.1
+],
+[
+-0.9,
+9.2,
+73.6
+],
+[
+-3.3,
+5.6,
+78.1
+],
+[
+-6.6,
+2.3,
+56.5
+]
+],
+"hunts_point|platform": [
+[
+8.7,
+19.6,
+81.8
+],
+[
+2.1,
+10.9,
+99.4
+],
+[
+-1.9,
+9.8,
+80.0
+],
+[
+-5.2,
+8.2,
+79.6
+],
+[
+-9.3,
+3.9,
+51.3
+]
+],
+"hunts_point|full": [
+[
+30.4,
+56.5,
+99.4
+],
+[
+8.7,
+29.1,
+70.9
+],
+[
+-2.3,
+6.4,
+41.9
+],
+[
+-37.0,
+-8.9,
+48.1
+],
+[
+-91.2,
+-35.5,
+-7.8
+]
+]
+},
+"flip": {
+"east_harlem": [
+[
+0.04761633239015661,
+20.8,
+-13.4
+],
+[
+0.15,
+9.3,
+3.6
+],
+[
+0.3,
+-23.8,
+49.1
+],
+[
+0.5,
+-107.5,
+140.1
+]
+],
+"hunts_point": [
+[
+0.04761633239015661,
+18.4,
+-11.0
+],
+[
+0.15,
+10.6,
+1.1
+],
+[
+0.3,
+-13.0,
+32.0
+],
+[
+0.5,
+-68.6,
+85.3
+]
+]
+},
+"gamma_fit_central": 0.04761633239015661,
+"bots": {
+"uniform": {
+"share": 1.0,
+"nash_price": 100.0,
+"joint_price": 117.75,
+"nash_profit": 9.976764459863416,
+"joint_profit": 12.488804589872357,
+"collusion": [
+0.68,
+0.87,
+0.94
+],
+"price": [
+107.8,
+112.6,
+115.0
+],
+"converged": 12,
+"sessions": 12,
+"periods": 1819500
+},
+"low-value third": {
+"share": 0.3335,
+"nash_price": 95.25,
+"joint_price": 102.25,
+"nash_profit": 6.319719953991973,
+"joint_profit": 6.8094713655072265,
+"collusion": [
+0.69,
+0.82,
+0.95
+],
+"price": [
+98.4,
+99.3,
+101.1
+],
+"converged": 11,
+"sessions": 12,
+"periods": 1730000
+},
+"middle third": {
+"share": 0.33325,
+"nash_price": 100.75,
+"joint_price": 114.5,
+"nash_profit": 11.235036149785284,
+"joint_profit": 13.535303131752322,
+"collusion": [
+0.74,
+0.83,
+0.95
+],
+"price": [
+107.7,
+109.5,
+112.6
+],
+"converged": 11,
+"sessions": 12,
+"periods": 1646500
+},
+"high-value third": {
+"share": 0.33325,
+"nash_price": 103.75,
+"joint_price": 129.5,
+"nash_profit": 13.861446780542344,
+"joint_profit": 20.673099795275423,
+"collusion": [
+0.76,
+0.91,
+0.98
+],
+"price": [
+118.2,
+123.7,
+128.3
+],
+"converged": 12,
+"sessions": 12,
+"periods": 1516000
+}
+},
+"illusion_slope_points": 12.546476461978845,
+"illusion_store": "Ideal Food Basket",
+"macro": {
+"east_harlem|allow|own": {
+"paid_q": [
+[
+-3.89,
+-0.88,
+-0.37
+],
+[
+-3.4,
+-0.46,
+-0.16
+],
+[
+-2.99,
+-0.39,
+-0.08
+],
+[
+-2.95,
+-0.31,
+0.06
+],
+[
+-2.48,
+-0.1,
+0.31
+]
+],
+"markup_ban": 0.2638,
+"markup": 0.2575,
+"posted": [
+-1.68,
+0.06,
+0.35
+],
+"paid": [
+-3.16,
+-0.41,
+-0.04
+]
+},
+"east_harlem|allow|platform": {
+"paid_q": [
+[
+-4.06,
+-0.97,
+-0.53
+],
+[
+-3.55,
+-0.48,
+-0.18
+],
+[
+-3.01,
+-0.39,
+0.02
+],
+[
+-2.86,
+-0.34,
+0.19
+],
+[
+-2.53,
+-0.14,
+0.37
+]
+],
+"markup_ban": 0.2638,
+"markup": 0.2577,
+"posted": [
+-1.68,
+0.06,
+0.35
+],
+"paid": [
+-3.27,
+-0.44,
+-0.02
+]
+},
+"east_harlem|allow|full": {
+"paid_q": [
+[
+-4.39,
+-2.87,
+-1.26
+],
+[
+-2.98,
+-1.42,
+-0.6
+],
+[
+-2.33,
+-0.24,
+0.13
+],
+[
+-1.95,
+0.18,
+1.3
+],
+[
+-0.67,
+1.06,
+2.94
+]
+],
+"markup_ban": 0.2638,
+"markup": 0.2581,
+"posted": [
+-1.68,
+0.06,
+0.35
+],
+"paid": [
+-2.43,
+-0.35,
+-0.0
+]
+},
+"east_harlem|discount|own": {
+"paid_q": [
+[
+-3.62,
+-0.83,
+-0.36
+],
+[
+-3.21,
+-0.45,
+-0.14
+],
+[
+-2.15,
+-0.24,
+-0.01
+],
+[
+-2.71,
+-0.31,
+0.04
+],
+[
+-2.09,
+-0.1,
+0.28
+]
+],
+"markup_ban": 0.2638,
+"markup": 0.2576,
+"posted": [
+1.37,
+2.65,
+8.12
+],
+"paid": [
+-2.75,
+-0.37,
+-0.03
+]
+},
+"east_harlem|discount|full": {
+"paid_q": [
+[
+-4.16,
+-2.69,
+-1.11
+],
+[
+-2.81,
+-1.25,
+-0.54
+],
+[
+-1.34,
+0.02,
+0.39
+],
+[
+-1.75,
+0.19,
+1.29
+],
+[
+-0.62,
+0.9,
+2.41
+]
+],
+"markup_ban": 0.2638,
+"markup": 0.2595,
+"posted": [
+2.3,
+3.81,
+9.9
+],
+"paid": [
+-2.05,
+-0.29,
+0.03
+]
+},
+"hunts_point|allow|own": {
+"paid_q": [
+[
+-3.85,
+-0.78,
+-0.27
+],
+[
+-3.58,
+-0.37,
+-0.06
+],
+[
+-3.14,
+-0.43,
+-0.01
+],
+[
+-3.16,
+-0.24,
+0.08
+],
+[
+-2.66,
+-0.16,
+0.13
+]
+],
+"markup_ban": 0.2558,
+"markup": 0.25,
+"posted": [
+-2.35,
+-0.33,
+0.0
+],
+"paid": [
+-3.23,
+-0.35,
+-0.02
+]
+},
+"hunts_point|allow|platform": {
+"paid_q": [
+[
+-3.85,
+-0.87,
+-0.38
+],
+[
+-3.56,
+-0.47,
+-0.11
+],
+[
+-3.21,
+-0.4,
+0.01
+],
+[
+-3.33,
+-0.31,
+0.13
+],
+[
+-2.75,
+-0.23,
+0.17
+]
+],
+"markup_ban": 0.2558,
+"markup": 0.2498,
+"posted": [
+-2.35,
+-0.33,
+0.0
+],
+"paid": [
+-3.35,
+-0.4,
+-0.02
+]
+},
+"hunts_point|allow|full": {
+"paid_q": [
+[
+-3.89,
+-2.46,
+-0.98
+],
+[
+-2.88,
+-1.06,
+-0.41
+],
+[
+-2.47,
+-0.33,
+0.03
+],
+[
+-2.2,
+0.11,
+0.98
+],
+[
+-0.93,
+0.7,
+2.37
+]
+],
+"markup_ban": 0.2558,
+"markup": 0.2535,
+"posted": [
+-2.35,
+-0.33,
+0.0
+],
+"paid": [
+-2.32,
+-0.24,
+0.0
+]
+},
+"hunts_point|discount|own": {
+"paid_q": [
+[
+-3.53,
+-0.68,
+-0.25
+],
+[
+-3.07,
+-0.29,
+-0.01
+],
+[
+-2.74,
+-0.3,
+0.02
+],
+[
+-2.64,
+-0.12,
+0.1
+],
+[
+-2.36,
+-0.19,
+0.08
+]
+],
+"markup_ban": 0.2558,
+"markup": 0.2514,
+"posted": [
+1.34,
+3.56,
+9.55
+],
+"paid": [
+-2.81,
+-0.29,
+-0.01
+]
+},
+"hunts_point|discount|full": {
+"paid_q": [
+[
+-3.61,
+-2.24,
+-0.91
+],
+[
+-2.45,
+-0.79,
+-0.26
+],
+[
+-2.08,
+-0.14,
+0.15
+],
+[
+-1.68,
+0.26,
+1.09
+],
+[
+-1.21,
+0.48,
+1.85
+]
+],
+"markup_ban": 0.2558,
+"markup": 0.2544,
+"posted": [
+2.25,
+4.33,
+11.42
+],
+"paid": [
+-2.03,
+-0.18,
+0.01
+]
+}
+},
+"sweep": {
+"east_harlem|own": [
+{
+"share": 0.1,
+"anon": -9.2,
+"ident": 12.1,
+"shoppers": 10.3,
+"stores": -6.5,
+"posted": 0.23,
+"q1": 16.3,
+"q5": 4.6
+},
+{
+"share": 0.25,
+"anon": -30.9,
+"ident": 18.5,
+"shoppers": 14.4,
+"stores": -9.2,
+"posted": 0.72,
+"q1": 25.9,
+"q5": 3.8
+},
+{
+"share": 0.5,
+"anon": -76.7,
+"ident": 26.1,
+"shoppers": 17.6,
+"stores": -12.2,
+"posted": 1.71,
+"q1": 33.1,
+"q5": 4.8
+},
+{
+"share": 0.75,
+"anon": -136.3,
+"ident": 32.3,
+"shoppers": 18.3,
+"stores": -12.7,
+"posted": 3.03,
+"q1": 38.9,
+"q5": 3.2
+},
+{
+"share": 1.0,
+"anon": -146.6,
+"ident": 33.1,
+"shoppers": 18.2,
+"stores": -12.6,
+"posted": 3.25,
+"q1": 39.2,
+"q5": 2.4
+}
+],
+"east_harlem|full": [
+{
+"share": 0.1,
+"anon": -20.9,
+"ident": 4.1,
+"shoppers": 2.0,
+"stores": 1.8,
+"posted": 0.5,
+"q1": 49.8,
+"q5": -21.4
+},
+{
+"share": 0.25,
+"anon": -51.4,
+"ident": 8.5,
+"shoppers": 3.6,
+"stores": 1.3,
+"posted": 1.22,
+"q1": 71.4,
+"q5": -46.5
+},
+{
+"share": 0.5,
+"anon": -108.4,
+"ident": 16.6,
+"shoppers": 6.3,
+"stores": -1.6,
+"posted": 2.52,
+"q1": 85.5,
+"q5": -62.1
+},
+{
+"share": 0.75,
+"anon": -183.7,
+"ident": 24.4,
+"shoppers": 7.1,
+"stores": -2.5,
+"posted": 4.15,
+"q1": 94.5,
+"q5": -68.6
+},
+{
+"share": 1.0,
+"anon": -205.3,
+"ident": 26.2,
+"shoppers": 7.0,
+"stores": -2.3,
+"posted": 4.57,
+"q1": 94.1,
+"q5": -69.9
+}
+],
+"hunts_point|own": [
+{
+"share": 0.1,
+"anon": -7.2,
+"ident": 9.1,
+"shoppers": 7.7,
+"stores": -4.5,
+"posted": 0.17,
+"q1": 11.6,
+"q5": 5.4
+},
+{
+"share": 0.25,
+"anon": -25.7,
+"ident": 15.3,
+"shoppers": 11.9,
+"stores": -6.9,
+"posted": 0.66,
+"q1": 17.2,
+"q5": 9.6
+},
+{
+"share": 0.5,
+"anon": -67.5,
+"ident": 21.6,
+"shoppers": 14.2,
+"stores": -8.5,
+"posted": 1.79,
+"q1": 21.9,
+"q5": 10.3
+},
+{
+"share": 0.75,
+"anon": -123.2,
+"ident": 27.3,
+"shoppers": 14.8,
+"stores": -9.2,
+"posted": 3.34,
+"q1": 23.9,
+"q5": 9.1
+},
+{
+"share": 1.0,
+"anon": -132.0,
+"ident": 28.1,
+"shoppers": 14.8,
+"stores": -9.1,
+"posted": 3.67,
+"q1": 24.3,
+"q5": 9.2
+}
+],
+"hunts_point|full": [
+{
+"share": 0.1,
+"anon": -18.3,
+"ident": 2.7,
+"shoppers": 1.0,
+"stores": 2.7,
+"posted": 0.49,
+"q1": 42.4,
+"q5": -18.3
+},
+{
+"share": 0.25,
+"anon": -44.5,
+"ident": 6.5,
+"shoppers": 2.2,
+"stores": 2.7,
+"posted": 1.2,
+"q1": 57.5,
+"q5": -36.6
+},
+{
+"share": 0.5,
+"anon": -94.9,
+"ident": 13.7,
+"shoppers": 4.7,
+"stores": 0.7,
+"posted": 2.57,
+"q1": 65.8,
+"q5": -41.4
+},
+{
+"share": 0.75,
+"anon": -165.0,
+"ident": 21.3,
+"shoppers": 5.8,
+"stores": -0.3,
+"posted": 4.52,
+"q1": 66.7,
+"q5": -42.6
+},
+{
+"share": 1.0,
+"anon": -180.4,
+"ident": 22.7,
+"shoppers": 5.9,
+"stores": -0.3,
+"posted": 5.13,
+"q1": 67.0,
+"q5": -42.6
+}
+]
+},
+"east_harlem|floor|own|0.1": {
+"dcs": [
+0.0,
+9.7,
+90.5
+],
+"dprofit": [
+-83.2,
+-5.8,
+2.1
+],
+"dtotal": [
+1.4,
+3.6,
+8.4
+],
+"anon": [
+-118.9,
+-66.2,
+-34.0
+],
+"ident": [
+3.1,
+16.6,
+109.5
+],
+"car": [
+-4.6,
+6.1,
+93.0
+],
+"nocar": [
+1.2,
+10.2,
+84.9
+],
+"spread": [
+0.059,
+0.098,
+0.15
+],
+"el_true": [
+-4.4,
+-3.6,
+-3.2
+],
+"el_naive": [
+12.8,
+17.8,
+33.2
+],
+"winners": [
+0.488,
+0.568,
+0.735
+],
+"losers": [
+0.261,
+0.418,
+0.501
+]
+},
+"hunts_point|floor|own|0.1": {
+"dcs": [
+-0.4,
+5.4,
+74.4
+],
+"dprofit": [
+-65.9,
+-2.4,
+2.5
+],
+"dtotal": [
+2.0,
+3.6,
+9.8
+],
+"anon": [
+-113.3,
+-56.6,
+-28.6
+],
+"ident": [
+1.9,
+11.6,
+91.4
+],
+"car": [
+-4.3,
+10.1,
+86.0
+],
+"nocar": [
+0.1,
+5.4,
+69.5
+],
+"spread": [
+0.032,
+0.063,
+0.166
+],
+"el_true": [
+-4.8,
+-3.9,
+-3.5
+],
+"el_naive": [
+26.8,
+34.8,
+54.1
+],
+"winners": [
+0.567,
+0.619,
+0.729
+],
+"losers": [
+0.271,
+0.369,
+0.417
+]
+},
+"east_harlem|floor|full|0.1": {
+"dcs": [
+-4.1,
+3.8,
+59.4
+],
+"dprofit": [
+-59.6,
+0.9,
+10.9
+],
+"dtotal": [
+-2.6,
+4.8,
+7.5
+],
+"anon": [
+-133.6,
+-93.7,
+-64.6
+],
+"ident": [
+3.4,
+12.1,
+76.8
+],
+"car": [
+-5.9,
+-0.4,
+63.3
+],
+"nocar": [
+-4.2,
+5.1,
+56.6
+],
+"spread": [
+0.09,
+0.118,
+0.166
+],
+"el_true": [
+-4.5,
+-3.6,
+-3.2
+],
+"el_naive": [
+11.0,
+15.3,
+27.4
+],
+"winners": [
+0.464,
+0.527,
+0.64
+],
+"losers": [
+0.355,
+0.469,
+0.532
+]
+},
+"hunts_point|floor|full|0.1": {
+"dcs": [
+-2.2,
+2.4,
+49.4
+],
+"dprofit": [
+-48.5,
+2.6,
+8.9
+],
+"dtotal": [
+2.7,
+5.4,
+7.0
+],
+"anon": [
+-123.1,
+-81.2,
+-46.4
+],
+"ident": [
+2.4,
+9.0,
+65.0
+],
+"car": [
+-9.0,
+-0.8,
+55.3
+],
+"nocar": [
+-1.8,
+4.2,
+45.9
+],
+"spread": [
+0.06,
+0.089,
+0.179
+],
+"el_true": [
+-4.8,
+-4.0,
+-3.5
+],
+"el_naive": [
+19.1,
+28.0,
+37.1
+],
+"winners": [
+0.498,
+0.544,
+0.633
+],
+"losers": [
+0.365,
+0.447,
+0.5
+]
+},
+"east_harlem|floor|own|0.4": {
+"dcs": [
+-0.8,
+4.9,
+45.8
+],
+"dprofit": [
+-39.5,
+-1.6,
+2.6
+],
+"dtotal": [
+0.9,
+2.6,
+6.3
+],
+"anon": [
+-116.2,
+-48.3,
+-21.6
+],
+"ident": [
+12.0,
+37.8,
+147.7
+],
+"car": [
+-3.0,
+3.4,
+59.5
+],
+"nocar": [
+-0.5,
+4.2,
+43.3
+],
+"spread": [
+0.054,
+0.091,
+0.137
+],
+"el_true": [
+-4.4,
+-3.6,
+-3.2
+],
+"el_naive": [
+16.2,
+22.4,
+42.9
+],
+"winners": [
+0.426,
+0.49,
+0.563
+],
+"losers": [
+0.435,
+0.506,
+0.567
+]
+},
+"hunts_point|floor|own|0.4": {
+"dcs": [
+-0.7,
+2.8,
+38.7
+],
+"dprofit": [
+-32.6,
+-1.2,
+1.9
+],
+"dtotal": [
+1.2,
+2.5,
+6.4
+],
+"anon": [
+-100.2,
+-41.3,
+-16.0
+],
+"ident": [
+8.8,
+31.0,
+125.6
+],
+"car": [
+-2.1,
+7.4,
+53.2
+],
+"nocar": [
+-1.1,
+2.1,
+30.5
+],
+"spread": [
+0.027,
+0.056,
+0.108
+],
+"el_true": [
+-4.7,
+-3.9,
+-3.5
+],
+"el_naive": [
+35.7,
+47.4,
+67.4
+],
+"winners": [
+0.483,
+0.552,
+0.581
+],
+"losers": [
+0.414,
+0.445,
+0.494
+]
+},
+"east_harlem|allow|own|0.1": {
+"dcs": [
+0.1,
+11.5,
+91.1
+],
+"dprofit": [
+-85.4,
+-6.3,
+2.3
+],
+"dtotal": [
+0.5,
+4.0,
+8.9
+],
+"anon": [
+-7.5,
+2.2,
+37.3
+],
+"ident": [
+0.7,
+12.4,
+97.3
+],
+"car": [
+-0.2,
+16.1,
+100.5
+],
+"nocar": [
+0.8,
+9.3,
+82.2
+],
+"spread": [
+0.071,
+0.109,
+0.159
+],
+"el_true": [
+-4.5,
+-3.6,
+-3.2
+],
+"el_naive": [
+11.8,
+16.4,
+28.6
+],
+"winners": [
+0.544,
+0.685,
+0.797
+],
+"losers": [
+0.203,
+0.311,
+0.435
+]
+},
+"hunts_point|allow|own|0.1": {
+"dcs": [
+-0.2,
+7.5,
+75.6
+],
+"dprofit": [
+-65.8,
+-3.8,
+2.7
+],
+"dtotal": [
+1.9,
+4.0,
+9.8
+],
+"anon": [
+-2.2,
+2.2,
+38.4
+],
+"ident": [
+-0.0,
+7.9,
+79.9
+],
+"car": [
+-0.5,
+23.0,
+98.6
+],
+"nocar": [
+-3.4,
+4.1,
+48.4
+],
+"spread": [
+0.038,
+0.068,
+0.13
+],
+"el_true": [
+-4.8,
+-4.0,
+-3.5
+],
+"el_naive": [
+24.3,
+31.7,
+48.7
+],
+"winners": [
+0.582,
+0.718,
+0.807
+],
+"losers": [
+0.19,
+0.262,
+0.388
+]
+},
+"east_harlem|allow|platform|0.1": {
+"dcs": [
+-0.4,
+11.9,
+91.2
+],
+"dprofit": [
+-91.4,
+-4.2,
+7.8
+],
+"dtotal": [
+-2.1,
+7.4,
+11.0
+],
+"anon": [
+-7.5,
+2.2,
+37.3
+],
+"ident": [
+-0.0,
+12.7,
+96.7
+],
+"car": [
+-4.5,
+14.3,
+106.8
+],
+"nocar": [
+0.6,
+10.4,
+84.7
+],
+"spread": [
+0.086,
+0.117,
+0.171
+],
+"el_true": [
+-4.5,
+-3.6,
+-3.2
+],
+"el_naive": [
+11.0,
+15.3,
+26.0
+],
+"winners": [
+0.546,
+0.677,
+0.799
+],
+"losers": [
+0.201,
+0.318,
+0.45
+]
+},
+"hunts_point|allow|platform|0.1": {
+"dcs": [
+-0.3,
+9.4,
+79.2
+],
+"dprofit": [
+-72.8,
+-3.9,
+6.4
+],
+"dtotal": [
+2.9,
+6.7,
+11.0
+],
+"anon": [
+-2.2,
+2.2,
+38.4
+],
+"ident": [
+-0.1,
+10.1,
+83.8
+],
+"car": [
+-2.9,
+22.7,
+106.0
+],
+"nocar": [
+-3.6,
+6.8,
+43.0
+],
+"spread": [
+0.052,
+0.076,
+0.135
+],
+"el_true": [
+-4.8,
+-3.9,
+-3.5
+],
+"el_naive": [
+23.0,
+29.3,
+41.6
+],
+"winners": [
+0.568,
+0.698,
+0.803
+],
+"losers": [
+0.189,
+0.284,
+0.409
+]
+},
+"east_harlem|allow|full|0.1": {
+"dcs": [
+-4.0,
+5.6,
+49.9
+],
+"dprofit": [
+-51.9,
+0.9,
+12.2
+],
+"dtotal": [
+-3.4,
+5.1,
+8.7
+],
+"anon": [
+-7.5,
+2.2,
+37.3
+],
+"ident": [
+-3.7,
+6.0,
+52.3
+],
+"car": [
+-3.4,
+9.4,
+68.7
+],
+"nocar": [
+-6.4,
+4.5,
+47.5
+],
+"spread": [
+0.106,
+0.138,
+0.181
+],
+"el_true": [
+-4.6,
+-3.6,
+-3.2
+],
+"el_naive": [
+10.3,
+14.1,
+26.2
+],
+"winners": [
+0.546,
+0.66,
+0.762
+],
+"losers": [
+0.237,
+0.334,
+0.449
+]
+},
+"hunts_point|allow|full|0.1": {
+"dcs": [
+-1.7,
+3.8,
+42.8
+],
+"dprofit": [
+-42.9,
+2.2,
+8.8
+],
+"dtotal": [
+2.9,
+5.8,
+7.9
+],
+"anon": [
+-2.2,
+2.2,
+38.4
+],
+"ident": [
+-1.8,
+4.2,
+43.2
+],
+"car": [
+-6.4,
+14.6,
+71.3
+],
+"nocar": [
+-7.8,
+1.9,
+15.2
+],
+"spread": [
+0.072,
+0.092,
+0.147
+],
+"el_true": [
+-4.9,
+-4.0,
+-3.5
+],
+"el_naive": [
+18.5,
+26.0,
+34.9
+],
+"winners": [
+0.546,
+0.652,
+0.774
+],
+"losers": [
+0.221,
+0.333,
+0.425
+]
+},
+"east_harlem|discount|own|0.1": {
+"dcs": [
+0.1,
+10.3,
+81.9
+],
+"dprofit": [
+-74.3,
+-5.9,
+2.2
+],
+"dtotal": [
+1.7,
+3.8,
+8.8
+],
+"anon": [
+-312.3,
+-120.8,
+-49.4
+],
+"ident": [
+4.5,
+22.6,
+117.6
+],
+"car": [
+-3.0,
+11.5,
+87.7
+],
+"nocar": [
+1.1,
+9.7,
+79.0
+],
+"spread": [
+0.064,
+0.104,
+0.159
+],
+"el_true": [
+-4.4,
+-3.6,
+-3.2
+],
+"el_naive": [
+13.7,
+19.0,
+35.4
+],
+"winners": [
+0.547,
+0.669,
+0.74
+],
+"losers": [
+0.257,
+0.329,
+0.439
+]
+},
+"hunts_point|discount|own|0.1": {
+"dcs": [
+-0.3,
+6.1,
+67.0
+],
+"dprofit": [
+-58.2,
+-2.6,
+2.6
+],
+"dtotal": [
+2.0,
+3.9,
+9.8
+],
+"anon": [
+-284.8,
+-118.3,
+-43.4
+],
+"ident": [
+3.4,
+17.3,
+98.8
+],
+"car": [
+-2.1,
+15.4,
+84.9
+],
+"nocar": [
+-1.7,
+4.7,
+51.7
+],
+"spread": [
+0.036,
+0.068,
+0.13
+],
+"el_true": [
+-4.8,
+-3.9,
+-3.5
+],
+"el_naive": [
+28.5,
+38.5,
+57.2
+],
+"winners": [
+0.609,
+0.702,
+0.748
+],
+"losers": [
+0.249,
+0.291,
+0.369
+]
+},
+"east_harlem|discount|full|0.1": {
+"dcs": [
+-3.9,
+4.2,
+43.3
+],
+"dprofit": [
+-45.9,
+0.8,
+11.1
+],
+"dtotal": [
+-3.8,
+4.9,
+7.8
+],
+"anon": [
+-393.4,
+-167.2,
+-92.9
+],
+"ident": [
+5.7,
+19.3,
+82.8
+],
+"car": [
+-5.3,
+2.5,
+48.4
+],
+"nocar": [
+-5.0,
+4.6,
+43.3
+],
+"spread": [
+0.106,
+0.136,
+0.181
+],
+"el_true": [
+-4.5,
+-3.6,
+-3.2
+],
+"el_naive": [
+11.5,
+16.0,
+29.6
+],
+"winners": [
+0.515,
+0.629,
+0.702
+],
+"losers": [
+0.297,
+0.366,
+0.477
+]
+},
+"hunts_point|discount|full|0.1": {
+"dcs": [
+-1.7,
+3.1,
+38.4
+],
+"dprofit": [
+-38.4,
+2.2,
+8.6
+],
+"dtotal": [
+2.8,
+5.5,
+7.3
+],
+"anon": [
+-354.5,
+-151.3,
+-72.1
+],
+"ident": [
+4.2,
+15.7,
+71.6
+],
+"car": [
+-7.5,
+6.2,
+53.8
+],
+"nocar": [
+-4.0,
+2.7,
+15.2
+],
+"spread": [
+0.066,
+0.092,
+0.147
+],
+"el_true": [
+-4.8,
+-4.0,
+-3.5
+],
+"el_naive": [
+20.9,
+29.6,
+41.0
+],
+"winners": [
+0.542,
+0.639,
+0.709
+],
+"losers": [
+0.288,
+0.356,
+0.445
+]
+},
+"east_harlem|allow|own|0.4": {
+"dcs": [
+-0.7,
+6.6,
+57.6
+],
+"dprofit": [
+-54.2,
+-2.5,
+2.6
+],
+"dtotal": [
+-0.1,
+2.4,
+5.9
+],
+"anon": [
+-9.3,
+-5.0,
+2.8
+],
+"ident": [
+1.6,
+13.8,
+90.5
+],
+"car": [
+-3.4,
+8.0,
+65.2
+],
+"nocar": [
+-0.4,
+4.8,
+51.2
+],
+"spread": [
+0.071,
+0.103,
+0.147
+],
+"el_true": [
+-4.5,
+-3.7,
+-3.2
+],
+"el_naive": [
+12.0,
+16.8,
+31.9
+],
+"winners": [
+0.375,
+0.499,
+0.725
+],
+"losers": [
+0.261,
+0.469,
+0.599
+]
+},
+"hunts_point|allow|own|0.4": {
+"dcs": [
+-0.5,
+4.3,
+49.4
+],
+"dprofit": [
+-42.4,
+-1.9,
+2.2
+],
+"dtotal": [
+1.2,
+2.7,
+7.2
+],
+"anon": [
+-1.2,
+0.5,
+13.7
+],
+"ident": [
+-0.4,
+6.1,
+74.0
+],
+"car": [
+-0.6,
+15.3,
+74.4
+],
+"nocar": [
+-2.9,
+2.1,
+26.2
+],
+"spread": [
+0.037,
+0.063,
+0.108
+],
+"el_true": [
+-4.8,
+-4.0,
+-3.5
+],
+"el_naive": [
+24.8,
+33.7,
+50.1
+],
+"winners": [
+0.414,
+0.62,
+0.759
+],
+"losers": [
+0.228,
+0.312,
+0.447
+]
+},
+"east_harlem|discount|own|0.4": {
+"dcs": [
+-0.8,
+4.9,
+45.4
+],
+"dprofit": [
+-39.0,
+-1.6,
+2.5
+],
+"dtotal": [
+0.9,
+2.6,
+6.3
+],
+"anon": [
+-119.3,
+-48.7,
+-21.6
+],
+"ident": [
+12.0,
+38.0,
+148.9
+],
+"car": [
+-3.0,
+3.5,
+59.0
+],
+"nocar": [
+-0.5,
+4.2,
+43.2
+],
+"spread": [
+0.054,
+0.091,
+0.137
+],
+"el_true": [
+-4.4,
+-3.6,
+-3.2
+],
+"el_naive": [
+16.2,
+22.4,
+43.0
+],
+"winners": [
+0.427,
+0.49,
+0.564
+],
+"losers": [
+0.434,
+0.506,
+0.567
+]
+},
+"hunts_point|discount|own|0.4": {
+"dcs": [
+-0.7,
+2.8,
+38.6
+],
+"dprofit": [
+-32.6,
+-1.2,
+1.9
+],
+"dtotal": [
+1.2,
+2.5,
+6.4
+],
+"anon": [
+-101.9,
+-41.5,
+-16.0
+],
+"ident": [
+8.8,
+31.1,
+126.0
+],
+"car": [
+-2.0,
+7.5,
+52.7
+],
+"nocar": [
+-1.0,
+2.1,
+30.4
+],
+"spread": [
+0.027,
+0.056,
+0.108
+],
+"el_true": [
+-4.7,
+-3.9,
+-3.5
+],
+"el_naive": [
+35.7,
+47.4,
+67.3
+],
+"winners": [
+0.484,
+0.552,
+0.581
+],
+"losers": [
+0.414,
+0.445,
+0.495
+]
+},
+"east_harlem|discount|neighborhood|0.1": {
+"dcs": [
+-0.6,
+4.0,
+34.9
+],
+"dprofit": [
+-25.4,
+-4.0,
+-0.1
+],
+"dtotal": [
+-0.5,
+0.3,
+5.9
+],
+"anon": [
+-82.4,
+-48.8,
+-29.5
+],
+"ident": [
+2.4,
+9.9,
+45.7
+],
+"car": [
+-1.5,
+9.7,
+44.0
+],
+"nocar": [
+-0.7,
+1.9,
+27.4
+],
+"spread": [
+0.021,
+0.044,
+0.073
+],
+"el_true": [
+-4.0,
+-3.5,
+-3.2
+],
+"el_naive": [
+9.2,
+14.4,
+25.9
+],
+"winners": [
+0.404,
+0.485,
+0.745
+],
+"losers": [
+0.247,
+0.482,
+0.571
+]
+},
+"hunts_point|discount|neighborhood|0.1": {
+"dcs": [
+-1.7,
+1.8,
+30.8
+],
+"dprofit": [
+-25.2,
+-3.0,
+1.2
+],
+"dtotal": [
+-1.4,
+-0.3,
+4.0
+],
+"anon": [
+-88.9,
+-41.4,
+-17.2
+],
+"ident": [
+1.2,
+7.7,
+39.2
+],
+"car": [
+-2.4,
+10.9,
+42.7
+],
+"nocar": [
+-5.3,
+-0.5,
+12.2
+],
+"spread": [
+0.014,
+0.034,
+0.074
+],
+"el_true": [
+-4.3,
+-3.9,
+-3.4
+],
+"el_naive": [
+20.9,
+26.1,
+32.7
+],
+"winners": [
+0.473,
+0.579,
+0.731
+],
+"losers": [
+0.216,
+0.372,
+0.482
+]
+},
+"east_harlem|allow|neighborhood|0.1": {
+"dcs": [
+-0.6,
+4.0,
+34.7
+],
+"dprofit": [
+-26.6,
+-4.1,
+-0.2
+],
+"dtotal": [
+-0.7,
+0.2,
+5.7
+],
+"anon": [
+-7.5,
+2.2,
+37.3
+],
+"ident": [
+-0.3,
+4.0,
+34.3
+],
+"car": [
+-1.1,
+11.3,
+45.5
+],
+"nocar": [
+-1.0,
+1.8,
+25.2
+],
+"spread": [
+0.028,
+0.051,
+0.083
+],
+"el_true": [
+-4.0,
+-3.5,
+-3.2
+],
+"el_naive": [
+7.9,
+11.9,
+21.7
+],
+"winners": [
+0.426,
+0.492,
+0.709
+],
+"losers": [
+0.276,
+0.479,
+0.559
+]
+},
+"hunts_point|allow|neighborhood|0.1": {
+"dcs": [
+-1.7,
+1.9,
+30.0
+],
+"dprofit": [
+-26.0,
+-3.2,
+1.1
+],
+"dtotal": [
+-2.3,
+-0.4,
+2.9
+],
+"anon": [
+-2.2,
+2.2,
+38.4
+],
+"ident": [
+-1.7,
+1.9,
+28.9
+],
+"car": [
+-2.4,
+12.3,
+47.7
+],
+"nocar": [
+-6.3,
+-0.5,
+10.5
+],
+"spread": [
+0.017,
+0.04,
+0.075
+],
+"el_true": [
+-4.3,
+-3.9,
+-3.4
+],
+"el_naive": [
+17.6,
+21.7,
+29.4
+],
+"winners": [
+0.437,
+0.565,
+0.717
+],
+"losers": [
+0.218,
+0.391,
+0.498
+]
+},
+"calib": {
+"target": {
+"price": 100.0,
+"inside": 0.68,
+"bypass": 1.7,
+"inc_gap": 0.054,
+"car_gap": -0.11
+},
+"tol": {
+"price": 2.0,
+"inside": 0.04,
+"bypass": 0.35,
+"inc_gap": 0.04,
+"car_gap": 0.06
+},
+"n": 32,
+"moments": {
+"price": [
+96.726,
+101.24,
+105.086
+],
+"inside": [
+0.592,
+0.696,
+0.775
+],
+"bypass": [
+1.632,
+2.022,
+2.323
+],
+"inc_gap": [
+0.029,
+0.09,
+0.138
+],
+"car_gap": [
+-0.177,
+-0.067,
+-0.007
+]
+},
+"params": {
+"alpha0": [
+0.039,
+0.047,
+0.07
+],
+"gamma": [
+0.009,
+0.034,
+0.072
+],
+"v_sd": [
+0.918,
+2.178,
+2.68
+],
+"tau_car": [
+0.085,
+0.231,
+0.633
+],
+"walk_ratio": [
+2.93,
+6.016,
+7.231
+],
+"delta": [
+0.278,
+0.804,
+1.09
+],
+"xi_sd": [
+0.272,
+0.691,
+2.028
+],
+"v0": [
+3.815,
+4.962,
+7.921
+]
+}
+},
+"shares": [
+{
+"finding": "Address-only pricing moves the average shopper by less than $5 a year",
+"east_harlem": 0.531,
+"hunts_point": 0.625
+},
+{
+"finding": "Stores' own purchase histories leave the average shopper better off",
+"east_harlem": 0.875,
+"hunts_point": 0.875
+},
+{
+"finding": "Platform data leaves the average shopper better off",
+"east_harlem": 0.875,
+"hunts_point": 0.844
+},
+{
+"finding": "Own purchase histories lower store profits",
+"east_harlem": 0.75,
+"hunts_point": 0.719
+},
+{
+"finding": "With full data the poorest fifth gains more than the richest",
+"east_harlem": 1.0,
+"hunts_point": 1.0
+},
+{
+"finding": "Discounts only makes anonymous shoppers worse off (own histories)",
+"east_harlem": 1.0,
+"hunts_point": 1.0
+},
+{
+"finding": "Discounts only narrows the poorest-richest gap under full data",
+"east_harlem": 1.0,
+"hunts_point": 1.0
+},
+{
+"finding": "Demand estimated from personalized sales slopes upward",
+"east_harlem": 1.0,
+"hunts_point": 1.0
+}
+],
+"checks": {
+"order": [
+"baseline",
+"consider 4 nearest stores",
+"consider 12 nearest stores",
+"4 weeks of history",
+"52 weeks of history",
+"stronger income effect (gamma 0.5, refit)",
+"256 posterior draws",
+"2,000 households",
+"seed 8",
+"seed 9"
+],
+"res": {
+"baseline": {
+"east_harlem": {
+"own data, shoppers": 19.4,
+"platform data, shoppers": 20.8,
+"platform data, stores": -13.4,
+"full data, poorest minus richest": 192.7,
+"discounts only, anonymous shoppers": -146.6
+},
+"hunts_point": {
+"own data, shoppers": 16.1,
+"platform data, shoppers": 18.4,
+"platform data, stores": -11.0,
+"full data, poorest minus richest": 137.8,
+"discounts only, anonymous shoppers": -132.0
+}
+},
+"consider 4 nearest stores": {
+"east_harlem": {
+"own data, shoppers": 33.2,
+"platform data, shoppers": 21.1,
+"platform data, stores": -5.5,
+"full data, poorest minus richest": 161.7,
+"discounts only, anonymous shoppers": -196.2
+},
+"hunts_point": {
+"own data, shoppers": 27.4,
+"platform data, shoppers": 17.8,
+"platform data, stores": -1.3,
+"full data, poorest minus richest": 123.6,
+"discounts only, anonymous shoppers": -166.8
+}
+},
+"consider 12 nearest stores": {
+"east_harlem": {
+"own data, shoppers": 11.5,
+"platform data, shoppers": 16.1,
+"platform data, stores": -13.7,
+"full data, poorest minus richest": 151.2,
+"discounts only, anonymous shoppers": -136.9
+},
+"hunts_point": {
+"own data, shoppers": 10.1,
+"platform data, shoppers": 19.6,
+"platform data, stores": -14.7,
+"full data, poorest minus richest": 124.0,
+"discounts only, anonymous shoppers": -138.1
+}
+},
+"4 weeks of history": {
+"east_harlem": {
+"own data, shoppers": 11.7,
+"platform data, shoppers": 9.0,
+"platform data, stores": -3.4,
+"full data, poorest minus richest": 192.7,
+"discounts only, anonymous shoppers": -116.9
+},
+"hunts_point": {
+"own data, shoppers": 8.5,
+"platform data, shoppers": 7.0,
+"platform data, stores": -1.9,
+"full data, poorest minus richest": 137.8,
+"discounts only, anonymous shoppers": -99.2
+}
+},
+"52 weeks of history": {
+"east_harlem": {
+"own data, shoppers": 20.1,
+"platform data, shoppers": 25.6,
+"platform data, stores": -17.8,
+"full data, poorest minus richest": 192.7,
+"discounts only, anonymous shoppers": -156.5
+},
+"hunts_point": {
+"own data, shoppers": 17.0,
+"platform data, shoppers": 24.4,
+"platform data, stores": -15.9,
+"full data, poorest minus richest": 137.8,
+"discounts only, anonymous shoppers": -136.7
+}
+},
+"stronger income effect (gamma 0.5, refit)": {
+"east_harlem": {
+"own data, shoppers": 1.3,
+"platform data, shoppers": -107.5,
+"platform data, stores": 140.1,
+"full data, poorest minus richest": 1357.8,
+"discounts only, anonymous shoppers": -301.5
+},
+"hunts_point": {
+"own data, shoppers": 8.4,
+"platform data, shoppers": -68.6,
+"platform data, stores": 85.3,
+"full data, poorest minus richest": 882.0,
+"discounts only, anonymous shoppers": -181.0
+}
+},
+"256 posterior draws": {
+"east_harlem": {
+"own data, shoppers": 17.7,
+"platform data, shoppers": 17.4,
+"platform data, stores": -10.5,
+"full data, poorest minus richest": 192.7,
+"discounts only, anonymous shoppers": -151.7
+},
+"hunts_point": {
+"own data, shoppers": 14.3,
+"platform data, shoppers": 14.4,
+"platform data, stores": -7.6,
+"full data, poorest minus richest": 137.8,
+"discounts only, anonymous shoppers": -138.9
+}
+},
+"2,000 households": {
+"east_harlem": {
+"own data, shoppers": 20.8,
+"platform data, shoppers": 21.6,
+"platform data, stores": -16.4,
+"full data, poorest minus richest": 165.5,
+"discounts only, anonymous shoppers": -144.1
+},
+"hunts_point": {
+"own data, shoppers": 18.3,
+"platform data, shoppers": 20.6,
+"platform data, stores": -13.7,
+"full data, poorest minus richest": 122.9,
+"discounts only, anonymous shoppers": -129.9
+}
+},
+"seed 8": {
+"east_harlem": {
+"own data, shoppers": 22.6,
+"platform data, shoppers": 22.8,
+"platform data, stores": -17.4,
+"full data, poorest minus richest": 161.5,
+"discounts only, anonymous shoppers": -161.1
+},
+"hunts_point": {
+"own data, shoppers": 17.6,
+"platform data, shoppers": 20.0,
+"platform data, stores": -14.5,
+"full data, poorest minus richest": 132.1,
+"discounts only, anonymous shoppers": -147.0
+}
+},
+"seed 9": {
+"east_harlem": {
+"own data, shoppers": 15.5,
+"platform data, shoppers": 17.6,
+"platform data, stores": -12.8,
+"full data, poorest minus richest": 170.6,
+"discounts only, anonymous shoppers": -142.7
+},
+"hunts_point": {
+"own data, shoppers": 12.9,
+"platform data, shoppers": 17.2,
+"platform data, stores": -11.2,
+"full data, poorest minus richest": 122.6,
+"discounts only, anonymous shoppers": -131.0
+}
+}
+},
+"gamma5": {
+"alpha0": 0.05786401571972429,
+"gamma": 0.5,
+"v_sd": 2.328638784431151,
+"tau_car": 0.1795832666382066,
+"walk_ratio": 6.880813623248238,
+"delta": 0.7848484050646893,
+"xi_sd": 0.9032713608901596,
+"v0": 7.356450867161438
+}
+},
+"prcc": {
+"east_harlem|own data, shoppers": {
+"alpha0": -0.36,
+"gamma": -0.72,
+"v_sd": -0.07,
+"tau_car": -0.03,
+"walk_ratio": 0.13,
+"delta": 0.22,
+"xi_sd": 0.96,
+"v0": 0.42
+},
+"east_harlem|platform data, shoppers": {
+"alpha0": -0.21,
+"gamma": -0.67,
+"v_sd": -0.01,
+"tau_car": 0.15,
+"walk_ratio": 0.31,
+"delta": 0.19,
+"xi_sd": 0.92,
+"v0": 0.31
+},
+"east_harlem|platform data, stores": {
+"alpha0": 0.13,
+"gamma": 0.84,
+"v_sd": 0.17,
+"tau_car": 0.1,
+"walk_ratio": -0.2,
+"delta": -0.25,
+"xi_sd": -0.93,
+"v0": -0.57
+},
+"east_harlem|full data, poorest minus richest": {
+"alpha0": -0.55,
+"gamma": 0.94,
+"v_sd": -0.16,
+"tau_car": -0.06,
+"walk_ratio": 0.08,
+"delta": 0.2,
+"xi_sd": 0.57,
+"v0": 0.48
+},
+"east_harlem|discounts only, anonymous shoppers": {
+"alpha0": 0.34,
+"gamma": 0.02,
+"v_sd": -0.01,
+"tau_car": -0.15,
+"walk_ratio": -0.33,
+"delta": -0.07,
+"xi_sd": -0.84,
+"v0": -0.46
+},
+"hunts_point|own data, shoppers": {
+"alpha0": -0.18,
+"gamma": -0.45,
+"v_sd": 0.28,
+"tau_car": 0.11,
+"walk_ratio": 0.19,
+"delta": -0.2,
+"xi_sd": 0.86,
+"v0": 0.45
+},
+"hunts_point|platform data, shoppers": {
+"alpha0": -0.2,
+"gamma": -0.6,
+"v_sd": 0.26,
+"tau_car": 0.21,
+"walk_ratio": 0.19,
+"delta": -0.11,
+"xi_sd": 0.88,
+"v0": 0.33
+},
+"hunts_point|platform data, stores": {
+"alpha0": -0.06,
+"gamma": 0.7,
+"v_sd": -0.07,
+"tau_car": -0.13,
+"walk_ratio": -0.19,
+"delta": -0.05,
+"xi_sd": -0.86,
+"v0": -0.46
+},
+"hunts_point|full data, poorest minus richest": {
+"alpha0": -0.56,
+"gamma": 0.95,
+"v_sd": -0.17,
+"tau_car": -0.09,
+"walk_ratio": 0.04,
+"delta": -0.14,
+"xi_sd": 0.48,
+"v0": 0.52
+},
+"hunts_point|discounts only, anonymous shoppers": {
+"alpha0": 0.31,
+"gamma": 0.16,
+"v_sd": -0.27,
+"tau_car": -0.2,
+"walk_ratio": -0.18,
+"delta": 0.24,
+"xi_sd": -0.62,
+"v0": -0.52
+}
+}
+}
