@@ -1,0 +1,1345 @@
+{
+"draws": [
+1024,
+2048,
+4096,
+8192
+],
+"default": 4096,
+"scenarios": [
+"allow|neighborhood",
+"allow|own",
+"allow|platform",
+"allow|full",
+"discount|own",
+"discount|full",
+"floor|own",
+"floor|full"
+],
+"by_draws": {
+"east_harlem|fitted|1024": {
+"allow|neighborhood": {
+"shoppers": 0.7,
+"stores": -0.7,
+"anon": 7.7,
+"gap": 18.5,
+"ess": null,
+"converged": true,
+"iters": 14
+},
+"allow|own": {
+"shoppers": 15.7,
+"stores": -11.3,
+"anon": 7.7,
+"gap": 46.7,
+"ess": 617.7,
+"converged": true,
+"iters": 15
+},
+"allow|platform": {
+"shoppers": 11.4,
+"stores": -5.7,
+"anon": 7.7,
+"gap": 52.9,
+"ess": 10.3,
+"converged": true,
+"iters": 18
+},
+"allow|full": {
+"shoppers": 8.5,
+"stores": -3.9,
+"anon": 7.7,
+"gap": 192.7,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"discount|own": {
+"shoppers": 13.9,
+"stores": -9.2,
+"anon": -168.2,
+"gap": 40.4,
+"ess": 617.7,
+"converged": true,
+"iters": 15
+},
+"discount|full": {
+"shoppers": 7.0,
+"stores": -2.3,
+"anon": -205.3,
+"gap": 164.0,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"floor|own": {
+"shoppers": 13.0,
+"stores": -8.4,
+"anon": -86.6,
+"gap": 30.0,
+"ess": 617.7,
+"converged": false,
+"iters": 300
+},
+"floor|full": {
+"shoppers": 6.3,
+"stores": -1.6,
+"anon": -108.4,
+"gap": 147.7,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"east_harlem|0.5|1024": {
+"allow|neighborhood": {
+"shoppers": -13.5,
+"stores": 15.3,
+"anon": -35.6,
+"gap": 100.8,
+"ess": null,
+"converged": true,
+"iters": 19
+},
+"allow|own": {
+"shoppers": 0.3,
+"stores": 5.0,
+"anon": -35.6,
+"gap": 172.6,
+"ess": 554.0,
+"converged": true,
+"iters": 19
+},
+"allow|platform": {
+"shoppers": -94.0,
+"stores": 130.7,
+"anon": -35.6,
+"gap": 502.6,
+"ess": 11.1,
+"converged": true,
+"iters": 23
+},
+"allow|full": {
+"shoppers": -194.0,
+"stores": 231.0,
+"anon": -35.6,
+"gap": 1357.8,
+"ess": null,
+"converged": true,
+"iters": 27
+},
+"discount|own": {
+"shoppers": 4.2,
+"stores": 5.2,
+"anon": -301.1,
+"gap": 134.1,
+"ess": 554.0,
+"converged": true,
+"iters": 20
+},
+"discount|full": {
+"shoppers": -162.8,
+"stores": 196.3,
+"anon": -685.4,
+"gap": 1022.2,
+"ess": null,
+"converged": true,
+"iters": 23
+},
+"floor|own": {
+"shoppers": 3.6,
+"stores": 6.0,
+"anon": -194.2,
+"gap": 127.4,
+"ess": 554.0,
+"converged": false,
+"iters": 300
+},
+"floor|full": {
+"shoppers": -143.9,
+"stores": 178.8,
+"anon": -496.5,
+"gap": 807.0,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"hunts_point|fitted|1024": {
+"allow|neighborhood": {
+"shoppers": -2.1,
+"stores": 0.6,
+"anon": 5.2,
+"gap": 8.8,
+"ess": null,
+"converged": true,
+"iters": 14
+},
+"allow|own": {
+"shoppers": 12.7,
+"stores": -8.2,
+"anon": 5.2,
+"gap": 27.5,
+"ess": 620.0,
+"converged": true,
+"iters": 14
+},
+"allow|platform": {
+"shoppers": 8.6,
+"stores": -2.9,
+"anon": 5.2,
+"gap": 31.1,
+"ess": 9.9,
+"converged": true,
+"iters": 18
+},
+"allow|full": {
+"shoppers": 7.1,
+"stores": -2.1,
+"anon": 5.2,
+"gap": 137.8,
+"ess": null,
+"converged": true,
+"iters": 18
+},
+"discount|own": {
+"shoppers": 10.9,
+"stores": -6.1,
+"anon": -151.1,
+"gap": 17.7,
+"ess": 620.0,
+"converged": true,
+"iters": 15
+},
+"discount|full": {
+"shoppers": 5.9,
+"stores": -0.3,
+"anon": -180.4,
+"gap": 109.6,
+"ess": null,
+"converged": true,
+"iters": 17
+},
+"floor|own": {
+"shoppers": 9.6,
+"stores": -5.0,
+"anon": -76.7,
+"gap": 13.9,
+"ess": 620.0,
+"converged": true,
+"iters": 123
+},
+"floor|full": {
+"shoppers": 4.7,
+"stores": 0.7,
+"anon": -94.9,
+"gap": 107.2,
+"ess": null,
+"converged": true,
+"iters": 161
+}
+},
+"hunts_point|0.5|1024": {
+"allow|neighborhood": {
+"shoppers": -5.4,
+"stores": 5.9,
+"anon": 36.2,
+"gap": 41.0,
+"ess": null,
+"converged": true,
+"iters": 16
+},
+"allow|own": {
+"shoppers": 11.0,
+"stores": -6.6,
+"anon": 36.2,
+"gap": 71.9,
+"ess": 556.7,
+"converged": true,
+"iters": 17
+},
+"allow|platform": {
+"shoppers": -48.5,
+"stores": 72.7,
+"anon": 36.2,
+"gap": 263.2,
+"ess": 9.8,
+"converged": true,
+"iters": 21
+},
+"allow|full": {
+"shoppers": -107.1,
+"stores": 129.3,
+"anon": 36.2,
+"gap": 882.0,
+"ess": null,
+"converged": true,
+"iters": 24
+},
+"discount|own": {
+"shoppers": 11.8,
+"stores": -5.0,
+"anon": -178.3,
+"gap": 46.0,
+"ess": 556.7,
+"converged": true,
+"iters": 16
+},
+"discount|full": {
+"shoppers": -85.4,
+"stores": 104.9,
+"anon": -434.1,
+"gap": 629.8,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"floor|own": {
+"shoppers": 10.2,
+"stores": -3.3,
+"anon": -115.2,
+"gap": 46.8,
+"ess": 556.7,
+"converged": true,
+"iters": 139
+},
+"floor|full": {
+"shoppers": -78.5,
+"stores": 99.2,
+"anon": -310.2,
+"gap": 533.0,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"east_harlem|fitted|2048": {
+"allow|neighborhood": {
+"shoppers": -0.2,
+"stores": 0.1,
+"anon": 7.7,
+"gap": 18.4,
+"ess": null,
+"converged": true,
+"iters": 14
+},
+"allow|own": {
+"shoppers": 15.3,
+"stores": -11.1,
+"anon": 7.7,
+"gap": 47.3,
+"ess": 1234.3,
+"converged": true,
+"iters": 15
+},
+"allow|platform": {
+"shoppers": 8.9,
+"stores": -3.7,
+"anon": 7.7,
+"gap": 53.2,
+"ess": 17.3,
+"converged": true,
+"iters": 18
+},
+"allow|full": {
+"shoppers": 8.5,
+"stores": -3.9,
+"anon": 7.7,
+"gap": 192.7,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"discount|own": {
+"shoppers": 13.5,
+"stores": -8.9,
+"anon": -169.8,
+"gap": 40.6,
+"ess": 1234.3,
+"converged": true,
+"iters": 15
+},
+"discount|full": {
+"shoppers": 7.0,
+"stores": -2.3,
+"anon": -205.3,
+"gap": 164.0,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"floor|own": {
+"shoppers": 12.6,
+"stores": -8.1,
+"anon": -87.3,
+"gap": 30.2,
+"ess": 1234.3,
+"converged": false,
+"iters": 300
+},
+"floor|full": {
+"shoppers": 6.3,
+"stores": -1.6,
+"anon": -108.4,
+"gap": 147.7,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"east_harlem|0.5|2048": {
+"allow|neighborhood": {
+"shoppers": -14.6,
+"stores": 16.1,
+"anon": -35.6,
+"gap": 102.1,
+"ess": null,
+"converged": true,
+"iters": 19
+},
+"allow|own": {
+"shoppers": 0.4,
+"stores": 5.3,
+"anon": -35.6,
+"gap": 173.1,
+"ess": 1108.5,
+"converged": true,
+"iters": 19
+},
+"allow|platform": {
+"shoppers": -79.2,
+"stores": 117.9,
+"anon": -35.6,
+"gap": 443.9,
+"ess": 18.6,
+"converged": true,
+"iters": 22
+},
+"allow|full": {
+"shoppers": -194.0,
+"stores": 231.0,
+"anon": -35.6,
+"gap": 1357.8,
+"ess": null,
+"converged": true,
+"iters": 27
+},
+"discount|own": {
+"shoppers": 4.2,
+"stores": 5.4,
+"anon": -299.0,
+"gap": 135.0,
+"ess": 1108.5,
+"converged": true,
+"iters": 20
+},
+"discount|full": {
+"shoppers": -162.8,
+"stores": 196.3,
+"anon": -685.4,
+"gap": 1022.2,
+"ess": null,
+"converged": true,
+"iters": 23
+},
+"floor|own": {
+"shoppers": 3.5,
+"stores": 6.0,
+"anon": -194.1,
+"gap": 127.0,
+"ess": 1108.5,
+"converged": false,
+"iters": 300
+},
+"floor|full": {
+"shoppers": -143.9,
+"stores": 178.8,
+"anon": -496.5,
+"gap": 807.0,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"hunts_point|fitted|2048": {
+"allow|neighborhood": {
+"shoppers": -2.9,
+"stores": 1.2,
+"anon": 5.2,
+"gap": 8.9,
+"ess": null,
+"converged": true,
+"iters": 14
+},
+"allow|own": {
+"shoppers": 12.5,
+"stores": -8.1,
+"anon": 5.2,
+"gap": 28.3,
+"ess": 1239.2,
+"converged": true,
+"iters": 14
+},
+"allow|platform": {
+"shoppers": 6.6,
+"stores": -1.3,
+"anon": 5.2,
+"gap": 33.7,
+"ess": 16.6,
+"converged": true,
+"iters": 18
+},
+"allow|full": {
+"shoppers": 7.1,
+"stores": -2.1,
+"anon": 5.2,
+"gap": 137.8,
+"ess": null,
+"converged": true,
+"iters": 18
+},
+"discount|own": {
+"shoppers": 10.7,
+"stores": -6.0,
+"anon": -152.8,
+"gap": 17.9,
+"ess": 1239.2,
+"converged": true,
+"iters": 14
+},
+"discount|full": {
+"shoppers": 5.9,
+"stores": -0.3,
+"anon": -180.4,
+"gap": 109.6,
+"ess": null,
+"converged": true,
+"iters": 17
+},
+"floor|own": {
+"shoppers": 9.5,
+"stores": -4.8,
+"anon": -76.9,
+"gap": 14.0,
+"ess": 1239.2,
+"converged": true,
+"iters": 122
+},
+"floor|full": {
+"shoppers": 4.7,
+"stores": 0.7,
+"anon": -94.9,
+"gap": 107.2,
+"ess": null,
+"converged": true,
+"iters": 161
+}
+},
+"hunts_point|0.5|2048": {
+"allow|neighborhood": {
+"shoppers": -7.0,
+"stores": 7.2,
+"anon": 36.2,
+"gap": 43.3,
+"ess": null,
+"converged": true,
+"iters": 16
+},
+"allow|own": {
+"shoppers": 10.3,
+"stores": -6.0,
+"anon": 36.2,
+"gap": 73.9,
+"ess": 1114.5,
+"converged": true,
+"iters": 17
+},
+"allow|platform": {
+"shoppers": -36.8,
+"stores": 62.7,
+"anon": 36.2,
+"gap": 248.2,
+"ess": 15.9,
+"converged": true,
+"iters": 21
+},
+"allow|full": {
+"shoppers": -107.1,
+"stores": 129.3,
+"anon": 36.2,
+"gap": 882.0,
+"ess": null,
+"converged": true,
+"iters": 24
+},
+"discount|own": {
+"shoppers": 10.8,
+"stores": -4.2,
+"anon": -181.5,
+"gap": 47.7,
+"ess": 1114.5,
+"converged": true,
+"iters": 16
+},
+"discount|full": {
+"shoppers": -85.4,
+"stores": 104.9,
+"anon": -434.1,
+"gap": 629.8,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"floor|own": {
+"shoppers": 9.2,
+"stores": -2.4,
+"anon": -117.1,
+"gap": 48.6,
+"ess": 1114.5,
+"converged": true,
+"iters": 129
+},
+"floor|full": {
+"shoppers": -78.5,
+"stores": 99.2,
+"anon": -310.2,
+"gap": 533.0,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"east_harlem|fitted|4096": {
+"allow|neighborhood": {
+"shoppers": -0.1,
+"stores": -0.0,
+"anon": 7.7,
+"gap": 18.5,
+"ess": null,
+"converged": true,
+"iters": 14
+},
+"allow|own": {
+"shoppers": 15.4,
+"stores": -11.1,
+"anon": 7.7,
+"gap": 47.4,
+"ess": 2468.1,
+"converged": true,
+"iters": 15
+},
+"allow|platform": {
+"shoppers": 8.3,
+"stores": -3.2,
+"anon": 7.7,
+"gap": 52.6,
+"ess": 30.5,
+"converged": true,
+"iters": 17
+},
+"allow|full": {
+"shoppers": 8.5,
+"stores": -3.9,
+"anon": 7.7,
+"gap": 192.7,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"discount|own": {
+"shoppers": 13.5,
+"stores": -8.9,
+"anon": -169.0,
+"gap": 40.5,
+"ess": 2468.1,
+"converged": true,
+"iters": 15
+},
+"discount|full": {
+"shoppers": 7.0,
+"stores": -2.3,
+"anon": -205.3,
+"gap": 164.0,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"floor|own": {
+"shoppers": 12.7,
+"stores": -8.2,
+"anon": -87.1,
+"gap": 30.0,
+"ess": 2468.1,
+"converged": false,
+"iters": 300
+},
+"floor|full": {
+"shoppers": 6.3,
+"stores": -1.6,
+"anon": -108.4,
+"gap": 147.7,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"east_harlem|0.5|4096": {
+"allow|neighborhood": {
+"shoppers": -14.5,
+"stores": 16.0,
+"anon": -35.6,
+"gap": 101.8,
+"ess": null,
+"converged": true,
+"iters": 19
+},
+"allow|own": {
+"shoppers": 1.0,
+"stores": 5.2,
+"anon": -35.6,
+"gap": 170.9,
+"ess": 2217.1,
+"converged": true,
+"iters": 19
+},
+"allow|platform": {
+"shoppers": -70.4,
+"stores": 110.0,
+"anon": -35.6,
+"gap": 435.7,
+"ess": 33.4,
+"converged": true,
+"iters": 22
+},
+"allow|full": {
+"shoppers": -194.0,
+"stores": 231.0,
+"anon": -35.6,
+"gap": 1357.8,
+"ess": null,
+"converged": true,
+"iters": 27
+},
+"discount|own": {
+"shoppers": 4.7,
+"stores": 5.0,
+"anon": -295.2,
+"gap": 134.1,
+"ess": 2217.1,
+"converged": true,
+"iters": 20
+},
+"discount|full": {
+"shoppers": -162.8,
+"stores": 196.3,
+"anon": -685.4,
+"gap": 1022.2,
+"ess": null,
+"converged": true,
+"iters": 23
+},
+"floor|own": {
+"shoppers": 4.0,
+"stores": 5.7,
+"anon": -192.9,
+"gap": 125.8,
+"ess": 2217.1,
+"converged": false,
+"iters": 300
+},
+"floor|full": {
+"shoppers": -143.9,
+"stores": 178.8,
+"anon": -496.5,
+"gap": 807.0,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"hunts_point|fitted|4096": {
+"allow|neighborhood": {
+"shoppers": -3.0,
+"stores": 1.3,
+"anon": 5.2,
+"gap": 9.1,
+"ess": null,
+"converged": true,
+"iters": 14
+},
+"allow|own": {
+"shoppers": 12.6,
+"stores": -8.2,
+"anon": 5.2,
+"gap": 28.1,
+"ess": 2477.5,
+"converged": true,
+"iters": 14
+},
+"allow|platform": {
+"shoppers": 6.2,
+"stores": -0.9,
+"anon": 5.2,
+"gap": 32.9,
+"ess": 27.8,
+"converged": true,
+"iters": 18
+},
+"allow|full": {
+"shoppers": 7.1,
+"stores": -2.1,
+"anon": 5.2,
+"gap": 137.8,
+"ess": null,
+"converged": true,
+"iters": 18
+},
+"discount|own": {
+"shoppers": 10.8,
+"stores": -6.0,
+"anon": -151.7,
+"gap": 17.8,
+"ess": 2477.5,
+"converged": true,
+"iters": 14
+},
+"discount|full": {
+"shoppers": 5.9,
+"stores": -0.3,
+"anon": -180.4,
+"gap": 109.6,
+"ess": null,
+"converged": true,
+"iters": 17
+},
+"floor|own": {
+"shoppers": 9.6,
+"stores": -4.9,
+"anon": -76.7,
+"gap": 14.0,
+"ess": 2477.5,
+"converged": true,
+"iters": 121
+},
+"floor|full": {
+"shoppers": 4.7,
+"stores": 0.7,
+"anon": -94.9,
+"gap": 107.2,
+"ess": null,
+"converged": true,
+"iters": 161
+}
+},
+"hunts_point|0.5|4096": {
+"allow|neighborhood": {
+"shoppers": -7.0,
+"stores": 7.2,
+"anon": 36.2,
+"gap": 43.3,
+"ess": null,
+"converged": true,
+"iters": 16
+},
+"allow|own": {
+"shoppers": 10.5,
+"stores": -6.2,
+"anon": 36.2,
+"gap": 74.8,
+"ess": 2228.8,
+"converged": true,
+"iters": 17
+},
+"allow|platform": {
+"shoppers": -32.3,
+"stores": 58.7,
+"anon": 36.2,
+"gap": 249.2,
+"ess": 28.3,
+"converged": true,
+"iters": 21
+},
+"allow|full": {
+"shoppers": -107.1,
+"stores": 129.3,
+"anon": 36.2,
+"gap": 882.0,
+"ess": null,
+"converged": true,
+"iters": 24
+},
+"discount|own": {
+"shoppers": 11.0,
+"stores": -4.3,
+"anon": -180.1,
+"gap": 47.5,
+"ess": 2228.8,
+"converged": true,
+"iters": 16
+},
+"discount|full": {
+"shoppers": -85.4,
+"stores": 104.9,
+"anon": -434.1,
+"gap": 629.8,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"floor|own": {
+"shoppers": 9.4,
+"stores": -2.6,
+"anon": -116.6,
+"gap": 48.2,
+"ess": 2228.8,
+"converged": true,
+"iters": 121
+},
+"floor|full": {
+"shoppers": -78.5,
+"stores": 99.2,
+"anon": -310.2,
+"gap": 533.0,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"east_harlem|fitted|8192": {
+"allow|neighborhood": {
+"shoppers": -0.4,
+"stores": 0.2,
+"anon": 7.7,
+"gap": 18.5,
+"ess": null,
+"converged": true,
+"iters": 14
+},
+"allow|own": {
+"shoppers": 15.2,
+"stores": -11.0,
+"anon": 7.7,
+"gap": 47.4,
+"ess": 4934.9,
+"converged": true,
+"iters": 15
+},
+"allow|platform": {
+"shoppers": 7.6,
+"stores": -2.7,
+"anon": 7.7,
+"gap": 53.2,
+"ess": 56.1,
+"converged": true,
+"iters": 17
+},
+"allow|full": {
+"shoppers": 8.5,
+"stores": -3.9,
+"anon": 7.7,
+"gap": 192.7,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"discount|own": {
+"shoppers": 13.3,
+"stores": -8.7,
+"anon": -170.6,
+"gap": 40.9,
+"ess": 4934.9,
+"converged": true,
+"iters": 15
+},
+"discount|full": {
+"shoppers": 7.0,
+"stores": -2.3,
+"anon": -205.3,
+"gap": 164.0,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"floor|own": {
+"shoppers": 12.4,
+"stores": -8.0,
+"anon": -87.7,
+"gap": 30.3,
+"ess": 4934.9,
+"converged": false,
+"iters": 300
+},
+"floor|full": {
+"shoppers": 6.3,
+"stores": -1.6,
+"anon": -108.4,
+"gap": 147.7,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"east_harlem|0.5|8192": {
+"allow|neighborhood": {
+"shoppers": -15.0,
+"stores": 16.5,
+"anon": -35.6,
+"gap": 102.7,
+"ess": null,
+"converged": true,
+"iters": 19
+},
+"allow|own": {
+"shoppers": 2.1,
+"stores": 4.4,
+"anon": -35.6,
+"gap": 166.1,
+"ess": 4432.6,
+"converged": true,
+"iters": 19
+},
+"allow|platform": {
+"shoppers": -67.5,
+"stores": 107.9,
+"anon": -35.6,
+"gap": 431.6,
+"ess": 62.4,
+"converged": true,
+"iters": 21
+},
+"allow|full": {
+"shoppers": -194.0,
+"stores": 231.0,
+"anon": -35.6,
+"gap": 1357.8,
+"ess": null,
+"converged": true,
+"iters": 27
+},
+"discount|own": {
+"shoppers": 5.2,
+"stores": 4.7,
+"anon": -293.2,
+"gap": 132.9,
+"ess": 4432.6,
+"converged": true,
+"iters": 20
+},
+"discount|full": {
+"shoppers": -162.8,
+"stores": 196.3,
+"anon": -685.4,
+"gap": 1022.2,
+"ess": null,
+"converged": true,
+"iters": 23
+},
+"floor|own": {
+"shoppers": 4.3,
+"stores": 5.5,
+"anon": -192.5,
+"gap": 125.1,
+"ess": 4432.6,
+"converged": false,
+"iters": 300
+},
+"floor|full": {
+"shoppers": -143.9,
+"stores": 178.8,
+"anon": -496.5,
+"gap": 807.0,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+},
+"hunts_point|fitted|8192": {
+"allow|neighborhood": {
+"shoppers": -3.2,
+"stores": 1.5,
+"anon": 5.2,
+"gap": 9.1,
+"ess": null,
+"converged": true,
+"iters": 14
+},
+"allow|own": {
+"shoppers": 12.3,
+"stores": -8.0,
+"anon": 5.2,
+"gap": 28.7,
+"ess": 4955.5,
+"converged": true,
+"iters": 15
+},
+"allow|platform": {
+"shoppers": 6.0,
+"stores": -0.8,
+"anon": 5.2,
+"gap": 32.4,
+"ess": 53.1,
+"converged": true,
+"iters": 18
+},
+"allow|full": {
+"shoppers": 7.1,
+"stores": -2.1,
+"anon": 5.2,
+"gap": 137.8,
+"ess": null,
+"converged": true,
+"iters": 18
+},
+"discount|own": {
+"shoppers": 10.5,
+"stores": -5.8,
+"anon": -153.5,
+"gap": 18.1,
+"ess": 4955.5,
+"converged": true,
+"iters": 15
+},
+"discount|full": {
+"shoppers": 5.9,
+"stores": -0.3,
+"anon": -180.4,
+"gap": 109.6,
+"ess": null,
+"converged": true,
+"iters": 17
+},
+"floor|own": {
+"shoppers": 9.2,
+"stores": -4.7,
+"anon": -77.3,
+"gap": 14.3,
+"ess": 4955.5,
+"converged": true,
+"iters": 121
+},
+"floor|full": {
+"shoppers": 4.7,
+"stores": 0.7,
+"anon": -94.9,
+"gap": 107.2,
+"ess": null,
+"converged": true,
+"iters": 161
+}
+},
+"hunts_point|0.5|8192": {
+"allow|neighborhood": {
+"shoppers": -7.4,
+"stores": 7.6,
+"anon": 36.2,
+"gap": 43.9,
+"ess": null,
+"converged": true,
+"iters": 16
+},
+"allow|own": {
+"shoppers": 11.5,
+"stores": -6.8,
+"anon": 36.2,
+"gap": 70.2,
+"ess": 4456.2,
+"converged": true,
+"iters": 16
+},
+"allow|platform": {
+"shoppers": -27.3,
+"stores": 54.1,
+"anon": 36.2,
+"gap": 227.4,
+"ess": 52.0,
+"converged": true,
+"iters": 19
+},
+"allow|full": {
+"shoppers": -107.1,
+"stores": 129.3,
+"anon": 36.2,
+"gap": 882.0,
+"ess": null,
+"converged": true,
+"iters": 24
+},
+"discount|own": {
+"shoppers": 11.5,
+"stores": -4.7,
+"anon": -177.3,
+"gap": 46.7,
+"ess": 4456.2,
+"converged": true,
+"iters": 16
+},
+"discount|full": {
+"shoppers": -85.4,
+"stores": 104.9,
+"anon": -434.1,
+"gap": 629.8,
+"ess": null,
+"converged": true,
+"iters": 21
+},
+"floor|own": {
+"shoppers": 9.8,
+"stores": -2.9,
+"anon": -116.0,
+"gap": 47.4,
+"ess": 4456.2,
+"converged": true,
+"iters": 121
+},
+"floor|full": {
+"shoppers": -78.5,
+"stores": 99.2,
+"anon": -310.2,
+"gap": 533.0,
+"ess": null,
+"converged": false,
+"iters": 300
+}
+}
+},
+"floor_iters": {
+"east_harlem|own|0.1": {
+"300": {
+"shoppers": 12.69,
+"anon": -87.09,
+"stores": -8.2,
+"converged": false,
+"iters": 300
+},
+"1500": {
+"shoppers": 12.69,
+"anon": -87.09,
+"stores": -8.19,
+"converged": false,
+"iters": 1500
+}
+},
+"east_harlem|own|0.4": {
+"300": {
+"shoppers": 6.09,
+"anon": -62.88,
+"stores": -2.67,
+"converged": true,
+"iters": 12
+},
+"1500": {
+"shoppers": 6.09,
+"anon": -62.88,
+"stores": -2.67,
+"converged": true,
+"iters": 12
+}
+},
+"east_harlem|full|0.1": {
+"300": {
+"shoppers": 6.26,
+"anon": -108.38,
+"stores": -1.59,
+"converged": false,
+"iters": 300
+},
+"1500": {
+"shoppers": 6.27,
+"anon": -108.36,
+"stores": -1.6,
+"converged": false,
+"iters": 1500
+}
+},
+"east_harlem|full|0.4": {
+"300": {
+"shoppers": 3.26,
+"anon": -76.27,
+"stores": 0.52,
+"converged": true,
+"iters": 12
+},
+"1500": {
+"shoppers": 3.26,
+"anon": -76.27,
+"stores": 0.52,
+"converged": true,
+"iters": 12
+}
+},
+"hunts_point|own|0.1": {
+"300": {
+"shoppers": 9.58,
+"anon": -76.68,
+"stores": -4.93,
+"converged": true,
+"iters": 121
+},
+"1500": {
+"shoppers": 9.58,
+"anon": -76.68,
+"stores": -4.93,
+"converged": true,
+"iters": 121
+}
+},
+"hunts_point|own|0.4": {
+"300": {
+"shoppers": 5.39,
+"anon": -51.98,
+"stores": -2.05,
+"converged": true,
+"iters": 12
+},
+"1500": {
+"shoppers": 5.39,
+"anon": -51.98,
+"stores": -2.05,
+"converged": true,
+"iters": 12
+}
+},
+"hunts_point|full|0.1": {
+"300": {
+"shoppers": 4.71,
+"anon": -94.87,
+"stores": 0.72,
+"converged": true,
+"iters": 161
+},
+"1500": {
+"shoppers": 4.71,
+"anon": -94.87,
+"stores": 0.72,
+"converged": true,
+"iters": 161
+}
+},
+"hunts_point|full|0.4": {
+"300": {
+"shoppers": 2.83,
+"anon": -62.94,
+"stores": 1.11,
+"converged": true,
+"iters": 12
+},
+"1500": {
+"shoppers": 2.83,
+"anon": -62.94,
+"stores": 1.11,
+"converged": true,
+"iters": 12
+}
+}
+},
+"gamma5": {
+"alpha0": 0.05786401571972435,
+"gamma": 0.5,
+"v_sd": 2.328638784431151,
+"tau_car": 0.1795832666382066,
+"walk_ratio": 6.880813623248238,
+"delta": 0.7848484050646893,
+"xi_sd": 0.9032713608901596,
+"v0": 7.356450867161448
+}
+}

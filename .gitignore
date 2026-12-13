@@ -228,5 +228,13 @@ model/run.log
 __pycache__/
 model/res2_*.json
 model/abc_round*.json
+model/_old_128_draws/
 model/robust2_checks_*.json
 model/sens_*.json
+
+# pipeline intermediates and logs
+model/res2_*.json
+model/robust2_checks_*.json
+model/abc_round*.json
+model/_old_128_draws/
+logs/

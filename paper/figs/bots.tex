@@ -7,9 +7,9 @@
 \addplot[Ink, dotted, line width=1.2pt, domain=0:2] {117.75};
 \legend{Price the algorithms charge, Competitive price, Collusive price}
 \nextgroupplot[width=0.47\linewidth, xmin=0.5, xmax=4.5, ymin=94, ymax=138, xtick={1,2,3,4}, xticklabels={{One price\\for all},{Low-value\\third},{Middle\\third},{High-value\\third}},
- xticklabel style={align=center, font=\scriptsize}, title={(b) Where 12 runs settle}, xmajorgrids=false,
+ xticklabel style={align=center, font=\scriptsize}, title={(b) Where 1,000 runs settle (10th--90th percentile)}, xmajorgrids=false,
  legend style={at={(0.5,0.98)}, anchor=north, font=\scriptsize}, legend columns=3]
-\addplot[only marks, mark=*, color=Loss, mark size=2.6pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=1.4pt}] coordinates {(1,112.6) -= (0,4.80) += (0,2.40) (2,99.3) -= (0,0.90) += (0,1.80) (3,109.5) -= (0,1.80) += (0,3.10) (4,123.7) -= (0,5.50) += (0,4.60)};
+\addplot[only marks, mark=*, color=Loss, mark size=2.6pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=1.4pt}] coordinates {(1,111.4) -= (0,3.90) += (0,5.00) (2,99.9) -= (0,1.50) += (0,1.80) (3,110.3) -= (0,2.80) += (0,3.30) (4,121.3) -= (0,4.70) += (0,5.90)};
 \addplot[only marks, mark=o, color=Ink, mark size=2.6pt, line width=1pt] coordinates {(1,100.0) (2,95.25) (3,100.75) (4,103.75)};
 \addplot[only marks, mark=x, color=Ink, mark size=3.2pt, line width=1.2pt] coordinates {(1,117.75) (2,102.25) (3,114.5) (4,129.5)};
 \legend{Learned price, Competitive, Collusive}

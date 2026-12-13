@@ -30,11 +30,92 @@ import json, os
 import numpy as np
 from scipy.stats import norm, qmc
 
+# The stores' beliefs are the heavy part: for every identified household, every prior draw
+# and every store. With Numba these run as fused, multithreaded loops that rebuild each
+# draw's utility on the fly (no households x draws x stores array of utilities is stored);
+# otherwise the same arithmetic runs in NumPy, in blocks of households.
+if os.environ.get("ABM_THREADS"):                 # threads per process (set before importing Numba,
+    os.environ.setdefault("NUMBA_NUM_THREADS", os.environ["ABM_THREADS"])   # so worker pools can fork safely)
+    os.environ.setdefault("NUMBA_THREADING_LAYER", "workqueue")
+try:
+    import numba as nb
+    NUMBA = os.environ.get("ABM_NUMBA", "1") != "0"
+except ImportError:
+    NUMBA = False
+CHUNK = 128   # households per block on the NumPy path
+
+if NUMBA:
+    @nb.njit(parallel=True, cache=True, fastmath=False)
+    def _nb_weights(v, tau, a, dl, d, zx, xs, pk, nn, T, own):
+        N, R = v.shape; K = dl.shape[1]; Kw = K if own else 1
+        W = np.empty((N, R, Kw)); ess = np.empty((N, Kw))
+        for i in nb.prange(N):
+            V = np.empty(K); e = np.empty(K)
+            for r in range(R):
+                m = 0.0
+                for k in range(K):
+                    V[k] = (v[i, r] + dl[i, k] - tau[i, r] * d[i, k] + xs * zx[r, k]) - a[i, r] * pk[i, k]
+                    if V[k] > m:
+                        m = V[k]
+                den = np.exp(-m)
+                for k in range(K):
+                    e[k] = np.exp(V[k] - m); den += e[k]
+                if own:
+                    for k in range(K):
+                        P = e[k] / den
+                        W[i, r, k] = nn[i, k] * np.log(P + 1e-12) + (T - nn[i, k]) * np.log(1 - P + 1e-12)
+                else:
+                    s = 0.0; P0 = 1.0
+                    for k in range(K):
+                        P = e[k] / den; P0 -= P
+                        s += nn[i, k] * np.log(P + 1e-12)
+                    W[i, r, 0] = s + nn[i, K] * np.log(P0 + 1e-12)
+            for k in range(Kw):
+                mx = -np.inf
+                for r in range(R):
+                    if W[i, r, k] > mx:
+                        mx = W[i, r, k]
+                tot = 0.0
+                for r in range(R):
+                    W[i, r, k] = np.exp(W[i, r, k] - mx); tot += W[i, r, k]
+                s2 = 0.0
+                for r in range(R):
+                    W[i, r, k] /= tot; s2 += W[i, r, k] * W[i, r, k]
+                ess[i, k] = 1.0 / s2
+        return W, ess
+
+    @nb.njit(parallel=True, cache=True, fastmath=False)
+    def _nb_moments(v, tau, a, dl, d, zx, xs, ids, pi, W, wmode):
+        n, K = pi.shape; R = v.shape[1]
+        EP = np.zeros((n, K)); EaQ = np.zeros((n, K)); E3 = np.zeros((n, K))
+        for j in nb.prange(n):
+            i = ids[j]
+            V = np.empty(K); e = np.empty(K)
+            for r in range(R):
+                ar = a[i, r]; m = 0.0
+                for k in range(K):
+                    V[k] = (v[i, r] + dl[i, k] - tau[i, r] * d[i, k] + xs * zx[r, k]) - ar * pi[j, k]
+                    if V[k] > m:
+                        m = V[k]
+                den = np.exp(-m)
+                for k in range(K):
+                    e[k] = np.exp(V[k] - m); den += e[k]
+                for k in range(K):
+                    if wmode == 0:
+                        w = 1.0 / R
+                    elif wmode == 1:
+                        w = W[i, r, k]
+                    else:
+                        w = W[i, r, 0]
+                    P = e[k] / den; q1 = P * (1 - P)
+                    EP[j, k] += w * P; EaQ[j, k] += w * ar * q1; E3[j, k] += w * ar * ar * q1 * (1 - 2 * P)
+        return EP, EaQ, E3
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 BR_LO = np.array([0, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 75, 100, 125, 150, 200.])
 BR_HI = np.array([10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 75, 100, 125, 150, 200, 400.])
 PARAMS = dict(alpha0=0.1, gamma=0.3, v0=8.0, v_sd=1.0, tau_car=0.3, walk_ratio=4.0, delta=0.4, xi_sd=0.5)
-SETTINGS = dict(n_households=1000, n_draws=128, k_consider=8, cost=75.0, weeks=26, seed=7)
+SETTINGS = dict(n_households=1000, n_draws=4096, k_consider=8, cost=75.0, weeks=26, seed=7)
 LEVELS = ["neighborhood", "own", "platform", "full"]
 
 
@@ -77,16 +158,19 @@ class Site:
         K = min(S["k_consider"], J)
         self.idx = np.argsort(D, 1)[:, :K]
         self.d = np.take_along_axis(D, self.idx, 1)
-        cdf = np.cumsum(np.array([t["brackets"] for t in tr], float), 1)
-        cdf = (cdf / cdf[:, -1:])[ti]
+        cdf_t = np.cumsum(np.array([t["brackets"] for t in tr], float), 1)
+        cdf_t = cdf_t / cdf_t[:, -1:]
+        cdf = cdf_t[ti]
         nocar = np.array([t["nocar"] for t in tr])[ti]
         u = rng.random((N, 3))
         self.income = _income(cdf, u[:, 0]); self.car = u[:, 1] >= nocar; self.zv = norm.ppf(u[:, 2])
         self.zxi = rng.standard_normal((N, K))
         ud = qmc.Sobol(3 + K, scramble=True, seed=S["seed"]).random(R)      # shared prior draws
         zx = norm.ppf(ud[:, 3:]); zx = (zx - zx.mean(0)) / zx.std(0)
-        self.zxi_d = np.broadcast_to(zx, (N, R, K))
-        self.inc_d = _income(np.repeat(cdf[:, None, :], R, 1), np.broadcast_to(ud[:, 0], (N, R)))
+        self.zx = np.ascontiguousarray(zx)
+        # income draws depend on the household only through its tract: compute per tract, then index
+        inc_t = _income(np.repeat(cdf_t[:, None, :], R, 1), np.broadcast_to(ud[:, 0], (len(tr), R)))
+        self.inc_d = inc_t[ti]
         self.car_d = ud[None, :, 1] >= nocar[:, None]
         self.zv_d = np.broadcast_to(norm.ppf(ud[:, 2]), (N, R))
         self.anon_u = rng.random(N)
@@ -104,8 +188,9 @@ class Site:
         a, v, tau = build(self.income, self.car, self.zv)
         self.alpha = a[:, None]; self.A = v[:, None] + dl - tau[:, None] * self.d + P["xi_sd"] * self.zxi
         a, v, tau = build(self.inc_d, self.car_d, self.zv_d)
-        self.alpha_d = a[..., None]
-        self.A_d = v[..., None] + dl[:, None, :] - tau[..., None] * self.d[:, None, :] + P["xi_sd"] * self.zxi_d
+        # draw r's utility for household i at store k is v + dl - tau * d + xi_sd * zx (built on the fly)
+        self.a_d, self.v_d, self.tau_d = (np.ascontiguousarray(x, dtype=float) for x in (a, v, tau))
+        self.dl = np.ascontiguousarray(dl)
         self._hist = None
         return self
 
@@ -119,40 +204,75 @@ class Site:
         np.add.at(n, (np.repeat(np.arange(len(ch)), ch.shape[1]), np.minimum(ch.ravel(), P.shape[1])), 1)
         return n
 
+    def _A_block(self, sl):
+        """Utilities of the prior draws for a block of households: (n, R, K)."""
+        return (self.v_d[sl][..., None] + self.dl[sl][:, None, :] - self.tau_d[sl][..., None] * self.d[sl][:, None, :]
+                + self.P["xi_sd"] * self.zx[None])
+
     def beliefs(self, level, pbar):
-        """(A_draws, alpha_draws, weights) for the stores' view of each household."""
+        """The stores' view of each household: (level, weights). Weights are importance weights on
+        the shared prior draws, (N, R, K) for own histories (one set per store), (N, R, 1) for
+        platform data, None for address only (uniform) and full data (no uncertainty)."""
+        if level in ("full", "neighborhood"):
+            return level, None
+        n = self.history(pbar).astype(float)
+        T = float(self.S["weeks"]); own = level == "own"
+        pk = np.ascontiguousarray(pbar[self.idx], dtype=float)
+        if NUMBA:
+            W, ess = _nb_weights(self.v_d, self.tau_d, self.a_d, self.dl, self.d, self.zx, float(self.P["xi_sd"]), pk, n, T, own)
+        else:
+            N, R = self.v_d.shape
+            W = np.empty((N, R, self.A.shape[1] if own else 1)); ess = []
+            for s in range(0, N, CHUNK):
+                sl = slice(s, s + CHUNK)
+                Pr = _probs(self._A_block(sl) - self.a_d[sl][..., None] * pk[sl][:, None, :])
+                if own:      # store k sees only how often household i came to it
+                    lw = n[sl, None, :-1] * np.log(Pr + 1e-12) + (T - n[sl, None, :-1]) * np.log(1 - Pr + 1e-12)
+                else:        # platform sees every trip
+                    P0 = 1 - Pr.sum(-1, keepdims=True)
+                    lw = (n[sl, None, :-1] * np.log(Pr + 1e-12)).sum(-1, keepdims=True) + n[sl, None, -1:] * np.log(P0 + 1e-12)
+                w = np.exp(lw - lw.max(1, keepdims=True)); w = w / w.sum(1, keepdims=True)
+                W[sl] = w; ess.append(1.0 / (w ** 2).sum(1))
+            ess = np.concatenate(ess)
+        self.ess = float(np.median(ess))     # effective number of draws behind beliefs
+        return level, W
+
+    def _moments(self, B, ids, pi):
+        """Belief-weighted E[P], E[alpha P(1-P)] and E[alpha^2 P(1-P)(1-2P)] at personal prices pi
+        for identified households ids."""
+        level, W = B
         if level == "full":
-            return self.A[:, None, :], self.alpha[:, None, :], np.ones((len(self.A), 1, 1))
-        R = self.A_d.shape[1]
-        if level == "neighborhood":
-            return self.A_d, self.alpha_d, np.full((len(self.A), R, 1), 1.0 / R)
-        n = self.history(pbar)
-        Pr = _probs(self.A_d - self.alpha_d * pbar[self.idx][:, None, :])      # (N,R,K)
-        T = self.S["weeks"]
-        if level == "own":       # store k sees only how often household i came to it
-            lw = n[:, None, :-1] * np.log(Pr + 1e-12) + (T - n[:, None, :-1]) * np.log(1 - Pr + 1e-12)
-        else:                    # platform sees every trip
-            P0 = 1 - Pr.sum(-1, keepdims=True)
-            lw = (n[:, None, :-1] * np.log(Pr + 1e-12)).sum(-1, keepdims=True) + n[:, None, -1:] * np.log(P0 + 1e-12)
-        w = np.exp(lw - lw.max(1, keepdims=True))
-        w = w / w.sum(1, keepdims=True)
-        self.ess = float(np.median(1.0 / (w ** 2).sum(1)))     # effective number of draws behind beliefs
-        return self.A_d, self.alpha_d, w
+            Pd = _probs(self.A[ids] - self.alpha[ids] * pi); q1 = Pd * (1 - Pd); al = self.alpha[ids]
+            return Pd, al * q1, al * al * q1 * (1 - 2 * Pd)
+        pi = np.ascontiguousarray(pi, dtype=float)
+        if NUMBA:
+            wmode = 0 if W is None else (1 if W.shape[2] > 1 else 2)
+            Wa = np.ones((1, 1, 1)) if W is None else W
+            return _nb_moments(self.v_d, self.tau_d, self.a_d, self.dl, self.d, self.zx, float(self.P["xi_sd"]),
+                               ids.astype(np.int64), pi, Wa, wmode)
+        R = self.v_d.shape[1]; n, K = pi.shape
+        EP = np.empty((n, K)); EaQ = np.empty((n, K)); E3 = np.empty((n, K))
+        for s in range(0, n, CHUNK):
+            sl = slice(s, s + CHUNK); r = ids[sl]
+            a = self.a_d[r][..., None]; w = np.full((1, 1, 1), 1.0 / R) if W is None else W[r]
+            Pd = _probs(self._A_block(r) - a * pi[sl][:, None, :]); q1 = Pd * (1 - Pd)
+            EP[sl] = (w * Pd).sum(1); EaQ[sl] = (w * a * q1).sum(1); E3[sl] = (w * a * a * q1 * (1 - 2 * Pd)).sum(1)
+        return EP, EaQ, E3
 
     # ---------------- equilibrium ----------------
-    def solve(self, policy="ban", level="neighborhood", anon=0.2, pbar0=None, damp=0.5, tol=1e-3, max_iter=900, disc_share=0.5):
+    def solve(self, policy="ban", level="neighborhood", anon=0.2, pbar0=None, damp=0.5, tol=1e-3, max_iter=900, disc_share=0.5, floor_iter=300):
         N, K = self.A.shape
         c, J, idx = self.S["cost"], self.J, self.idx
         if policy == "floor":
-            max_iter = min(max_iter, 300)    # results are stable to within $0.10 by 300 iterations
+            max_iter = min(max_iter, floor_iter)    # results are stable to within $0.10 by 300 iterations (convergence.py)
         pbar = np.full(J, c + 25.0) if pbar0 is None else pbar0.copy()
         ident = np.zeros(N, bool) if policy == "ban" else self.anon_u >= anon
         if ident.any():
             if self._hist is None:                     # beliefs are learned under the ban
                 self._ban = self.solve("ban")[1] if pbar0 is None else pbar0
                 self._hist = True
-            Ad, ad, W = self.beliefs(level, self._ban)
-            Ad, ad, W = Ad[ident], ad[ident], W[ident]
+            B = self.beliefs(level, self._ban)
+            ids = np.flatnonzero(ident)
         p = pbar[idx].copy()
         rows = np.repeat(np.arange(N)[:, None], K, 1)
         for it in range(max_iter):
@@ -164,9 +284,7 @@ class Site:
                 dm = damp if it < 100 else (0.2 if it < 300 else 0.08)     # smaller steps if cycling
             if ident.any():
                 pi = p[ident]
-                Pd = _probs(Ad - ad * pi[:, None, :])
-                q1 = Pd * (1 - Pd)
-                EP = (W * Pd).sum(1); EaQ = (W * ad * q1).sum(1); E3 = (W * ad * ad * q1 * (1 - 2 * Pd)).sum(1)
+                EP, EaQ, E3 = self._moments(B, ids, pi)
                 m = pi - c
                 g = EP - m * EaQ; gp = -2 * EaQ + m * E3
                 ok = gp < -1e-12

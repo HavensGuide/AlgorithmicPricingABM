@@ -61,6 +61,7 @@ def run_set(args):
                                            tracts=[dict(x=round((t["lon"] - site["lon"]) * 111.32 * np.cos(np.radians(site["lat"])), 2),
                                                         y=round((t["lat"] - site["lat"]) * 110.57, 2), hh=t["hh"]) for t in site["tracts"]])
             out[f"{key}|{pol}|{lev}|{an}"] = rec
+    print(f"  set {i} {only} done", flush=True)
     return i, out
 
 
@@ -77,7 +78,7 @@ if __name__ == "__main__":
     if sys.argv[1] != "merge":
         a, b = int(sys.argv[2]), int(sys.argv[3])
         jobs = [(i, r["params"], i == 0, sys.argv[1]) for i, r in enumerate(post) if a <= i < b]
-        with Pool(4) as pool:
+        with Pool(int(os.environ.get("ABM_WORKERS", "4"))) as pool:
             part = dict(pool.map(run_set, jobs, chunksize=1))
         json.dump(part, open(f"res2_{sys.argv[1]}_{a}{os.environ.get('TAG', '')}.json", "w"))
         print("done", sys.argv[1]); sys.exit()

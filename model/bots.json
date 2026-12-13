@@ -6,18 +6,25 @@
   "nash_profit": 9.976764459863416,
   "joint_profit": 12.488804589872357,
   "collusion": [
-   0.68,
-   0.87,
-   0.94
+   0.64,
+   0.86,
+   0.98
   ],
   "price": [
-   107.8,
-   112.6,
-   115.0
+   107.5,
+   111.4,
+   116.4
   ],
-  "converged": 12,
-  "sessions": 12,
-  "periods": 1819500
+  "converged": 884,
+  "sessions": 1000,
+  "periods": 1675000,
+  "min_collusion": 0.33,
+  "near_competitive": 0.0,
+  "collusion_converged": [
+   0.69,
+   0.87,
+   0.98
+  ]
  },
  "low-value third": {
   "share": 0.3335,
@@ -26,18 +33,25 @@
   "nash_profit": 6.319719953991973,
   "joint_profit": 6.8094713655072265,
   "collusion": [
-   0.69,
-   0.82,
-   0.95
+   0.64,
+   0.85,
+   0.98
   ],
   "price": [
    98.4,
-   99.3,
-   101.1
+   99.9,
+   101.7
   ],
-  "converged": 11,
-  "sessions": 12,
-  "periods": 1730000
+  "converged": 866,
+  "sessions": 1000,
+  "periods": 1734000,
+  "min_collusion": 0.3,
+  "near_competitive": 0.0,
+  "collusion_converged": [
+   0.69,
+   0.88,
+   0.98
+  ]
  },
  "middle third": {
   "share": 0.33325,
@@ -46,18 +60,25 @@
   "nash_profit": 11.235036149785284,
   "joint_profit": 13.535303131752322,
   "collusion": [
-   0.74,
-   0.83,
-   0.95
+   0.68,
+   0.86,
+   0.99
   ],
   "price": [
-   107.7,
-   109.5,
-   112.6
+   107.5,
+   110.3,
+   113.6
   ],
-  "converged": 11,
-  "sessions": 12,
-  "periods": 1646500
+  "converged": 921,
+  "sessions": 1000,
+  "periods": 1633500,
+  "min_collusion": 0.29,
+  "near_competitive": 0.0,
+  "collusion_converged": [
+   0.74,
+   0.89,
+   0.99
+  ]
  },
  "high-value third": {
   "share": 0.33325,
@@ -66,23 +87,30 @@
   "nash_profit": 13.861446780542344,
   "joint_profit": 20.673099795275423,
   "collusion": [
-   0.76,
-   0.91,
-   0.98
+   0.68,
+   0.86,
+   0.99
   ],
   "price": [
-   118.2,
-   123.7,
-   128.3
+   116.6,
+   121.3,
+   127.2
   ],
-  "converged": 12,
-  "sessions": 12,
-  "periods": 1516000
+  "converged": 950,
+  "sessions": 1000,
+  "periods": 1557000,
+  "min_collusion": 0.21,
+  "near_competitive": 0.0,
+  "collusion_converged": [
+   0.71,
+   0.87,
+   0.99
+  ]
  },
  "personalized (by thirds)": {
   "nash_price": 99.9155,
   "joint_price": 115.413375,
-  "price_median": 110.83045000000001,
-  "collusion_median": 0.8862412903646136
+  "price_median": 110.49735000000001,
+  "collusion_median": 0.8594895679694299
  }
 }

@@ -1,6 +1,6 @@
 """How tight must the anonymity floor be? Best-fitting version, both neighborhoods, 10% anonymous:
 vary the share of each store's sales that may be discounted (1.0 = discounts only, no floor)."""
-import json, numpy as np
+import json, os, numpy as np
 from multiprocessing import Pool
 from model2 import Site, load_sites
 SITES = load_sites(); post = json.load(open("posterior.json"))["accepted"]
@@ -19,7 +19,7 @@ def job(args):
     return f"{key}|{lev}", out
 
 if __name__ == "__main__":
-    with Pool(4) as pool:
+    with Pool(int(os.environ.get("ABM_WORKERS", "4"))) as pool:
         res = dict(pool.map(job, [(k, l) for k in SITES for l in ("own", "full")]))
     json.dump(res, open("sweep_floor.json", "w"), indent=0)
     for k, v in res.items():

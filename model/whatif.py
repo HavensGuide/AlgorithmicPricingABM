@@ -2,7 +2,7 @@
 with income (gamma). For each gamma, refit the best-fitting parameter set so the ban
 still matches the price and market-share targets, then run every scenario in both
 neighborhoods. Writes whatif.json (single best-fitting version, no bands)."""
-import json, itertools
+import json, os, itertools
 import numpy as np
 from multiprocessing import Pool
 from model2 import Site, load_sites, LEVELS
@@ -41,7 +41,7 @@ def job(args):
 
 
 if __name__ == "__main__":
-    with Pool(4) as pool:
+    with Pool(int(os.environ.get("ABM_WORKERS", "4"))) as pool:
         res = pool.map(job, [(g, k) for g in GAMMAS for k in SITES], chunksize=1)
     W = {}
     for g, params, out in res:

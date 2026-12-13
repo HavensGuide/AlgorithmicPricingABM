@@ -71,13 +71,13 @@ Stores can now set a price for each shopper from what they know about them: what
 
 This paper tests both arguments with an agent-based simulation of two New York grocery markets, East Harlem (29 full-service stores) and Hunts Point (12), built from census data and fitted to national statistics on how households shop. Simulated households choose stores; simulated stores learn from purchase histories, set prices and compete. \textbf{Every dollar figure below is a model result, not a measurement of real prices.}
 
-\textbf{In the simulation, personalized pricing is an amplifier.} It magnifies the competition or market power already present and shifts the advantage to whoever holds the data. Where stores compete for each other's regulars, purchase data makes them compete harder: the typical simulated household gains \$8 to \$12 a year, lower-income households most. But if lower-income households are much more price-sensitive than the model's fitted value, the same data costs households \$69 to \$108 a year and raises store profits by \$85 to \$140 in the best-fitting version of the model.
+\textbf{In the simulation, personalized pricing is an amplifier.} It magnifies the competition or market power already present and shifts the advantage to whoever holds the data. Where stores compete for each other's regulars, purchase data makes them compete harder: with stores' own purchase histories the typical simulated household gains \$6 to \$10 a year, lower-income households most. But if lower-income households are much more price-sensitive than the model's fitted value, platform data covering every store costs households \$32 to \$70 a year and raises store profits by \$59 to \$110 in the best-fitting version of the model.
 
 Three simulated findings matter for any law:
 \begin{enumerate}[leftmargin=1.4em, itemsep=0.1em]
-  \item \textbf{Who holds the data matters more than whether prices are personal.} Data spanning every trip and every store has the largest effects.
-  \item \textbf{Carve-outs for discounts can backfire.} If personal prices may only fall below a posted price, simulated stores raise the posted price, and households that stay anonymous pay \$118 to \$167 more a year. Requiring that at least half of each store's sales be at the posted price cuts that harm about in half; tighter limits nearly remove it.
-  \item \textbf{Bans do not reach pricing algorithms that use no personal data.} In a simulated two-store market, learning algorithms that never communicate earned 87\% of the extra profit a cartel would make.
+  \item \textbf{Who holds the data matters as much as whether prices are personal.} When each store learns only from its own customers, stores disagree about whom to court and compete harder. Platform data that tells every store the same thing roughly halves what shoppers gain, in every fitted version, and is the data that turns personalization against shoppers if the income effect is strong.
+  \item \textbf{Carve-outs for discounts can backfire.} If personal prices may only fall below a posted price, simulated stores raise the posted price, and households that stay anonymous pay \$125 to \$167 more a year. Requiring that at least half of each store's sales be at the posted price cuts that harm by almost half; tighter limits remove most of it.
+  \item \textbf{Bans do not reach pricing algorithms that use no personal data.} In a simulated two-store market, learning algorithms that never communicate earned 86\% of the extra profit a cartel would make (median of 1,000 runs).
 \end{enumerate}
 
 A ban on surveillance pricing is worth having, but it is not enough on its own.
@@ -162,30 +162,32 @@ The model (Section~\ref{sec:model}) places about 1,000 simulated households in t
 
 \subsection{Purchase histories make stores compete harder, and shoppers gain a little}
 
-Figure~\ref{fig:ladder} shows what each kind of data does when personalized prices are allowed. Address-only pricing, which amounts to block-by-block zip-code pricing, changes little. Purchase histories change more. A store learns from how often a household shops there; a store the household rarely visits concludes it is loyal elsewhere and offers a discount to win it. In East Harlem the typical shopper gains \$12 a year [about \$0 to \$91] with stores' own histories and \$12 [about \$0 to \$91] with platform data; in Hunts Point, \$8 [about \$0 to \$76] and \$9 [about \$0 to \$79]. Store profits fall by \$4 to \$6 per household. Shoppers gain in 84 to 88\% of the fitted versions.
+Figure~\ref{fig:ladder} shows what each kind of data does when personalized prices are allowed. Address-only pricing, which amounts to block-by-block zip-code pricing, changes little. Purchase histories change more. A store learns from how often a household shops there; a store the household rarely visits concludes it is loyal elsewhere and offers a discount to win it. In East Harlem the typical shopper gains \$10 a year [about \$0 to \$76] with stores' own histories; in Hunts Point, \$6 [about \$0 to \$63]. Store profits fall by \$2 to \$4 per household, and shoppers gain in 88\% of the fitted versions.
+
+Platform data, which shows every store the household's full history, helps shoppers less: \$6 [$-$\$1 to \$51] in East Harlem and \$3 [$-$\$1 to \$41] in Hunts Point, below the gain from stores' own histories in every fitted version, while store profits rise by \$1 to \$2. This is the pattern the theory in Section~3 predicts. A store that sees only its own records knows its regulars and misjudges everyone else, so stores disagree about whom to court and bid for each other's customers. A platform tells every store the same thing, so there is less to fight over.
 
 \begin{figure}[H]
 \centering
 \input{figs/ladder.tex}
-\caption{\textbf{Simulated.} More detailed data makes nearby stores compete harder for each other's regulars, so the typical household gains, but modestly. Each point is the median change in a household's welfare (\$ per year, relative to a ban on personalized prices) across the 32 parameter sets that fit the calibration targets; bars span the 10th to 90th percentiles, which are wide mainly because hidden store loyalty is poorly pinned down. Personalized prices allowed; 10\% of households anonymous. For scale, \$12 a year is about 0.2\% of the modeled grocery spending.}
+\caption{\textbf{Simulated.} Purchase histories make nearby stores compete harder for each other's regulars, so the typical household gains, but modestly; data that every store shares (platform data, everything) helps less. Each point is the median change in a household's welfare (\$ per year, relative to a ban on personalized prices) across the 32 parameter sets that fit the calibration targets; bars span the 10th to 90th percentiles, which are wide mainly because hidden store loyalty is poorly pinned down. Personalized prices allowed; 10\% of households anonymous. For scale, \$10 a year is about 0.2\% of the modeled grocery spending.}
 \label{fig:ladder}
 \end{figure}
 
-Two things keep these numbers small. First, these are dense urban markets: a household within walking distance of several stores has real alternatives, so no store can extract much. Second, \$12 a year is about 0.2\% of a household's spending on the basket the model tracks. The wide upper ranges come almost entirely from one uncertain quantity, how strongly households stick to particular stores for reasons the data cannot see (Section~\ref{sec:robust}). Where that loyalty is strong, poaching is fierce and shoppers gain more.
+Two things keep these numbers small. First, these are dense urban markets: a household within walking distance of several stores has real alternatives, so no store can extract much. Second, \$10 a year is about 0.2\% of a household's spending on the basket the model tracks. The wide upper ranges come almost entirely from one uncertain quantity, how strongly households stick to particular stores for reasons the data cannot see (Section~\ref{sec:robust}). Where that loyalty is strong, poaching is fierce and shoppers gain more.
 
-The gains are not uniform. In the best-fitting version, households in census tracts surrounded by several stores gain, while some tracts with one dominant nearby store lose (the interactive simulation maps this tract by tract).
+The gains are not uniform. In the best-fitting version, households in census tracts surrounded by several stores gain, while some tracts with one dominant nearby store lose: 14 of 37 tracts in East Harlem and 5 of 23 in Hunts Point, with stores' own histories (the interactive simulation maps this tract by tract).
 
 
 \subsection{Lower-income households gain most, as the industry says}
 
-Split by income, with stores' own histories, the poorest fifth of households gains \$27 a year in East Harlem and \$18 in Hunts Point, against roughly nothing for the richest fifth. When stores know everything, including income, the redistribution grows: the poorest fifth gains \$83 and \$57, and the richest fifth loses \$49 and \$36. In every fitted version, the poorest fifth does better than the richest.
+Split by income, with stores' own histories, the poorest fifth of households gains \$26 a year in East Harlem and \$18 in Hunts Point, while the richest fifth loses \$2 to \$6. When stores know everything, including income, the redistribution grows: the poorest fifth gains \$83 and \$57, and the richest fifth loses \$49 and \$36. In every fitted version, the poorest fifth does better than the richest.
 
 
 This is the finding that cuts most clearly against the case for a ban, and it deserves to be stated plainly. In the simulated markets, as fitted, personalized grocery prices are mildly progressive.
 
 \subsection{The number nobody has measured decides the sign}
 
-The progressive pattern rests on one parameter, $\gamma$, which governs how fast price sensitivity falls as income rises. The national statistics used to fit the model barely distinguish it from zero: supermarkets' share of food spending differs little between income groups \cite{ersformats}. If lower-income households are in fact much more price-sensitive than that, stores with good data can charge better-off households much more without losing them. Figure~\ref{fig:flip} refits the best-fitting version of the model with the income effect fixed at stronger values. With platform data, the shopper gain shrinks at $\gamma=0.15$, turns into a loss of \$24 (East Harlem) and \$13 (Hunts Point) at $\gamma=0.3$, and reaches a loss of \$108 and \$69 at $\gamma=0.5$, when a household on \$20,000 is twice as price-sensitive as one on \$80,000. Store profits move the other way, rising by \$140 and \$85.
+The progressive pattern rests on one parameter, $\gamma$, which governs how fast price sensitivity falls as income rises. The national statistics used to fit the model barely distinguish it from zero: supermarkets' share of food spending differs little between income groups \cite{ersformats}. If lower-income households are in fact much more price-sensitive than that, stores with good data can charge better-off households much more without losing them. Figure~\ref{fig:flip} refits the best-fitting version of the model with the income effect fixed at stronger values. With platform data, the shopper gain vanishes at $\gamma=0.15$ ($-$\$1 in East Harlem, +\$1 in Hunts Point), turns into a loss of \$29 and \$11 at $\gamma=0.3$, and reaches a loss of \$70 and \$32 at $\gamma=0.5$, when a household on \$20,000 is twice as price-sensitive as one on \$80,000. Store profits move the other way, rising by \$110 and \$59. Stores' own histories are far less exposed: at $\gamma=0.5$ shoppers still gain \$1 and \$11 (Table~\ref{tab:checks}).
 
 \begin{figure}[H]
 \centering
@@ -198,20 +200,20 @@ The same unknown sat at the center of this author's earlier simulation of public
 
 \subsection{A carve-out for discounts can backfire on shoppers who stay anonymous}
 
-Not every shopper can be identified. Some pay cash, skip the app or block tracking. The model sets aside a share of households, 10\% by default, as anonymous: they pay the store's posted price. Many bans, enacted and proposed, exempt discounts or loyalty programs in some form \cite{stateline, loeb}. A stylized version of such a carve-out allows personal prices only as discounts below the posted price. In the model, stores loosen the cap by raising the posted price, by 2.7 to 4.3\% across the scenarios studied. The identified majority barely notices, because their personal prices are set separately. The anonymous minority pays the higher shelf price: \$121 a year more in East Harlem and \$118 in Hunts Point with stores' own histories, and \$167 and \$151 with full data. This happens in every fitted version. In the simulation, a rule meant to protect discounts ends up taxing the people who opt out of being tracked.
+Not every shopper can be identified. Some pay cash, skip the app or block tracking. The model sets aside a share of households, 10\% by default, as anonymous: they pay the store's posted price. Many bans, enacted and proposed, exempt discounts or loyalty programs in some form \cite{stateline, loeb}. A stylized version of such a carve-out allows personal prices only as discounts below the posted price. In the model, stores loosen the cap by raising the posted price, by 2.8 to 4.3\% across the scenarios studied. The identified majority barely notices, because their personal prices are set separately. The anonymous minority pays the higher shelf price: \$131 a year more in East Harlem and \$125 in Hunts Point with stores' own histories, and \$167 and \$151 with full data. This happens in every fitted version. In the simulation, a rule meant to protect discounts ends up taxing the people who opt out of being tracked.
 
 \subsection{An anonymity floor helps, and how tight it is decides how much}
 
 One fix is to require that the posted price be one most shoppers actually pay: the posted price may not exceed the median price a store's shoppers pay. Equivalently, at least half of each store's sales must be at the posted price, so discounts can reach at most half. In the model, each store then discounts the households whose best price is furthest below its posted price, up to that limit, and sets its posted price knowing the rest will pay it.
 
-The floor works, but only partly. With stores' own histories, anonymous shoppers' losses fall from \$121 to \$66 a year in East Harlem and from \$118 to \$57 in Hunts Point; with full data, from \$167 to \$94 and from \$151 to \$81. The floor reduces the harm in every fitted version, by a median of 45 to 49\%, but anonymous shoppers still lose in every version. When 40\% of shoppers are anonymous, the floor barely binds, because that many sales are already at the posted price.
+The floor works, but only partly. With stores' own histories, anonymous shoppers' losses fall from \$131 to \$72 a year in East Harlem and from \$125 to \$66 in Hunts Point; with full data, from \$167 to \$94 and from \$151 to \$81. The floor reduces the harm in every fitted version, by a median of 46 to 49\%, but anonymous shoppers still lose in every version. When 40\% of shoppers are anonymous, the floor barely binds, because that many sales are already at the posted price.
 
-Figure~\ref{fig:sweep} shows, for the best-fitting version, that the limit is a dial between a pure discounts rule and a ban. Allowing discounts on at most 25\% of sales holds anonymous shoppers' losses to about \$26 to \$31 a year; at 10\%, to \$7 to \$9, while tracked shoppers still gain \$9 to \$12. A tight floor keeps most of what discounts offer while removing most of the penalty for declining to be tracked.
+Figure~\ref{fig:sweep} shows, for the best-fitting version, that the limit is a dial between a pure discounts rule and a ban. Under discounts only, anonymous shoppers lose \$152 to \$169 a year and tracked shoppers gain \$26 to \$30. Allowing discounts on at most 25\% of sales cuts anonymous shoppers' losses to \$32 to \$39 while tracked shoppers keep \$10 to \$13; at 10\%, the figures are \$13 to \$16 and \$4 to \$7. A tight floor removes most of the penalty for declining to be tracked, and gives up more than half of the discounts to do it.
 
 \begin{figure}[H]
 \centering
 \input{figs/sweep.tex}
-\caption{\textbf{Simulated.} The tighter the limit on discounted sales, the less households that decline tracking pay, while tracked households keep most of their gains. Change per household per year relative to a ban, for anonymous households (red) and tracked households (blue), under a rule that allows personal prices only as discounts from the posted price and caps the share of each store's sales that may be discounted. Best-fitting parameter set, stores' own purchase histories, 10\% of households anonymous. 100\% is a pure discounts-only rule; 50\% is the median floor.}
+\caption{\textbf{Simulated.} The tighter the limit on discounted sales, the less households that decline tracking pay, and the less tracked households gain. Change per household per year relative to a ban, for anonymous households (red) and tracked households (blue), under a rule that allows personal prices only as discounts from the posted price and caps the share of each store's sales that may be discounted. Best-fitting parameter set, stores' own purchase histories, 10\% of households anonymous. 100\% is a pure discounts-only rule; 50\% is the median floor.}
 \label{fig:sweep}
 \end{figure}
 
@@ -228,16 +230,16 @@ Table~\ref{tab:policy} compares the options. ``Disclosure'' is modeled as a labe
 \textbf{Policy and data} & Shoppers & Stores & Shoppers & Stores & \textbf{Anonymous, EH / HP}\\
 \midrule
 Ban (baseline) & \$0 & \$0 & \$0 & \$0 & \$0 / \$0 \\
-Disclosure only, own histories (40\% block tracking) & +\$7 & $-$\$3 & +\$4 & $-$\$2 & $-$\$5 / +\$1 \\
-Allowed, stores' own histories & +\$12 & $-$\$6 & +\$8 & $-$\$4 & +\$2 / +\$2 \\
-Allowed, platform data & +\$12 & $-$\$4 & +\$9 & $-$\$4 & +\$2 / +\$2 \\
+Disclosure only, own histories (40\% block tracking) & +\$6 & $-$\$1 & +\$4 & $-$\$1 & $-$\$5 / +\$1 \\
+Allowed, stores' own histories & +\$10 & $-$\$4 & +\$6 & $-$\$2 & +\$2 / +\$2 \\
+Allowed, platform data & +\$6 & +\$1 & +\$3 & +\$2 & +\$2 / +\$2 \\
 Allowed, stores know everything & +\$6 & +\$1 & +\$4 & +\$2 & +\$2 / +\$2 \\
-Discounts only, own histories & +\$10 & $-$\$6 & +\$6 & $-$\$3 & \textcolor{Loss}{$-$\$121 / $-$\$118} \\
+Discounts only, own histories & +\$8 & $-$\$3 & +\$5 & $-$\$1 & \textcolor{Loss}{$-$\$131 / $-$\$125} \\
 Discounts only, stores know everything & +\$4 & +\$1 & +\$3 & +\$2 & \textcolor{Loss}{$-$\$167 / $-$\$151} \\
-Discounts with a median floor, own histories & +\$10 & $-$\$6 & +\$5 & $-$\$2 & $-$\$66 / $-$\$57 \\
+Discounts with a median floor, own histories & +\$8 & $-$\$3 & +\$4 & $-$\$1 & $-$\$72 / $-$\$66 \\
 Discounts with a median floor, everything & +\$4 & +\$1 & +\$2 & +\$3 & $-$\$94 / $-$\$81 \\
 \midrule
-Allowed, platform data, strong income effect ($\gamma = 0.5$) & \textcolor{Loss}{$-$\$108} & +\$140 & \textcolor{Loss}{$-$\$69} & +\$85 & -- \\
+Allowed, platform data, strong income effect ($\gamma = 0.5$) & \textcolor{Loss}{$-$\$70} & +\$110 & \textcolor{Loss}{$-$\$32} & +\$59 & -- \\
 \bottomrule
 \end{tabularx}
 \caption{Change per household per year against a ban. Medians across 32 fitted versions with 10\% of shoppers anonymous, except the disclosure row (40\%) and the last row (best-fitting version, refitted at $\gamma=0.5$). ``Stores'' is the change in store profit per household.}
@@ -251,23 +253,23 @@ Allowed, platform data, strong income effect ($\gamma = 0.5$) & \textcolor{Loss}
 
 Bans on surveillance pricing target prices set from personal data. They generally leave alone pricing algorithms that use none; New York's ban, for example, would still permit such dynamic pricing \cite{wsgr}. That leaves open a problem economists have demonstrated in simulations: pricing algorithms that learn by trial and error can find their way to high prices without ever communicating \cite{calvano}. Whether this happens in real markets is still being studied; the evidence here, like theirs, is simulated. To test it here, the model's two-store version gives each store a learning algorithm (Q-learning) that sees only last period's two prices and its own profit, and knows nothing about demand or its rival.
 
-Across 12 independent runs, the algorithms settled at a median price of \$112.60 [\$107.80 to \$115.00], against a competitive price of \$100 and a fully collusive price of \$117.75: 87\% of the way from competition to collusion, measured in profit (Figure~\ref{fig:bots}). When the same algorithms set separate prices for each third of shoppers by basket value, they did about as well for themselves (89\%) and charged the high-value third \$123.70 against a competitive \$103.75. No run settled at the competitive price. A ban on personal-data pricing would leave the uniform-price version of this problem untouched. It is an antitrust problem, not a privacy one.
+Across 1,000 independent runs, the algorithms settled at a median price of \$111.40 [\$107.50 to \$116.40], against a competitive price of \$100 and a fully collusive price of \$117.75: 86\% of the way from competition to collusion, measured in profit (Figure~\ref{fig:bots}). When the same algorithms set separate prices for each third of shoppers by basket value, they did as well for themselves (86\%) and charged the high-value third \$121.30 against a competitive \$103.75. No run came close to the competitive outcome: the least collusive got 21\% of the way to collusion, and counting only runs whose strategies settled, the median is 87 to 89\%. A ban on personal-data pricing would leave the uniform-price version of this problem untouched. It is an antitrust problem, not a privacy one.
 
 \begin{figure}[H]
 \centering
 \input{figs/bots.tex}
-\caption{\textbf{Simulated, not observed.} Pricing algorithms that learn only from their own profits settle well above the competitive price without communicating. Two stores in the lab version of the model each run Q-learning \cite{calvano}, seeing only last period's two prices. (a) Average price in one learning run, one price for all shoppers, in blocks of 25,000 periods; the dashed line is the competitive (Nash) price and the dotted line the price that maximizes joint profit. (b) Prices the algorithms settle on across 12 independent runs (dot: median; bar: 10th to 90th percentile), with one price for all and with separate prices for the low-, middle- and high-value thirds of shoppers; open circles mark the competitive price and crosses the collusive price for each. All 12 runs converged for one price and for the high-value third, 11 of 12 for the other two. A ban on personal-data pricing would leave the one-price case untouched.}
+\caption{\textbf{Simulated, not observed.} Pricing algorithms that learn only from their own profits settle well above the competitive price without communicating. Two stores in the lab version of the model each run Q-learning \cite{calvano}, seeing only last period's two prices. (a) Average price in one learning run, one price for all shoppers, in blocks of 25,000 periods; the dashed line is the competitive (Nash) price and the dotted line the price that maximizes joint profit. (b) Prices the algorithms settle on across 1,000 independent runs per game (dot: median; bar: 10th to 90th percentile), with one price for all and with separate prices for the low-, middle- and high-value thirds of shoppers; open circles mark the competitive price and crosses the collusive price for each. Strategies settled in 884 of 1,000 runs for one price and 866 to 950 for the thirds; the rest stopped at 2.5 million periods and are included. A ban on personal-data pricing would leave the one-price case untouched.}
 \label{fig:bots}
 \end{figure}
 
 \subsection{Personalized prices hide demand from everyone, regulators included}
 
-In the simulation, a store that personalizes prices generates sales data that mislead anyone who reads them naively. Take the biggest East Harlem store in the best-fitting version, with platform data. The households it charges most are those living nearest and keenest to shop there, so across 300 sampled households higher prices go with \emph{more} buying: the apparent price elasticity is about +12.5, as if demand sloped upward. The true demand curve, traced by moving all the store's prices together, slopes down: a 1\% price rise costs the store about 3.5\% of its sales. In every fitted version, demand estimated from personalized sales slopes the wrong way. Firms can get around this with randomized price experiments on their own customers. Instacart says on its own website that it runs such tests and that shoppers are not aware they are in one \cite{cr}, and Dubé and Misra's study of personalized pricing was built on one \cite{dube}. A regulator with only transaction data cannot run them. Enforcement needs access to the experiments and the algorithms, not just the receipts.
+In the simulation, a store that personalizes prices generates sales data that mislead anyone who reads them naively. Take the biggest East Harlem store in the best-fitting version, with platform data. The households it charges most are those living nearest and keenest to shop there, so across 300 sampled households higher prices go with \emph{more} buying: the apparent price elasticity is about +15, as if demand sloped upward. The true demand curve, traced by moving all the store's prices together, slopes down: a 1\% price rise costs the store about 3.5\% of its sales. In every fitted version, demand estimated from personalized sales slopes the wrong way. Firms can get around this with randomized price experiments on their own customers. Instacart says on its own website that it runs such tests and that shoppers are not aware they are in one \cite{cr}, and Dubé and Misra's study of personalized pricing was built on one \cite{dube}. A regulator with only transaction data cannot run them. Enforcement needs access to the experiments and the algorithms, not just the receipts.
 
 
 \subsection{The economy-wide view: household-specific inflation and invisible markups}
 
-Two simulated results reach beyond a single neighborhood. First, personalized prices make inflation household-specific. With full data, the price the poorest fifth of simulated East Harlem households pays falls by 2.9\%, while the richest fifth pays 1.1\% more; an index of average prices would show almost nothing. Second, posted prices and paid prices can move in opposite directions. Under the discounts-only rule with stores' own histories, simulated shelf prices rise by 2.7 to 3.6\% while the average price actually paid falls by about 0.3 to 0.4\%. Statistical agencies have built price indexes around prices on offer to everyone. The UK's statistics office, for example, records the shelf price and does not use loyalty-card prices, because it counts only discounts available to all; it has begun collecting loyalty prices separately and planned to add retailers' transaction data \cite{ons}. If personal prices spread, indexes built on posted prices could drift away from what households pay, in either direction, and by different amounts for different households. The same gap matters for the debate over rising markups \cite{deloecker}: realized markups can change while list prices stand still.
+Two simulated results reach beyond a single neighborhood. First, personalized prices make inflation household-specific. With full data, the price the poorest fifth of simulated East Harlem households pays falls by 2.9\%, while the richest fifth pays 1.1\% more; an index of average prices would show almost nothing. Second, posted prices and paid prices can move in opposite directions. Under the discounts-only rule with stores' own histories, simulated shelf prices rise by 2.8 to 3.7\% while the average price actually paid falls by about 0.2 to 0.3\%. Statistical agencies have built price indexes around prices on offer to everyone. The UK's statistics office, for example, records the shelf price and does not use loyalty-card prices, because it counts only discounts available to all; it has begun collecting loyalty prices separately and planned to add retailers' transaction data \cite{ons}. If personal prices spread, indexes built on posted prices could drift away from what households pay, in either direction, and by different amounts for different households. The same gap matters for the debate over rising markups \cite{deloecker}: realized markups can change while list prices stand still.
 
 
 % ------------------------------------------------------------------ 6
@@ -307,7 +309,7 @@ Stores never see $v_i$, $\xi_{ij}$, income or car ownership directly. What they 
   \item \textbf{Platform data.} The address plus the household's full trip history across every store, the view of a delivery platform.
   \item \textbf{Everything.} Income, car ownership and all tastes, exactly.
 \end{enumerate}
-Histories are simulated under the ban, so what data reveals emerges from shopping behaviour rather than being assumed. Stores form beliefs by Bayes' rule, using importance weights on a shared set of $R=128$ scrambled Sobol draws $r$ from the tract-level prior. For a store seeing only its own visit count $n_{ij}$,
+Histories are simulated under the ban, so what data reveals emerges from shopping behaviour rather than being assumed. Stores form beliefs by Bayes' rule, using importance weights on a shared set of $R=4{,}096$ scrambled Sobol draws $r$ from the tract-level prior. For a store seeing only its own visit count $n_{ij}$,
 \begin{equation}
   w_{ir}^{(j)} \propto \left(P_{ij}^{(r)}\right)^{n_{ij}} \left(1 - P_{ij}^{(r)}\right)^{T - n_{ij}},
 \end{equation}
@@ -315,7 +317,7 @@ and for a platform seeing all counts,
 \begin{equation}
   w_{ir} \propto \left(P_{i0}^{(r)}\right)^{n_{i0}} \prod_{k} \left(P_{ik}^{(r)}\right)^{n_{ik}},
 \end{equation}
-where $P^{(r)}$ are choice probabilities under draw $r$ at ban prices.
+where $P^{(r)}$ are choice probabilities under draw $r$ at ban prices. A platform's beliefs are sharp, so they rest on few draws: the median household's platform posterior has an effective sample of about 30 of the 4,096 in the best-fitting version and about 100 across the fitted versions. Section~\ref{sec:robust} shows that results are stable at this number of draws; with too few draws, stores misjudge demand and personal prices come out too low, overstating shoppers' gains.
 
 \subsection{Pricing and equilibrium}
 
@@ -324,7 +326,7 @@ A share $a$ of households is anonymous and pays the store's posted price $\bar p
   p_{ij} = c + \frac{\mathbb{E}_w\!\left[P_{ij}\right]}{\mathbb{E}_w\!\left[\alpha_i P_{ij}(1-P_{ij})\right]},
   \label{eq:foc}
 \end{equation}
-the logit form of the per-shopper markup rule~(\ref{eq:lerner}). The posted price solves the same condition summed over anonymous households (whose aggregate demand the store knows). Under a ban, every household pays $\bar p_j$. Under discounts only, $p_{ij} \le \bar p_j$, and households at the cap enter the posted price's condition. Under the anonymity floor, a store may also sell below $\bar p_j$ to households accounting for at most half of its expected sales; it discounts those whose best price is furthest below $\bar p_j$, and the rest pay $\bar p_j$. Floor results are stable to within \$0.10 after 300 iterations, where those runs are stopped. Cost is $c = \$75$ per weekly basket. The Nash equilibrium is found by damped iteration with Newton steps on each condition; all 2,624 scenario solutions without the floor converged.
+the logit form of the per-shopper markup rule~(\ref{eq:lerner}). The posted price solves the same condition summed over anonymous households (whose aggregate demand the store knows). Under a ban, every household pays $\bar p_j$. Under discounts only, $p_{ij} \le \bar p_j$, and households at the cap enter the posted price's condition. Under the anonymity floor, a store may also sell below $\bar p_j$ to households accounting for at most half of its expected sales; it discounts those whose best price is furthest below $\bar p_j$, and the rest pay $\bar p_j$. Floor runs are stopped after 300 iterations; 93 of 512 floor solutions are still moving then, but rerunning the best-fitting version's floor scenarios for 1,500 iterations changes no result by more than \$0.02. Cost is $c = \$75$ per weekly basket. The Nash equilibrium is found by damped iteration with Newton steps on each condition; all 2,624 scenario solutions without the floor converged.
 
 \subsection{Welfare accounting}
 
@@ -336,7 +338,7 @@ and results report $52\,(CS_i - CS_i^{\text{ban}})$ per year. Store profit is $\
 
 \subsection{Learning pricing algorithms}
 
-The algorithm test uses the two-store lab version of the model (an earlier, stylized version with one weekly basket and calibrated taste parameters). Each store runs Q-learning over a grid of 15 prices spanning the competitive and collusive prices, with state given by last period's two prices, learning rate 0.15, discount factor 0.95 and exploration probability $e^{-4\times 10^{-6} t}$, following \cite{calvano}. A run ends when both stores' greedy strategies are unchanged for 100,000 periods (median about 1.8 million periods). The collusion index is $\Delta = (\pi - \pi^{N})/(\pi^{M}-\pi^{N})$, where $\pi^N$ and $\pi^M$ are profits at the competitive and joint-profit prices.
+The algorithm test uses the two-store lab version of the model (an earlier, stylized version with one weekly basket and calibrated taste parameters). Each store runs Q-learning over a grid of 15 prices spanning the competitive and collusive prices, with state given by last period's two prices, learning rate 0.15, discount factor 0.95 and exploration probability $e^{-4\times 10^{-6} t}$, following \cite{calvano}. A run ends when both stores' greedy strategies are unchanged for 100,000 periods (median about 1.6 to 1.7 million periods), or after 2.5 million periods; 87 to 95\% of the 1,000 runs per game end the first way, and all runs are reported. The collusion index is $\Delta = (\pi - \pi^{N})/(\pi^{M}-\pi^{N})$, where $\pi^N$ and $\pi^M$ are profits at the competitive and joint-profit prices.
 
 % ------------------------------------------------------------------ 7
 \section{Calibration and Validation}
@@ -376,10 +378,11 @@ Table~\ref{tab:shares} reports how often each headline finding holds across the 
 \toprule
 \textbf{Finding} & \textbf{East Harlem} & \textbf{Hunts Point}\\
 \midrule
-Address-only pricing moves the average shopper by less than \$5 a year & 53\% & 63\% \\
+Address-only pricing moves the average shopper by less than \$5 a year & 97\% & 91\% \\
 Stores' own purchase histories leave the average shopper better off & 88\% & 88\% \\
-Platform data leaves the average shopper better off & 88\% & 84\% \\
-Own purchase histories lower store profits & 75\% & 72\% \\
+Platform data leaves the average shopper better off & 72\% & 78\% \\
+Platform data helps shoppers less than stores' own histories & 100\% & 100\% \\
+Own purchase histories lower store profits & 66\% & 72\% \\
 With full data, the poorest fifth gains more than the richest & 100\% & 100\% \\
 Discounts only makes anonymous shoppers worse off & 100\% & 100\% \\
 Discounts only narrows the gap between the poorest and richest fifth & 100\% & 100\% \\
@@ -392,9 +395,9 @@ Demand estimated from personalized sales slopes upward & 100\% & 100\% \\
 \label{tab:shares}
 \end{table}
 
-Partial rank correlations across the fitted versions identify what drives each result. Whether purchase histories help shoppers, and by how much, depends mostly on hidden store loyalty $\sigma_\xi$ (correlation 0.86 to 0.96): the stronger it is, the more there is for stores to learn and fight over. The income gap under full data depends on $\gamma$ (0.94 to 0.95). The cost of discounts-only to anonymous shoppers grows with hidden loyalty as well ($-0.62$ to $-0.84$).
+Partial rank correlations across the fitted versions identify what drives each result. Whether purchase histories help shoppers, and by how much, depends mostly on hidden store loyalty $\sigma_\xi$ (correlation 0.72 to 0.92): the stronger it is, the more there is for stores to learn and fight over. Whether platform data raises store profits depends mostly on $\gamma$ (0.80 to 0.88), the same parameter Figure~\ref{fig:flip} varies. The income gap under full data depends on $\gamma$ (0.94 to 0.95). The cost of discounts-only to anonymous shoppers grows with hidden loyalty as well ($-0.71$ to $-0.88$).
 
-Table~\ref{tab:checks} changes the model's structure and numerics for the best-fitting version. The direction of every result survives every structural change except one: a strong income effect, which reverses the platform result, as shown in Figure~\ref{fig:flip}. Numerical choices (random seeds, twice as many households, twice as many belief draws) move household results by a few dollars and anonymous-shopper results by up to \$15. Platform results move by 16 to 31\% with twice as many belief draws, because a platform's sharp beliefs rest on few effective draws.
+Table~\ref{tab:checks} changes the model's structure and numerics for the best-fitting version. The direction of every result survives every structural change except one: a strong income effect, which reverses the platform result, as shown in Figure~\ref{fig:flip}. Numerical choices (random seeds, twice as many households) move household results by up to \$4 and anonymous-shopper results by up to \$26.
 
 \begin{table}[H]
 \centering\small
@@ -404,19 +407,37 @@ Table~\ref{tab:checks} changes the model's structure and numerics for the best-f
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 \textbf{Change to the model} & EH & HP & EH & HP \\
 \midrule
-Best-fitting version & +\$19 & +\$16 & $-$\$147 & $-$\$132 \\
-Households consider 4 nearest stores & +\$33 & +\$27 & $-$\$196 & $-$\$167 \\
-Households consider 12 nearest stores & +\$12 & +\$10 & $-$\$137 & $-$\$138 \\
-4 weeks of purchase history & +\$12 & +\$9 & $-$\$117 & $-$\$99 \\
-52 weeks of purchase history & +\$20 & +\$17 & $-$\$157 & $-$\$137 \\
-Strong income effect ($\gamma = 0.5$, refitted) & +\$1 & +\$8 & $-$\$302 & $-$\$181 \\
-256 belief draws & +\$18 & +\$14 & $-$\$152 & $-$\$139 \\
-2,000 households & +\$21 & +\$18 & $-$\$144 & $-$\$130 \\
-Other random seeds (8 / 9) & +\$23 / +\$16 & +\$18 / +\$13 & $-$\$161 / $-$\$143 & $-$\$147 / $-$\$131 \\
+Best-fitting version & +\$15 & +\$13 & $-$\$169 & $-$\$152 \\
+Households consider 4 nearest stores & +\$31 & +\$26 & $-$\$199 & $-$\$170 \\
+Households consider 12 nearest stores & +\$11 & +\$8 & $-$\$133 & $-$\$143 \\
+4 weeks of purchase history & +\$7 & +\$4 & $-$\$132 & $-$\$117 \\
+52 weeks of purchase history & +\$17 & +\$13 & $-$\$177 & $-$\$156 \\
+Strong income effect ($\gamma = 0.5$, refitted) & +\$1 & +\$11 & $-$\$295 & $-$\$180 \\
+2,000 households & +\$18 & +\$15 & $-$\$157 & $-$\$144 \\
+Other random seeds (8 / 9) & +\$19 / +\$16 & +\$15 / +\$13 & $-$\$179 / $-$\$143 & $-$\$167 / $-$\$134 \\
 \bottomrule
 \end{tabularx}
 \caption{Structural and numerical checks on the best-fitting version, \$ per household per year, 10\% of shoppers anonymous.}
 \label{tab:checks}
+\end{table}
+
+Stores' beliefs are averages over a finite set of prior draws, so the number of draws is a numerical choice that has to be checked. Table~\ref{tab:conv} reruns the best-fitting version with 1,024 to 8,192 draws. From the 4,096 used throughout to 8,192, results for stores' own histories and for the discounts-only rule move by under \$2, and platform results at the fitted income effect by under \$1. Platform results under a strong income effect still move by \$3 to \$5, because a platform's sharp beliefs rest on few effective draws, so those magnitudes are approximate. Too few draws bias results in one direction: with 1,024 draws, platform gains to shoppers are overstated by a third or more and the strong-income-effect losses by a third to a half.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{Y r r r r}
+\toprule
+\textbf{Belief draws} & \textbf{1,024} & \textbf{2,048} & \textbf{4,096 (used)} & \textbf{8,192}\\
+\midrule
+Own histories, shoppers (EH / HP) & +\$16 / +\$13 & +\$15 / +\$13 & +\$15 / +\$13 & +\$15 / +\$12 \\
+Platform data, shoppers & +\$11 / +\$9 & +\$9 / +\$7 & +\$8 / +\$6 & +\$8 / +\$6 \\
+Discounts only, anonymous & $-$\$168 / $-$\$151 & $-$\$170 / $-$\$153 & $-$\$169 / $-$\$152 & $-$\$171 / $-$\$154 \\
+Platform data, shoppers, $\gamma = 0.5$ & $-$\$94 / $-$\$49 & $-$\$79 / $-$\$37 & $-$\$70 / $-$\$32 & $-$\$68 / $-$\$27 \\
+Effective draws, platform (EH) & 10 & 17 & 31 & 56 \\
+\bottomrule
+\end{tabularx}
+\caption{Convergence in the number of belief draws, best-fitting version, \$ per household per year, 10\% of shoppers anonymous. The last row is the median household's effective sample size, $1/\sum_r w_{ir}^2$, under platform data.}
+\label{tab:conv}
 \end{table}
 
 % ------------------------------------------------------------------ 9
@@ -425,24 +446,24 @@ Other random seeds (8 / 9) & +\$23 / +\$16 & +\$18 / +\$13 & $-$\$161 / $-$\$143
 All six findings are simulation results.
 
 \begin{enumerate}[leftmargin=1.4em]
-  \item \textbf{In dense urban grocery markets, personalization's effect on the average shopper is small and usually positive.} Purchase histories make nearby stores compete for each other's regulars; the typical shopper gains about \$8 to \$12 a year.
+  \item \textbf{In dense urban grocery markets, personalization's effect on the average shopper is small and usually positive.} Purchase histories make nearby stores compete for each other's regulars; the typical shopper gains about \$6 to \$10 a year with stores' own histories, and about half that with platform data.
   \item \textbf{It is mildly progressive as fitted.} The poorest fifth gains most, and with full data the richest fifth loses.
-  \item \textbf{One unmeasured number can reverse it.} If price sensitivity falls steeply with income, platform data costs shoppers \$69 to \$108 a year and raises store profits by a similar amount.
-  \item \textbf{A discounts-only carve-out raises posted prices,} costing anonymous shoppers \$118 to \$167 a year, in every fitted version. A median floor cuts that by about half; tighter limits on discounted sales nearly remove it.
+  \item \textbf{One unmeasured number can reverse it.} If price sensitivity falls steeply with income, platform data costs shoppers \$32 to \$70 a year and raises store profits by \$59 to \$110.
+  \item \textbf{A discounts-only carve-out raises posted prices,} costing anonymous shoppers \$125 to \$167 a year, in every fitted version. A median floor cuts that by almost half; tighter limits on discounted sales remove most of it, at the cost of most of the discounts.
   \item \textbf{Personal prices corrupt demand data} and push posted-price indexes away from what households pay.
   \item \textbf{Learning algorithms reach near-collusive profits} with or without personal data.
 \end{enumerate}
 
-\textbf{Limitations.} These are simulation results under explicit assumptions, not forecasts or measurements; no real store's prices were observed for this study. Households buy one standardized basket a week; real personalization works item by item, through coupons and loyalty points. There is no store entry or exit, so thin-margin stores that lose profit stay open. National statistics stand in for two New York neighborhoods. Anonymous shoppers are drawn at random; if in practice they are disproportionately older or lower-income, the carve-out's harm would fall on them. The share of shoppers a label leads to block tracking (40\% in the disclosure scenario) is assumed, not measured. The floor's store behaviour (discount the households furthest below the posted price) is a close but not exact optimum. Platform beliefs are approximated with a limited number of draws. The algorithm test uses a two-store lab market. And the welfare measure counts money only: it gives no weight to privacy, dignity or the sense of being watched, so if anything it understates the case against surveillance pricing.
+\textbf{Limitations.} These are simulation results under explicit assumptions, not forecasts or measurements; no real store's prices were observed for this study. Households buy one standardized basket a week; real personalization works item by item, through coupons and loyalty points. There is no store entry or exit, so thin-margin stores that lose profit stay open. National statistics stand in for two New York neighborhoods. Anonymous shoppers are drawn at random; if in practice they are disproportionately older or lower-income, the carve-out's harm would fall on them. The share of shoppers a label leads to block tracking (40\% in the disclosure scenario) is assumed, not measured. The floor's store behaviour (discount the households furthest below the posted price) is a close but not exact optimum. Platform beliefs rest on few effective draws; under a strong income effect, platform results still move by up to \$5 between 4,096 and 8,192 draws (Table~\ref{tab:conv}). The algorithm test uses a two-store lab market. And the welfare measure counts money only: it gives no weight to privacy, dignity or the sense of being watched, so if anything it understates the case against surveillance pricing.
 
 % ------------------------------------------------------------------ 10
 \section{A Progressive Policy Framework: Ban It, Then Go Further}
 
-The simulation supports banning surveillance pricing. As fitted, the household gains a ban gives up are small, \$8 to \$12 a year, about a tenth of one week's \$100 basket, while the losses it insures against are large: a steep income effect, a dominant platform holding everyone's history, or algorithms that learn to coordinate. When the upside is a few dollars and the downside is a hundred, caution is the reasonable choice. But the evidence also shows that a ban alone will not deliver one fair price.
+The simulation supports banning surveillance pricing. As fitted, the household gains a ban gives up are small, \$6 to \$10 a year, about a tenth of one week's \$100 basket, while the losses it insures against are large: a steep income effect, a dominant platform holding everyone's history, or algorithms that learn to coordinate. When the upside is a few dollars and the downside is a hundred, caution is the reasonable choice. But the evidence also shows that a ban alone will not deliver one fair price.
 
 \begin{itemize}[leftmargin=1.4em]
-  \item \textbf{Protect people who decline tracking.} Where discounts or rewards programs remain legal, require that most sales be at the posted price. In the simulation, a median floor halves the penalty anonymous shoppers pay under a pure discounts carve-out; limiting discounts to a quarter or less of a store's sales nearly removes it while keeping most of the discounts.
-  \item \textbf{Aim data limits at intermediaries.} The largest effects come from data that spans every trip and every store. Limits on collecting and sharing personal data for pricing should bind delivery platforms and data brokers, not only stores.
+  \item \textbf{Protect people who decline tracking.} Where discounts or rewards programs remain legal, require that most sales be at the posted price. In the simulation, a median floor cuts the penalty anonymous shoppers pay under a pure discounts carve-out by almost half; limiting discounts to a quarter of a store's sales cuts it by about four-fifths, while tracked shoppers keep about 40\% of their discounts.
+  \item \textbf{Aim data limits at intermediaries.} Data that spans every trip and every store is the data that weakens competition: in the simulation it roughly halves shoppers' gains, and if the income effect is strong it is what turns personalization into a loss of tens of dollars a year. Limits on collecting and sharing personal data for pricing should bind delivery platforms and data brokers, not only stores.
   \item \textbf{Give enforcers access to experiments and algorithms.} Because personalized sales data can misrepresent demand, attorneys general and the FTC should be able to require pricing logs, the records of randomized price tests and the inputs to pricing algorithms.
   \item \textbf{Treat algorithmic coordination as an antitrust problem.} Bans on personal-data pricing do not reach algorithms that use no personal data. The city ordinances against rent-setting software show one model; competition law should cover shared pricing software and algorithms that learn to avoid price competition in other markets too.
   \item \textbf{Measure what households pay.} Commission transaction-price audits in low-income neighborhoods, using shopper profiles that differ in data and device, and publish household-level price indexes alongside posted-price ones.
@@ -458,8 +479,8 @@ The simulation supports banning surveillance pricing. As fitted, the household g
 \textbf{Objection} & \textbf{The critics' case} & \textbf{Reply, and its limits}\\
 \midrule
 A ban takes discounts away & Bans would impair discounts and loyalty rewards that shoppers rely on \cite{ccia}. & Partly right in the simulation: as fitted, most households pay less and the poorest fifth gains most. But the gains are small, and they reverse if price sensitivity falls steeply with income. Targeted relief can be delivered directly. \\
-It is efficient & Personal prices let more people buy, so total surplus rises. & True in the simulation, and tiny: households and stores together gain \$0 to \$7 a year per household. Efficiency is not the issue; who keeps the gain is. \\
-Competition will discipline it & Stores fighting over each other's customers push prices down. & Often true in the simulated dense markets (households gain in 84 to 88\% of versions), but not where one store dominates, where one platform holds the data, or where algorithms learn to coordinate. \\
+It is efficient & Personal prices let more people buy, so total surplus rises. & True in the simulation, and tiny: households and stores together gain about \$4 to \$6 a year per household. Efficiency is not the issue; who keeps the gain is. \\
+Competition will discipline it & Stores fighting over each other's customers push prices down. & Often true in the simulated dense markets (households gain in 72 to 88\% of versions), but not where one store dominates, where one platform holds the data, or where algorithms learn to coordinate. \\
 Disclosure is enough & Labeling laws like New York's tell shoppers when a price is personal; let them choose. & The label helps only those who act on it, and under a discounts-only rule opting out is penalized unless a floor protects it. \\
 Any discrimination is unfair & Charging people differently for the same groceries is wrong in itself. & A legitimate view the welfare numbers do not capture. The model counts money, not dignity or privacy, so it understates this cost. \\
 It is only a model & Simulations can be tuned to say anything. & Fair: the results are not observations. They are shown across 32 versions fitted to published statistics, with the code public. Directions are robust; magnitudes are uncertain, and the key unknown is named and measurable. \\
