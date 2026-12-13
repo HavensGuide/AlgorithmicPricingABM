@@ -68,7 +68,7 @@ open("figs/bots.tex", "w").write(r"""\begin{tikzpicture}
 \addplot[Ink, dotted, line width=1.2pt, domain=0:2] {""" + f"{bp['joint']:.2f}" + r"""};
 \legend{Price the algorithms charge, Competitive price, Collusive price}
 \nextgroupplot[width=0.47\linewidth, xmin=0.5, xmax=4.5, ymin=94, ymax=138, xtick={1,2,3,4}, xticklabels={""" + ",".join("{" + n + "}" for _, n in MK) + r"""},
- xticklabel style={align=center, font=\scriptsize}, title={(b) Where 12 runs settle}, xmajorgrids=false,
+ xticklabel style={align=center, font=\scriptsize}, title={(b) Where 1,000 runs settle (10th--90th percentile)}, xmajorgrids=false,
  legend style={at={(0.5,0.98)}, anchor=north, font=\scriptsize}, legend columns=3]
 \addplot[only marks, mark=*, color=Loss, mark size=2.6pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=1.4pt}] coordinates {""" + pts_b + r"""};
 \addplot[only marks, mark=o, color=Ink, mark size=2.6pt, line width=1pt] coordinates {""" + " ".join(f"({i+1},{BB[k]['nash_price']})" for i, (k, _) in enumerate(MK)) + r"""};

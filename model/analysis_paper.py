@@ -3,7 +3,7 @@
   macro    price paid by income fifth vs the ban, realized markup vs posted price change
   illusion biggest store's personalized (price, purchase) points and its true demand curve
   botpath  one learning session's average price over time (two-store lab market)"""
-import json, glob, sys
+import json, os, glob, sys
 import numpy as np
 from multiprocessing import Pool
 from model2 import Site, load_sites, _probs
@@ -89,7 +89,7 @@ def botpath():
 if __name__ == "__main__":
     part = sys.argv[1]
     if part == "macro":
-        with Pool(4) as pool:
+        with Pool(int(os.environ.get("ABM_WORKERS", "4"))) as pool:
             res = pool.map(macro_one, [(i, k) for i in range(len(post)) for k in SITES], chunksize=2)
         M = {}
         for key, i, out in res:

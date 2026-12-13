@@ -1,3 +1,5 @@
 numpy>=1.24
 scipy>=1.10
 pyshp>=2.3
+numba>=0.58      # optional: compiles the belief calculations (about 10x faster)
+matplotlib>=3.7  # paper/gen_figs.py

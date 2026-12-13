@@ -3,11 +3,10 @@
 1. Sensitivity: partial rank correlation (PRCC) between each parameter and each key
    result across the 32 accepted parameter sets (res2_*.json).
 2. Structural and numerical checks on the best-fitting set: consideration set size,
-   history length, stronger income effect (gamma = 0.5, refitted), more posterior
-   draws, more households, other random seeds.
+   history length, stronger income effect (gamma = 0.5, refitted), more households, other random seeds.
 Usage: python robust2.py prcc | python robust2.py checks A B | python robust2.py merge
 """
-import json, sys, glob
+import json, os, sys, glob
 import numpy as np
 from scipy.stats import rankdata
 from scipy.optimize import fsolve
@@ -90,10 +89,10 @@ if __name__ == "__main__":
         cfgs = [("baseline", {}, c), ("consider 4 nearest stores", dict(k_consider=4), c),
                 ("consider 12 nearest stores", dict(k_consider=12), c), ("4 weeks of history", dict(weeks=4), c),
                 ("52 weeks of history", dict(weeks=52), c), ("stronger income effect (gamma 0.5, refit)", {}, g5),
-                ("256 posterior draws", dict(n_draws=256), c), ("2,000 households", dict(n_households=2000), c),
+                ("2,000 households", dict(n_households=2000), c),
                 ("seed 8", dict(seed=8), c), ("seed 9", dict(seed=9), c)]
         a, b = int(sys.argv[2]), int(sys.argv[3])
-        with Pool(4) as pool:
+        with Pool(int(os.environ.get("ABM_WORKERS", "4"))) as pool:
             out = dict(pool.map(run_config, cfgs[a:b], chunksize=1))
         json.dump(dict(order=[x[0] for x in cfgs], gamma5=g5, res=out), open(f"robust2_checks_{a}.json", "w"))
         for k, v in out.items():

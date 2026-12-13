@@ -11,7 +11,7 @@ maximizes the two stores' joint profit (perfect collusion), both on the same gri
 Collusion index = (profit - Nash profit) / (joint-max profit - Nash profit):
 0 = competitive, 1 = perfect collusion. Writes bots.json.
 """
-import json, sys
+import json, os, sys
 import numpy as np
 from multiprocessing import Pool
 from model import Market, _probs
@@ -40,41 +40,83 @@ def tables(mask, m):
     return g, T, pn, pm, sum(prof(pn, pn)) / 2, sum(prof(pm, pm)) / 2
 
 
+try:
+    import numba as _nb
+except ImportError:
+    _nb = None
+
+
+def _learn(Q, P1, P2, s, u, ra):
+    """The learning loop (compiled with Numba when available; same arithmetic either way).
+    Q: (2, n*n, n). Returns final state, periods run, and whether the policy settled."""
+    n = Q.shape[2]
+    stable = 0; k = 0; eps = 1.0; t = 0
+    last = np.full(2 * n * n, -1, np.int64); pol = np.empty(2 * n * n, np.int64)
+    for t in range(MAX_T):
+        if t % 1000 == 0:
+            eps = np.exp(-BETA * t)
+        a = np.empty(2, np.int64)
+        for i in range(2):
+            if u[k] < eps:
+                a[i] = ra[k]
+            else:
+                b = 0
+                for x in range(1, n):
+                    if Q[i, s, x] > Q[i, s, b]:
+                        b = x
+                a[i] = b
+            k += 1
+        s2 = a[0] * n + a[1]
+        r0 = P1[a[0], a[1]]; r1 = P2[a[0], a[1]]
+        for i in range(2):
+            mx = Q[i, s2, 0]
+            for x in range(1, n):
+                if Q[i, s2, x] > mx:
+                    mx = Q[i, s2, x]
+            rr = r0 if i == 0 else r1
+            Q[i, s, a[i]] += ALPHA * (rr + DELTA * mx - Q[i, s, a[i]])
+        s = s2
+        if t % 1000 == 999:
+            same = True; j = 0
+            for i in range(2):
+                for x in range(n * n):
+                    b = 0
+                    for y in range(1, n):
+                        if Q[i, x, y] > Q[i, x, b]:
+                            b = y
+                    pol[j] = b
+                    if b != last[j]:
+                        same = False
+                    j += 1
+            stable = stable + 1000 if same else 0
+            last[:] = pol
+            if stable >= STABLE:
+                break
+    return s, t, stable
+
+
+if _nb is not None:
+    _learn = _nb.njit(cache=True)(_learn)
+
+
 def session(args):
     name, seed, g, T = args
     rng = np.random.default_rng(seed)
     n = GRID
     # initial Q: discounted profit against a uniformly random rival
-    Q = [[[float(T[a, :, 0].mean() / (1 - DELTA)) for a in range(n)] for _ in range(n * n)],
-         [[float(T[:, a, 1].mean() / (1 - DELTA)) for a in range(n)] for _ in range(n * n)]]
-    P1, P2 = T[:, :, 0].tolist(), T[:, :, 1].tolist()
-    s = int(rng.integers(n * n)); u = rng.random(MAX_T * 2 + 10).tolist(); ra = rng.integers(0, n, MAX_T * 2 + 10).tolist()
-    greedy = lambda q: max(range(n), key=q.__getitem__)
-    stable, last, k = 0, None, 0
-    for t in range(MAX_T):
-        eps = np.exp(-BETA * t) if t % 1000 == 0 else eps if t else 1.0
-        acts = []
-        for i in (0, 1):
-            acts.append(ra[k] if u[k] < eps else greedy(Q[i][s])); k += 1
-        a1, a2 = acts
-        s2 = a1 * n + a2
-        r = (P1[a1][a2], P2[a1][a2])
-        for i, a in ((0, a1), (1, a2)):
-            q = Q[i][s]
-            q[a] += ALPHA * (r[i] + DELTA * max(Q[i][s2]) - q[a])
-        s = s2
-        if t % 1000 == 999:
-            pol = tuple(greedy(Q[i][x]) for i in (0, 1) for x in range(n * n))
-            stable = stable + 1000 if pol == last else 0
-            last = pol
-            if stable >= STABLE:
-                break
+    Q = np.empty((2, n * n, n))
+    Q[0] = [float(T[a, :, 0].mean() / (1 - DELTA)) for a in range(n)]
+    Q[1] = [float(T[:, a, 1].mean() / (1 - DELTA)) for a in range(n)]
+    P1, P2 = np.ascontiguousarray(T[:, :, 0]), np.ascontiguousarray(T[:, :, 1])
+    s = int(rng.integers(n * n)); u = rng.random(MAX_T * 2 + 10); ra = rng.integers(0, n, MAX_T * 2 + 10)
+    s, t, stable = _learn(Q, P1, P2, s, u, ra)
     # play greedily from the reached state and average the cycle
+    greedy = lambda q: int(np.argmax(q))
     prof, price = [], []
     for _ in range(1000):
-        a1, a2 = greedy(Q[0][s]), greedy(Q[1][s])
-        prof.append((P1[a1][a2] + P2[a1][a2]) / 2); price.append((g[a1] + g[a2]) / 2); s = a1 * n + a2
-    return name, seed, float(np.mean(prof[-200:])), float(np.mean(price[-200:])), t + 1, stable >= STABLE
+        a1, a2 = greedy(Q[0, s]), greedy(Q[1, s])
+        prof.append((P1[a1, a2] + P2[a1, a2]) / 2); price.append((g[a1] + g[a2]) / 2); s = a1 * n + a2
+    return name, seed, float(np.mean(prof[-200:])), float(np.mean(price[-200:])), int(t) + 1, bool(stable >= STABLE)
 
 
 if __name__ == "__main__":
@@ -87,9 +129,9 @@ if __name__ == "__main__":
     for nm, mask in games.items():
         g, T, pn, pm, prn, prm = tables(mask, m)
         info[nm] = dict(share=float(mask.mean()), nash_price=pn, joint_price=pm, nash_profit=prn, joint_profit=prm)
-        jobs += [(nm, sd, g, T) for sd in range(int(sys.argv[1]) if len(sys.argv) > 1 else 8)]
-    with Pool(4) as pool:
-        res = pool.map(session, jobs, chunksize=1)
+        jobs += [(nm, sd, g, T) for sd in range(int(sys.argv[1]) if len(sys.argv) > 1 else 1000)]
+    with Pool(int(os.environ.get("ABM_BOT_WORKERS", str(min(os.cpu_count() or 4, 8))))) as pool:
+        res = pool.map(session, jobs, chunksize=4)
     out = {}
     for nm in games:
         rs = [r for r in res if r[0] == nm]
@@ -97,7 +139,9 @@ if __name__ == "__main__":
         idx = [(r[2] - I["nash_profit"]) / (I["joint_profit"] - I["nash_profit"]) for r in rs]
         out[nm] = dict(I, collusion=[round(float(np.percentile(idx, q)), 2) for q in (10, 50, 90)],
                        price=[round(float(np.percentile([r[3] for r in rs], q)), 1) for q in (10, 50, 90)],
-                       converged=sum(r[5] for r in rs), sessions=len(rs), periods=int(np.median([r[4] for r in rs])))
+                       converged=sum(r[5] for r in rs), sessions=len(rs), periods=int(np.median([r[4] for r in rs])),
+                       min_collusion=round(float(np.min(idx)), 2), near_competitive=round(float(np.mean(np.array(idx) < 0.1)), 3),
+                       collusion_converged=[round(float(np.percentile([x for x, r in zip(idx, rs) if r[5]], q)), 2) for q in (10, 50, 90)])
         print(nm, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in out[nm].items()})
     seg = [k for k in games if k != "uniform"]
     w = np.array([info[k]["share"] for k in seg])
