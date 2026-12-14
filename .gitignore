@@ -242,3 +242,6 @@ logs/
 # Vercel CLI link and local env files (never commit)
 .vercel/
 .env*
+
+# study.py run cache
+study/_cache/

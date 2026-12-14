@@ -89,6 +89,20 @@ results under a strong income effect (up to $5, since a platform's sharp beliefs
 about 30 effective draws). Floor runs stop at 300 iterations; running them to 1,500
 changes no result by more than $0.02.
 
+### Sensitivity study (`model/study.py`, results in `study/`)
+
+A conditional policy exercise within this model family, not a forecast. It covers:
+
+- a joint map of store loyalty × income effect (84 refitted points, 3 seeds), with zero-gain boundaries and unresolved signs flagged;
+- an opt-out stress test: who opts out at a fixed 10%, and how many opt out;
+- scoping for two follow-ups.
+
+Read `study/REPORT.md` for results and `study/WORDING.md` for suggested text changes.
+
+```
+cd model && ABM_THREADS=1 ABM_WORKERS=2 python study.py all     # about 3 hours on 2 cores; resumable
+```
+
 ### Run it
 
 ```

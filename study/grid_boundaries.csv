@@ -1,0 +1,19 @@
+site,comparison,xi_sd,gamma_zero,between,direction,resolved,in_fitted_range
+east_harlem,own,0.1,0.106,0.1-0.15,gain to loss,False,False
+east_harlem,own,0.3,0.1399,0.1-0.15,gain to loss,False,False
+east_harlem,own,0.6,0.251,0.2-0.3,gain to loss,False,False
+east_harlem,platform,0.1,0.0606,0.06-0.072,gain to loss,False,False
+east_harlem,platform,0.3,0.0685,0.06-0.072,gain to loss,False,True
+east_harlem,platform,0.6,0.1037,0.1-0.15,gain to loss,False,False
+east_harlem,platform,0.9,0.1483,0.1-0.15,gain to loss,False,False
+east_harlem,platform,1.4,0.1977,0.15-0.2,gain to loss,False,False
+east_harlem,platform,2.0,0.2537,0.2-0.3,gain to loss,True,False
+hunts_point,own,0.1,0.119,0.1-0.15,gain to loss,False,False
+hunts_point,own,0.3,0.1553,0.15-0.2,gain to loss,False,False
+hunts_point,own,0.6,0.4242,0.3-0.5,gain to loss,False,False
+hunts_point,platform,0.1,0.0528,0.048-0.06,gain to loss,False,False
+hunts_point,platform,0.3,0.0575,0.048-0.06,gain to loss,False,True
+hunts_point,platform,0.6,0.1075,0.1-0.15,gain to loss,False,False
+hunts_point,platform,0.9,0.1673,0.15-0.2,gain to loss,False,False
+hunts_point,platform,1.4,0.2436,0.2-0.3,gain to loss,False,False
+hunts_point,platform,2.0,0.3383,0.3-0.5,gain to loss,False,False

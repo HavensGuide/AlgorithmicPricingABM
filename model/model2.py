@@ -260,13 +260,19 @@ class Site:
         return EP, EaQ, E3
 
     # ---------------- equilibrium ----------------
-    def solve(self, policy="ban", level="neighborhood", anon=0.2, pbar0=None, damp=0.5, tol=1e-3, max_iter=900, disc_share=0.5, floor_iter=300):
+    def solve(self, policy="ban", level="neighborhood", anon=0.2, pbar0=None, damp=0.5, tol=1e-3, max_iter=900, disc_share=0.5, floor_iter=300,
+              optout=None):
         N, K = self.A.shape
         c, J, idx = self.S["cost"], self.J, self.idx
         if policy == "floor":
             max_iter = min(max_iter, floor_iter)    # results are stable to within $0.10 by 300 iterations (convergence.py)
         pbar = np.full(J, c + 25.0) if pbar0 is None else pbar0.copy()
-        ident = np.zeros(N, bool) if policy == "ban" else self.anon_u >= anon
+        # optout: optional boolean mask of households that decline tracking (overrides the random draw
+        # anon_u < anon; used by study.py to make opting out depend on income or shopping habits)
+        if policy == "ban":
+            ident = np.zeros(N, bool)
+        else:
+            ident = self.anon_u >= anon if optout is None else ~np.asarray(optout, bool)
         if ident.any():
             if self._hist is None:                     # beliefs are learned under the ban
                 self._ban = self.solve("ban")[1] if pbar0 is None else pbar0
