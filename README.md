@@ -112,6 +112,23 @@ gains (most for platform data). Everything was rerun with 4,096 draws and the bo
 
 ---
 
+## Website
+
+`site/` is the public-facing version, served as a static folder (Vercel `outputDirectory`
+in `vercel.json`, no build step):
+
+- `site/index.html`: the essay, *When the store knows who you are* (written by hand)
+- `site/simulation.html`: the interactive simulation with a link back to the essay (`build_site.py`)
+- `site/img/*.svg`: the essay's figures, desktop and `_m` phone versions (`site_figs.py`)
+
+```
+cd model && python versions.py && cd ..    # per-version results for the figures (after run2.py)
+python site_figs.py && python build_site.py
+```
+
+To preview, serve the folder (`cd site && python -m http.server`) or run `vercel dev`.
+`.vercel/` and `.env*` are git-ignored.
+
 ## Paper
 
 `paper/` holds the policy brief and model documentation, *A Ban Is Not Enough*

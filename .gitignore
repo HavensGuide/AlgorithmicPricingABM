@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# /site  (kept: this repo publishes site/)
 
 # mypy
 .mypy_cache/
@@ -238,3 +238,7 @@ model/robust2_checks_*.json
 model/abc_round*.json
 model/_old_128_draws/
 logs/
+
+# Vercel CLI link and local env files (never commit)
+.vercel/
+.env*

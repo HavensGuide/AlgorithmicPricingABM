@@ -44,7 +44,7 @@ STEPS = [
     ("run2_main", lambda: [py(["run2.py", s, "0", "32"]) for s in SITES]),
     ("run2_anon", lambda: [py(["run2.py", s, "0", "32"], ANON="0.0,0.2,0.6", TAG="x") for s in SITES]),
     ("run2_floor", lambda: [py(["run2.py", s, "0", "32"], POLS="floor", ANON="0.1,0.4", TAG="fl") for s in SITES]),
-    ("merge", lambda: py(["run2.py", "merge"])),
+    ("merge", lambda: [py(["run2.py", "merge"]), py(["versions.py"])]),
     ("sweep_floor", lambda: py(["sweep_floor.py"])),
     ("whatif", lambda: py(["whatif.py"])),
     ("robust", lambda: [py(["robust2.py", "prcc"]), py(["robust2.py", "checks", "0", "9"]), py(["robust2.py", "merge"])]),

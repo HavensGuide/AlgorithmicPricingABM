@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the store knows who you are</title>
+<meta name="claude:search" content="A long-form essay for general readers on personalized ('surveillance') grocery pricing, based on an agent-based simulation of shoppers and full-service grocery stores in East Harlem and Hunts Point, New York. Illustrated with a map and charts on who gains, platform data versus stores' own records, discounts-only carve-outs and anonymity floors, and learning pricing algorithms, with links to an interactive simulation and a policy brief.">
+<meta name="description" content="Grocery prices can now be set shopper by shopper. A simulation of two New York neighborhoods shows who gets the better deal, and who pays for it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700&family=Inter+Tight:wght@400;600;700&display=swap">
+<style>
+/* VOICE  a skeptical long-read for curious general readers: plain words, dry, every number earned
+   IDEA   a newspaper feature essay: big headline, one full-width map, charts that sit in the text like plates
+   PICTURE East Harlem's tracts shaded by what households gain or lose when stores price from their own records
+   COLOUR white ground, ink, blue for gains and red for losses (as in the simulation), the simulation's yellow as a marker
+   TYPE   Newsreader display and text; Inter Tight for captions, links and labels
+   LAYOUT one 680px reading column; figures break out to 980px; two door-like link cards after the map; stacks on phones */
+:root{color-scheme:light;--bg:#ffffff;--ink:#15171a;--muted:#4d535c;--line:#dfe2e6;--gain:#1f5fbf;--loss:#d7263d;--tag:#ffd83d;--soft:#f5f6f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 Newsreader,Georgia,'Times New Roman',serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.col{max-width:680px;margin:0 auto;padding:0 max(18px,4vw)}
+.wide{max-width:980px;margin:0 auto;padding:0 max(18px,3vw)}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:700;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--gain);text-decoration-thickness:1px;text-underline-offset:3px}
+p{margin:0 0 1em}
+.sans{font-family:'Inter Tight',Inter,'Helvetica Neue',Arial,sans-serif}
+.label{font:600 .8em/1 'Inter Tight',Inter,Arial,sans-serif;letter-spacing:.02em;background:var(--tag);padding:.15em .35em;border-radius:3px;white-space:normal}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:clamp(40px,7vw,84px) 0 clamp(20px,3vw,32px)}
+header h1{font-size:clamp(38px,6.4vw,68px);max-width:15ch}
+.dek{font-size:clamp(20px,2.4vw,24px);line-height:1.4;color:var(--muted);margin:18px 0 0;max-width:36ch}
+.by{font-size:15px;color:var(--muted);margin-top:22px}
+.by b{color:var(--ink);font-weight:600}
+</style>
+<header class="col">
+<h1>When the store knows who you are</h1>
+<p class="dek">Grocery prices can now be set shopper by shopper. I simulated two New York neighborhoods to see who gets the better deal, and who pays for it.</p>
+<p class="by sans"><b>Kai Cobbs</b> · December 2026 · about 10 minutes</p>
+</header>
+
+<style>
+figure{margin:0}
+.hero img{width:100%;height:auto;display:block;border-radius:6px}
+picture{display:block}
+figcaption{font:15px/1.5 'Inter Tight',Inter,Arial,sans-serif;color:var(--muted);margin-top:10px;max-width:72ch}
+figcaption b{color:var(--ink)}
+.k{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 2px}
+</style>
+<figure class="wide hero">
+<picture><source media="(max-width:640px)" srcset="img/hero_map_m.svg"><img src="img/hero_map.svg" alt="Map of East Harlem's census tracts, shaded from red to blue by what the average household gains or loses in a year when each grocery store sets personal prices from its own purchase records, compared with a ban. Most tracts are blue, with the largest gain about 73 dollars a year; a minority are red, the largest loss about 60 dollars a year. Black squares mark full-service grocery stores."></picture>
+<figcaption><b>Where the deal lands.</b> East Harlem's census tracts, shaded by what the average household gains <span class="k" style="background:var(--gain)"></span>or loses <span class="k" style="background:var(--loss)"></span>in a year when each store sets personal prices from its own purchase records, compared with a ban. Squares are full-service grocery stores, sized by floor space. One fitted version of the model; simulated, not observed prices.</figcaption>
+</figure>
+
+<style>
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:clamp(28px,4vw,44px) auto 0}
+.door{display:block;padding:20px 22px 18px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--bg);transition:transform .15s ease,box-shadow .15s ease}
+.door:hover,.door:focus-visible{transform:translateY(-2px);box-shadow:0 6px 0 var(--tag),0 6px 0 1.5px var(--ink);outline:none}
+.door b{display:block;font:700 21px/1.2 'Inter Tight',Inter,Arial,sans-serif;margin-bottom:6px}
+.door span{font:15px/1.45 'Inter Tight',Inter,Arial,sans-serif;color:var(--muted)}
+.door i{font-style:normal;color:var(--gain)}
+.small-links{font:15px/1.5 'Inter Tight',Inter,Arial,sans-serif;color:var(--muted);margin-top:12px}
+@media(max-width:620px){.doors{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="wide" aria-label="Explore the model">
+<div class="doors">
+<a class="door" href="simulation.html"><b>Run the simulation <i>→</i></b><span>Switch neighborhoods, data and rules, and watch prices and households respond tract by tract.</span></a>
+<a class="door" href="https://github.com/HavensGuide/AlgorithmicPricingABM/blob/main/paper/A%20Ban%20Is%20Not%20Enough%20-%20Policy%20Brief%20and%20ABM%20Documentation.pdf"><b>Read the policy brief <i>→</i></b><span>The model, all 32 fitted versions and every check, in 20 pages.</span></a>
+</div>
+<p class="small-links">Also: the <a href="https://github.com/HavensGuide/AlgorithmicPricingABM">code and data</a>, and an earlier piece on <a href="https://kaicobbs.vercel.app/writing/public-grocery-stores/">what happens when the city sells groceries</a>.</p>
+</nav>
+
+<style>
+article{padding:clamp(28px,4vw,48px) 0 0}
+article h2{font-size:clamp(28px,3.4vw,36px);margin:1.9em 0 .55em}
+article .lead::first-letter{float:left;font-size:4.1em;line-height:.82;font-weight:700;margin:.06em .08em 0 0;color:var(--gain)}
+.plate{margin:1.8em auto 2em}
+.plate img{width:100%;height:auto;display:block}
+.pull{font-size:clamp(25px,3vw,31px);line-height:1.25;font-weight:500;letter-spacing:-.01em;border-left:6px solid var(--tag);padding:.1em 0 .1em .8em;margin:1.4em 0}
+ul.recs{padding-left:0;list-style:none}
+ul.recs li{padding-left:1.4em;position:relative;margin-bottom:.8em}
+ul.recs li::before{content:"";position:absolute;left:0;top:.55em;width:.62em;height:.62em;background:var(--tag);border:1.5px solid var(--ink);border-radius:2px}
+</style>
+<article>
+<div class="col">
+<h2 style="margin-top:0">A row with your name on it</h2>
+<p class="lead">Somewhere in a grocery company's data there is a row with your loyalty number on it. It knows how often you shop, what you buy and roughly how far you would walk to save a dollar. The interesting question is not whether that row exists. It is what the store does with it. When a grocery store knows who you are, who gets the better deal, and who pays for it?</p>
+<p>This is no longer a thought experiment. In December 2025, Consumer Reports and the Groundwork Collaborative had 437 volunteers shop on Instacart for the same items at the same time. About three-quarters of the products were offered at different prices to different people, with gaps of up to 23 percent on a single item. Instacart has since stopped offering the tool. New York now requires a label beside any price set this way, in capitals: <span class="label">THIS PRICE WAS SET BY AN ALGORITHM USING YOUR PERSONAL DATA</span>. Several states have gone further and restricted the practice.</p>
+<p>The fight comes with two tidy stories. Industry says personalization means discounts: the coupon, the loyalty reward, the deal on the thing you were going to buy anyway. Critics say a store that knows what you will pay will charge you exactly that. Both are claims about how markets behave, which means both can be checked, at least in a model.</p>
+
+<h2>The machine</h2>
+<p>So I built two grocery markets, East Harlem and Hunts Point, out of public data. Each has about 1,000 simulated households, drawn from census figures on income and car ownership and placed in their real census tracts. Every week, each household picks one of its eight nearest full-service grocery stores, or shops somewhere else. It weighs price against distance and against its own lasting taste for particular stores: the cashier it likes, the aisles it knows. That last ingredient is invisible to the stores, and it turns out to matter a great deal.</p>
+<p>The stores set prices to make money. What they know is the policy lever. They might know only your address. They might know how often you shopped with them over the past six months. They might see your whole history at every store, the view a delivery platform has. Or they might know everything, income included.</p>
+<p>The model is fitted to five national statistics on how people shop. Those statistics do not pin it down exactly, so I kept the 32 versions that fit best and report the typical one, the median. Each household buys one standard $100 basket a week. Every dollar figure below is per household per year, per $100 of weekly grocery spending, compared with a ban on personal prices. And every one of them is simulated: no real store's prices were observed.</p>
+
+<h2>Competition changes the arithmetic</h2>
+<p>Start with the textbook. One store with perfect information charges each shopper exactly what they will pay. More people end up buying, and every cent of what they would have saved becomes profit. That is the nightmare version, and for a store with no rivals it is also the correct one.</p>
+<p>But East Harlem has 29 full-service grocers and Hunts Point has 12. If a store can tell that you are a regular across the street, it has a reason to offer you a discount to switch, and your usual store has to answer. Competition that used to happen once, over the price on the shelf, now happens household by household. Economists worked this out in the 1980s. The catch, worked out later, is that it only helps shoppers if the stores disagree about who their best customers are. Hold on to that.</p>
+
+<h2>With their own records, stores fight</h2>
+<p>Start with the data stores most plausibly hold: their own purchase records. The typical household gains about $10 a year in East Harlem and $6 in Hunts Point, and stores lose $2 to $4 per household. Shoppers come out ahead in 28 of the 32 versions.</p>
+<p>Ten dollars a year is about a fifth of one percent of the modeled grocery bill. It will not change anyone's life. It is, however, the opposite sign from the nightmare.</p>
+</div>
+
+<figure class="wide plate">
+<picture><source media="(max-width:640px)" srcset="img/ladder_m.svg"><img src="img/ladder.svg" alt="Bar charts for East Harlem and Hunts Point. With address-only pricing, shoppers and stores change by a dollar or less. With each store's own purchase history, shoppers gain 10 dollars a year in East Harlem and 6 in Hunts Point while stores lose 4 and 2. With platform data, shoppers gain 6 and 3 while stores gain 1 and 2. With everything known, shoppers gain 6 and 4 while stores gain 1 and 2."></picture>
+<figcaption><b>Who gains, by what the stores know.</b> Change per household per year against a ban, for shoppers <span class="k" style="background:var(--gain)"></span>and for store profits <span class="k" style="background:#9aa1a9"></span>. Medians across the 32 fitted versions; personal prices allowed; 10% of shoppers anonymous.</figcaption>
+</figure>
+
+<div class="col">
+<p>The gains also lean the way the industry says. With stores' own records, the poorest fifth of households gains $26 a year in East Harlem and $18 in Hunts Point, while the richest fifth loses a few dollars. As fitted, personalized grocery pricing in these neighborhoods is mildly progressive. This is the finding that cuts most clearly against a ban, and it deserves to be said plainly.</p>
+<p>Averages hide the map. In the best-fitting version, 14 of East Harlem's 37 tracts lose (the red ones above) and so do 5 of Hunts Point's 23. Tracts surrounded by several stores gain; some with one dominant store nearby lose. Competition helps where there is competition, which sounds obvious until someone writes a law that assumes it is everywhere.</p>
+
+<h2>Who holds the data matters</h2>
+<p>Now give the same stores a better view: every household's full history across every store, the kind of picture a delivery platform or a data broker could provide. You might expect more data to mean more of the same. It does not. The typical gain falls to $6 in East Harlem and $3 in Hunts Point, and stores, which lost money working from their own records, now come out slightly ahead.</p>
+</div>
+
+<figure class="wide plate" style="max-width:800px">
+<picture><source media="(max-width:640px)" srcset="img/versions_m.svg"><img src="img/versions.svg" alt="Scatter plot with one point for each of the 32 fitted versions of the model in each neighborhood. The horizontal axis is the shopper gain with each store's own purchase history; the vertical axis is the shopper gain with platform data. All 64 points lie below the diagonal line of equal gains."></picture>
+<figcaption><b>Shared data, less competition.</b> Each point is one fitted version of the model: the typical household's yearly gain with each store's own records (across) and with platform data that every store sees (up). All 64 points sit below the dashed line: platform data helps shoppers less in every version, in both neighborhoods. Axes are stretched to show small values.</figcaption>
+</figure>
+
+<div class="col">
+<p>This is not a quirk of one version. In all 32, in both neighborhoods, platform data helps shoppers less than stores' own records; in the typical version it delivers about two-thirds as much. And in all 32, stores do better with platform data than with their own records. The reason is the catch from before. A store that sees only its own records knows its regulars and guesses about everyone else, so the stores disagree about whom to court, and they bid. A platform tells every store the same story about you. With less to disagree about, there is less to fight over.</p>
+<p class="pull">More data did not make stores compete harder. Shared data made them compete less.</p>
+
+<h2>The number nobody has measured</h2>
+<p>One setting in the model decides how much more price-sensitive lower-income households are than higher-income ones. The national statistics I fitted barely move it off zero, and they pin it down only weakly. If it is in fact much larger, stores with good data can charge better-off households more without losing them, and platform data is where that bites first.</p>
+<p>To test it, I refitted the best-fitting version with a far stronger income effect, one in which a household on $20,000 is twice as price-sensitive as one on $80,000. Platform data then costs shoppers about $70 a year in East Harlem and $32 in Hunts Point, while store profits rise by about $110 and $59. Stores' own records hold up much better: shoppers still gain $1 and $11.</p>
+<p>Hold those numbers loosely. They come from one refitted version, not 32. They are also the results that moved most when I checked the model's arithmetic. Doubling the number of scenarios behind the stores' beliefs still shifts them by up to $5, and an earlier, coarser run put them noticeably higher. The direction is the finding: with a strong income effect, shared data turns a small gain into a loss. Nobody has measured this setting for grocery shoppers, and it is the one that decides the sign.</p>
+
+<h2>The discount loophole</h2>
+<p>Most proposals stop short of a full ban. They carve out discounts and loyalty programs, which sounds like a sensible compromise: stores can cut prices for some people, as long as nobody pays more than the price on the shelf.</p>
+<p>The model's stores find the obvious move. If personal prices can only go below the posted price, raise the posted price. Shelf prices rise by about 3 to 4 percent. The tracked majority barely notices, because their personal prices are set separately. The people who notice are the ones who pay the shelf price: shoppers who pay cash, skip the app or block tracking. With 10 percent of shoppers anonymous, they pay about $131 a year more in East Harlem and $125 in Hunts Point when stores price from their own records, and $167 and $151 when stores know everything. That happens in every one of the 32 versions.</p>
+<p>A rule written to protect coupons ends up charging a privacy fee. Nobody voted for that; it falls out of the arithmetic. And if the people who decline tracking are disproportionately older or poorer, which the model does not assume, so is the fee.</p>
+
+<h2>A floor, and what it costs</h2>
+<p>One fix is a floor: require that at least half of each store's sales happen at the posted price, so the shelf price is one people actually pay. It works, partly. With stores' own records, anonymous shoppers' losses fall to about $72 a year in East Harlem and $66 in Hunts Point. Across the 32 versions, the floor typically cuts the harm by just under half, anywhere from about a third to two-thirds, and anonymous shoppers still lose in every one.</p>
+<p>Tighter limits do more, and they are not free.</p>
+</div>
+
+<figure class="wide plate">
+<picture><source media="(max-width:640px)" srcset="img/sweep_m.svg"><img src="img/sweep.svg" alt="Line chart against the share of a store's sales that may be discounted, from 10 to 100 percent. Anonymous shoppers' losses grow from about 13 to 16 dollars a year at 10 percent to 152 to 169 dollars at 100 percent, discounts only. Tracked shoppers' gains grow from about 4 to 7 dollars at 10 percent to 26 to 30 dollars at 100 percent."></picture>
+<figcaption><b>The dial between a carve-out and a ban.</b> Change per household per year against a ban for people who stay anonymous (red) and tracked shoppers (blue), as the share of each store's sales that may be sold below its posted price is tightened. Best-fitting version; stores price from their own records; 10% of shoppers anonymous.</figcaption>
+</figure>
+
+<div class="col">
+<p>In the best-fitting version, a pure discounts rule costs anonymous shoppers $152 to $169 a year and gives tracked shoppers $26 to $30. Let stores discount at most a quarter of their sales and the penalty falls to $32 to $39, but tracked shoppers keep only $10 to $13. At a tenth, the penalty is $13 to $16 and the discounts are down to $4 to $7. Every notch that protects the people who opt out takes discounts away from the people who do not. That is a genuine trade-off, which is to say a political choice rather than a technical one.</p>
+
+<h2>A separate experiment: the bots</h2>
+<p>One more result, from a different and much simpler simulation: two stores, one product, no neighborhoods and no personal data. Each store's price is set by a learning algorithm that sees only last period's two prices and its own profit. It knows nothing about demand or its rival, and it never communicates. Economists have shown in simulations that algorithms like these can drift toward high prices on their own. I wanted to see whether that held here.</p>
+<p>It did. Across 1,000 runs, the algorithms settled at a median price of $111.40, where full competition gives $100 and a cartel $117.75.</p>
+</div>
+
+<figure class="wide plate">
+<picture><source media="(max-width:640px)" srcset="img/bots_m.svg"><img src="img/bots.svg" alt="Two number lines. Price: the competitive price is 100 dollars, the cartel price 117.75, and the learning algorithms settle at a median of 111.40, with the middle 80 percent of runs between 107.50 and 116.40. Profit per shopper: competitive 9.98 dollars, cartel 12.49, and the algorithms 12.14, 86 percent of the way."></picture>
+<figcaption><b>Collusion without conspiracy.</b> Where two pricing algorithms settle in a simulated two-store market with one price for all shoppers, across 1,000 runs: the median (dot) and the middle 80% of runs (band). A separate, stylized model, not the New York neighborhoods.</figcaption>
+</figure>
+
+<div class="col">
+<p>The usual score is the share of the way to collusion: of the extra profit a cartel would earn over full competition, how much the algorithms capture. At the median, 86 percent. In price terms they are only about two-thirds of the way there, because the last few dollars of a cartel price add little profit. The least collusive of the 1,000 one-price runs still got a third of the way.</p>
+<p>None of this involves personal data, so a ban on surveillance pricing would not touch it. It is an antitrust problem, not a privacy one, and it will not wait for the privacy debate to finish.</p>
+
+<h2>What I would tell lawmakers</h2>
+<ul class="recs">
+<li><b>Ban it, and do not stop there.</b> As fitted, a ban gives up about $6 to $10 a year per household. That is a modest premium for insurance against the cases where personalization turns against shoppers: a steep income effect, one platform holding everyone's history, or algorithms that learn to go easy on each other.</li>
+<li><b>If discounts stay legal, protect the people who decline tracking.</b> Require that most of each store's sales be at the posted price, and decide openly how much in discounts that protection is worth.</li>
+<li><b>Aim data limits at intermediaries.</b> The data that weakened competition in the model is the shared kind. Limits on collecting and selling purchase histories for pricing should bind platforms and data brokers, not only stores.</li>
+<li><b>Give enforcers the experiments, not just the receipts.</b> In the model, sales data from personalized prices make demand look as if it slopes upward, because the people charged most are the ones keenest to buy. Only randomized price tests reveal true demand. Firms run them; regulators should be able to see them.</li>
+<li><b>Measure the setting that decides the sign.</b> Cities that run public grocery stores could vary discounts on a rotating set of items and record purchases by income band. A few months of data would replace the model's biggest guess with a measurement.</li>
+</ul>
+
+<h2>The fine print</h2>
+<p>This is a simulation, not a forecast. Households buy one standard basket a week; real personalization works item by item, through coupons and points. Stores never open or close. National statistics stand in for two New York neighborhoods. Anonymous shoppers are drawn at random. The money measure counts dollars only and gives no weight to privacy or the feeling of being watched, so if anything it understates the case against. The <a href="https://github.com/HavensGuide/AlgorithmicPricingABM/blob/main/paper/A%20Ban%20Is%20Not%20Enough%20-%20Policy%20Brief%20and%20ABM%20Documentation.pdf">policy brief</a> reports how each finding holds across the 32 fitted versions and a set of structural and numerical checks.</p>
+<p>Two unmeasured quantities carry most of the uncertainty: how attached people are to particular stores, which sets the size of the gains, and how price sensitivity varies with income, which can flip their sign. The magnitudes are soft. The pattern is sturdy: stores working from their own records compete, shared data makes them compete less, and a discounts-only rule charges the people who opt out.</p>
+<p>A grocery store that knows who you are is neither a villain nor a friend. It is a store with a spreadsheet. What that spreadsheet costs you depends on who else has a copy, and on the rules about the price on the shelf.</p>
+</div>
+</article>
+
+<style>
+footer{margin-top:clamp(40px,6vw,72px);padding:clamp(28px,4vw,44px) 0 clamp(40px,6vw,64px);background:var(--soft);border-top:1px solid var(--line)}
+footer h2{font-size:24px;margin-bottom:6px}
+footer p{font:15px/1.55 'Inter Tight',Inter,Arial,sans-serif;color:var(--muted)}
+</style>
+<footer>
+<div class="wide">
+<h2>Explore it yourself</h2>
+<div class="doors" style="margin-top:14px">
+<a class="door" href="simulation.html"><b>Run the simulation <i>→</i></b><span>Every scenario, on a map of each neighborhood.</span></a>
+<a class="door" href="https://github.com/HavensGuide/AlgorithmicPricingABM/blob/main/paper/A%20Ban%20Is%20Not%20Enough%20-%20Policy%20Brief%20and%20ABM%20Documentation.pdf"><b>Read the policy brief <i>→</i></b><span>A Ban Is Not Enough: findings, methods and checks.</span></a>
+</div>
+<p style="margin-top:16px">Model, data and the full policy brief are on <a href="https://github.com/HavensGuide/AlgorithmicPricingABM">GitHub</a>. Data: New York State Retail Food Stores list; US Census Bureau American Community Survey (tables B19001 and B08201); USDA Economic Research Service and FoodAPS on where households shop. Instacart findings: Consumer Reports and Groundwork Collaborative, December 2025. Pricing-algorithm design after Calvano, Calzolari, Denicolò and Pastorello (2020).</p>
+</div>
+</footer>
+
+</body>
+</html>
